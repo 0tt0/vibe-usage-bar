@@ -1,0 +1,21 @@
+{
+  "name": "vibe-usage-bar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Metrix.Bar menu bar dashboard for Vibe Usage (vibefriends.com): cost, tokens, activity and per-model breakdowns, following the vibe-usage-app panel design",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.10"
+  },
+  "packageManager": "pnpm@12.11.2",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "license": "MIT"
+}

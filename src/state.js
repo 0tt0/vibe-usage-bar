@@ -1,0 +1,118 @@
+// 唯一可变状态 + 所有 setter。副作用（重算 view、重渲染、重新拉取、补热力图）由 store.js
+// 通过 bindEffects 注入，这样 state.js 不 import derive / store，依赖保持单向。
+
+import { readExpanded, writeExpanded } from "./persist.js";
+
+// 周期定义：文案在 i18n 的 range.*，这里只放 id（切语言后文案才是最新的）
+export const RANGES = [
+  { id: "today" },
+  { id: "24h" },
+  { id: "7d" },
+  { id: "30d" },
+  { id: "90d" },
+];
+
+export const BIG_METRICS = ["cost", "tokens", "active"];
+
+const emptyFilters = () => ({ sources: [], models: [], projects: [], hostnames: [] });
+
+// phase 是状态机唯一真源，view() 再映射成 UI 认的 status / faded / hasData：
+//   boot 首帧未拉取 · loading 拉取中（无数据）· stale 切周期（有旧数据）· ready · empty · error
+export const state = {
+  range: "7d",
+  phase: "boot",
+  error: null,
+  usage: null,
+  activity: null,
+  lastLoadedAt: 0,
+  // 展开态：只在模块初始化读一次存储，之后 setter 只写
+  expanded: readExpanded(),
+  bigMetric: "cost",
+  // 每张分布卡自己的 Token / 费用 口径（源码在会话内保留，不随面板打开复位）
+  distMetrics: { models: "tokens", sources: "tokens", projects: "tokens", hostnames: "tokens" },
+  // 小组件固定显示「今天」，与面板当前周期无关
+  todayUsage: null,
+  // 环比：上一周期的 usage
+  prevUsage: null,
+  // 热力图：最近 91 天的 usage（展开详情时才拉，缓存 6 小时）
+  heatUsage: null,
+  heatAt: 0,
+  // 筛选：空数组表示该维度不过滤（模型筛选不影响 activity，源码同）
+  filters: emptyFilters(),
+  // 自定义日期：{ from:"YYYY-MM-DD", to:"YYYY-MM-DD" }；设置后 range 变 "custom"
+  custom: null,
+  // 筛选覆盖层是否打开
+  filterOpen: false,
+  view: null,
+};
+
+// store.js 在模块初始化时注册真实实现
+let effects = { commit() {}, refetch() {}, loadHeat() {} };
+
+export function bindEffects(next) {
+  effects = next;
+}
+
+// 三个切周期入口共用：置加载态 → 重算视图 → 重新拉取
+function beginQuery(patch) {
+  Object.assign(state, patch);
+  state.phase = state.usage ? "stale" : "loading";
+  state.error = null;
+  effects.commit();
+  // commit 只重渲染，不会触发 scheduled：这里自己发起新周期的拉取
+  effects.refetch();
+}
+
+export function setRange(id) {
+  if (id === state.range || !RANGES.some(r => r.id === id)) return;
+  beginQuery({ range: id });
+}
+
+export function setCustomRange(from, to) {
+  if (!from || !to) return;
+  const [start, end] = from <= to ? [from, to] : [to, from];
+  beginQuery({ custom: { from: start, to: end }, range: "custom" });
+}
+
+export function clearCustomRange() {
+  if (state.range !== "custom") return;
+  beginQuery({ custom: null, range: "7d" });
+}
+
+export function toggleExpanded() {
+  state.expanded = !state.expanded;
+  writeExpanded(state.expanded);
+  effects.commit();
+  if (state.expanded) effects.loadHeat();
+}
+
+export function toggleFilterMenu(open) {
+  state.filterOpen = open === undefined ? !state.filterOpen : Boolean(open);
+  effects.commit();
+}
+
+export function toggleFilter(dimension, id) {
+  const list = state.filters[dimension];
+  if (!list) return;
+  const index = list.indexOf(id);
+  if (index >= 0) list.splice(index, 1);
+  else list.push(id);
+  effects.commit();
+}
+
+export function clearFilters() {
+  state.filters = emptyFilters();
+  effects.commit();
+}
+
+export function toggleDistMetric(dimension) {
+  if (!state.distMetrics[dimension]) return;
+  state.distMetrics[dimension] = state.distMetrics[dimension] === "tokens" ? "cost" : "tokens";
+  effects.commit();
+}
+
+export function cycleBigMetric() {
+  const next = (BIG_METRICS.indexOf(state.bigMetric) + 1) % BIG_METRICS.length;
+  state.bigMetric = BIG_METRICS[next];
+  effects.commit();
+}

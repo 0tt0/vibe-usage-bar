@@ -1,0 +1,2700 @@
+<bar protocol-version="0"
+     id="vibe-usage"
+     title="Vibe Usage"
+     version="0.1.0"
+     license="MIT"
+     category="ai"
+     refresh="2m"
+     placements="menubar"
+     open-mode="flyout"
+     material="solid"
+     widget="true"
+     description="Your AI token spend and activity, in the menu bar."
+     homepage="https://github.com/0tt0/vibe-usage-bar"
+     icon="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20600%22%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23fff%22%2F%3E%3Cg%20fill%3D%22%23000%22%3E%3Crect%20x%3D%2260%22%20y%3D%22540%22%20width%3D%22480%22%20height%3D%2260%22%2F%3E%3Crect%20x%3D%2260%22%20width%3D%22420%22%20height%3D%2260%22%2F%3E%3Crect%20x%3D%22540%22%20y%3D%22120%22%20width%3D%2260%22%20height%3D%22480%22%2F%3E%3Crect%20width%3D%2260%22%20height%3D%22540%22%2F%3E%3Crect%20x%3D%22480%22%20y%3D%2260%22%20width%3D%2260%22%20height%3D%2260%22%2F%3E%3Cpath%20d%3D%22M231.612%20186.854H221.856V177.098H231.612V186.854ZM231.612%20196.61H221.856V186.854H231.612V196.61ZM231.612%20206.366H221.856V196.61H231.612V206.366ZM231.612%20216.122H221.856V206.366H231.612V216.122ZM231.612%20225.878H221.856V216.122H231.612V225.878ZM231.612%20235.634H221.856V225.878H231.612V235.634ZM231.612%20245.39H221.856V235.634H231.612V245.39ZM231.612%20255.146H221.856V245.39H231.612V255.146ZM231.612%20264.902H221.856V255.146H231.612V264.902ZM231.612%20274.659H221.856V264.902H231.612V274.659ZM231.612%20284.415H221.856V274.659H231.612V284.415ZM231.612%20294.171H221.856V284.415H231.612V294.171ZM231.612%20303.927H221.856V294.171H231.612V303.927ZM231.612%20313.683H221.856V303.927H231.612V313.683ZM231.612%20323.439H221.856V313.683H231.612V323.439ZM241.368%20323.439H231.612V313.683H241.368V323.439ZM241.368%20313.683H231.612V303.927H241.368V313.683ZM241.368%20303.927H231.612V294.171H241.368V303.927ZM241.368%20294.171H231.612V284.415H241.368V294.171ZM241.368%20284.415H231.612V274.659H241.368V284.415ZM241.368%20274.659H231.612V264.902H241.368V274.659ZM241.368%20264.902H231.612V255.146H241.368V264.902ZM251.124%20255.146H241.368V245.39H251.124V255.146ZM251.124%20245.39H241.368V235.634H251.124V245.39ZM251.124%20235.634H241.368V225.878H251.124V235.634ZM251.124%20225.878H241.368V216.122H251.124V225.878ZM251.124%20216.122H241.368V206.366H251.124V216.122ZM251.124%20206.366H241.368V196.61H251.124V206.366ZM251.124%20196.61H241.368V186.854H251.124V196.61ZM251.124%20186.854H241.368V177.098H251.124V186.854ZM260.88%20186.854H251.124V177.098H260.88V186.854ZM270.636%20186.854H260.88V177.098H270.636V186.854ZM270.636%20196.61H260.88V186.854H270.636V196.61ZM270.636%20206.366H260.88V196.61H270.636V206.366ZM270.636%20216.122H260.88V206.366H270.636V216.122ZM270.636%20225.878H260.88V216.122H270.636V225.878ZM270.636%20235.634H260.88V225.878H270.636V235.634ZM270.636%20245.39H260.88V235.634H270.636V245.39ZM270.636%20255.146H260.88V245.39H270.636V255.146ZM260.88%20255.146H251.124V245.39H260.88V255.146ZM260.88%20264.902H251.124V255.146H260.88V264.902ZM260.88%20245.39H251.124V235.634H260.88V245.39ZM260.88%20235.634H251.124V225.878H260.88V235.634ZM260.88%20225.878H251.124V216.122H260.88V225.878ZM260.88%20216.122H251.124V206.366H260.88V216.122ZM260.88%20206.366H251.124V196.61H260.88V206.366ZM260.88%20196.61H251.124V186.854H260.88V196.61ZM241.368%20186.854H231.612V177.098H241.368V186.854ZM241.368%20196.61H231.612V186.854H241.368V196.61ZM241.368%20206.366H231.612V196.61H241.368V206.366ZM241.368%20216.122H231.612V206.366H241.368V216.122ZM241.368%20225.878H231.612V216.122H241.368V225.878ZM241.368%20235.634H231.612V225.878H241.368V235.634ZM241.368%20245.39H231.612V235.634H241.368V245.39ZM241.368%20255.146H231.612V245.39H241.368V255.146ZM231.612%20352.707H221.856V342.951H231.612V352.707ZM231.612%20342.951H221.856V333.195H231.612V342.951ZM231.612%20333.195H221.856V323.439H231.612V333.195ZM260.88%20372.22H251.124V362.463H260.88V372.22ZM260.88%20352.707H251.124V342.951H260.88V352.707ZM260.88%20342.951H251.124V333.195H260.88V342.951ZM260.88%20333.195H251.124V323.439H260.88V333.195ZM260.88%20323.439H251.124V313.683H260.88V323.439ZM260.88%20313.683H251.124V303.927H260.88V313.683ZM260.88%20303.927H251.124V294.171H260.88V303.927ZM260.88%20294.171H251.124V284.415H260.88V294.171ZM270.636%20284.415H260.88V274.659H270.636V284.415ZM270.636%20274.659H260.88V264.902H270.636V274.659ZM270.636%20264.902H260.88V255.146H270.636V264.902ZM270.636%20294.171H260.88V284.415H270.636V294.171ZM270.636%20303.927H260.88V294.171H270.636V303.927ZM270.636%20313.683H260.88V303.927H270.636V313.683ZM270.636%20323.439H260.88V313.683H270.636V323.439ZM270.636%20333.195H260.88V323.439H270.636V333.195ZM270.636%20342.951H260.88V333.195H270.636V342.951ZM270.636%20352.707H260.88V342.951H270.636V352.707ZM270.636%20362.463H260.88V352.707H270.636V362.463ZM270.636%20372.22H260.88V362.463H270.636V372.22ZM270.636%20381.976H260.88V372.22H270.636V381.976ZM260.88%20362.463H251.124V352.707H260.88V362.463ZM270.636%20391.732H260.88V381.976H270.636V391.732ZM270.636%20401.488H260.88V391.732H270.636V401.488ZM251.124%20372.22H241.368V362.463H251.124V372.22ZM251.124%20362.463H241.368V352.707H251.124V362.463ZM251.124%20352.707H241.368V342.951H251.124V352.707ZM241.368%20342.951H231.612V333.195H241.368V342.951ZM241.368%20333.195H231.612V323.439H241.368V333.195ZM241.368%20352.707H231.612V342.951H241.368V352.707ZM241.368%20362.463H231.612V352.707H241.368V362.463ZM251.124%20342.951H241.368V333.195H251.124V342.951ZM251.124%20333.195H241.368V323.439H251.124V333.195ZM251.124%20323.439H241.368V313.683H251.124V323.439ZM251.124%20313.683H241.368V303.927H251.124V313.683ZM251.124%20303.927H241.368V294.171H251.124V303.927ZM251.124%20294.171H241.368V284.415H251.124V294.171ZM251.124%20284.415H241.368V274.659H251.124V284.415ZM251.124%20274.659H241.368V264.902H251.124V274.659ZM251.124%20264.902H241.368V255.146H251.124V264.902ZM260.88%20274.659H251.124V264.902H260.88V274.659ZM260.88%20284.415H251.124V274.659H260.88V284.415ZM338.929%20186.854H329.173V177.098H338.929V186.854ZM338.929%20196.61H329.173V186.854H338.929V196.61ZM338.929%20206.366H329.173V196.61H338.929V206.366ZM338.929%20216.122H329.173V206.366H338.929V216.122ZM338.929%20225.878H329.173V216.122H338.929V225.878ZM338.929%20235.634H329.173V225.878H338.929V235.634ZM338.929%20245.39H329.173V235.634H338.929V245.39ZM338.929%20255.146H329.173V245.39H338.929V255.146ZM338.929%20264.902H329.173V255.146H338.929V264.902ZM338.929%20274.659H329.173V264.902H338.929V274.659ZM338.929%20284.415H329.173V274.659H338.929V284.415ZM338.929%20294.171H329.173V284.415H338.929V294.171ZM338.929%20303.927H329.173V294.171H338.929V303.927ZM338.929%20313.683H329.173V303.927H338.929V313.683ZM338.929%20323.439H329.173V313.683H338.929V323.439ZM348.685%20323.439H338.929V313.683H348.685V323.439ZM348.685%20313.683H338.929V303.927H348.685V313.683ZM348.685%20303.927H338.929V294.171H348.685V303.927ZM348.685%20294.171H338.929V284.415H348.685V294.171ZM348.685%20284.415H338.929V274.659H348.685V284.415ZM348.685%20274.659H338.929V264.902H348.685V274.659ZM348.685%20264.902H338.929V255.146H348.685V264.902ZM358.441%20255.146H348.685V245.39H358.441V255.146ZM358.441%20245.39H348.685V235.634H358.441V245.39ZM358.441%20235.634H348.685V225.878H358.441V235.634ZM358.441%20225.878H348.685V216.122H358.441V225.878ZM358.441%20216.122H348.685V206.366H358.441V216.122ZM358.441%20206.366H348.685V196.61H358.441V206.366ZM358.441%20196.61H348.685V186.854H358.441V196.61ZM358.441%20186.854H348.685V177.098H358.441V186.854ZM368.197%20186.854H358.441V177.098H368.197V186.854ZM377.954%20186.854H368.197V177.098H377.954V186.854ZM377.954%20196.61H368.197V186.854H377.954V196.61ZM377.954%20206.366H368.197V196.61H377.954V206.366ZM377.954%20216.122H368.197V206.366H377.954V216.122ZM377.954%20225.878H368.197V216.122H377.954V225.878ZM377.954%20235.634H368.197V225.878H377.954V235.634ZM377.954%20245.39H368.197V235.634H377.954V245.39ZM377.954%20255.146H368.197V245.39H377.954V255.146ZM368.197%20255.146H358.441V245.39H368.197V255.146ZM368.197%20264.902H358.441V255.146H368.197V264.902ZM368.197%20245.39H358.441V235.634H368.197V245.39ZM368.197%20235.634H358.441V225.878H368.197V235.634ZM368.197%20225.878H358.441V216.122H368.197V225.878ZM368.197%20216.122H358.441V206.366H368.197V216.122ZM368.197%20206.366H358.441V196.61H368.197V206.366ZM368.197%20196.61H358.441V186.854H368.197V196.61ZM348.685%20186.854H338.929V177.098H348.685V186.854ZM348.685%20196.61H338.929V186.854H348.685V196.61ZM348.685%20206.366H338.929V196.61H348.685V206.366ZM348.685%20216.122H338.929V206.366H348.685V216.122ZM348.685%20225.878H338.929V216.122H348.685V225.878ZM348.685%20235.634H338.929V225.878H348.685V235.634ZM348.685%20245.39H338.929V235.634H348.685V245.39ZM348.685%20255.146H338.929V245.39H348.685V255.146ZM338.929%20401.488H329.173V391.732H338.929V401.488ZM338.929%20391.732H329.173V381.976H338.929V391.732ZM338.929%20381.976H329.173V372.22H338.929V381.976ZM338.929%20372.22H329.173V362.463H338.929V372.22ZM338.929%20362.463H329.173V352.707H338.929V362.463ZM338.929%20352.707H329.173V342.951H338.929V352.707ZM338.929%20342.951H329.173V333.195H338.929V342.951ZM338.929%20333.195H329.173V323.439H338.929V333.195ZM368.197%20372.22H358.441V362.463H368.197V372.22ZM368.197%20352.707H358.441V342.951H368.197V352.707ZM368.197%20342.951H358.441V333.195H368.197V342.951ZM368.197%20333.195H358.441V323.439H368.197V333.195ZM368.197%20323.439H358.441V313.683H368.197V323.439ZM368.197%20313.683H358.441V303.927H368.197V313.683ZM368.197%20303.927H358.441V294.171H368.197V303.927ZM368.197%20294.171H358.441V284.415H368.197V294.171ZM377.954%20284.415H368.197V274.659H377.954V284.415ZM377.954%20274.659H368.197V264.902H377.954V274.659ZM377.954%20264.902H368.197V255.146H377.954V264.902ZM377.954%20294.171H368.197V284.415H377.954V294.171ZM377.954%20303.927H368.197V294.171H377.954V303.927ZM377.954%20313.683H368.197V303.927H377.954V313.683ZM377.954%20323.439H368.197V313.683H377.954V323.439ZM377.954%20333.195H368.197V323.439H377.954V333.195ZM377.954%20342.951H368.197V333.195H377.954V342.951ZM377.954%20352.707H368.197V342.951H377.954V352.707ZM377.954%20362.463H368.197V352.707H377.954V362.463ZM368.197%20362.463H358.441V352.707H368.197V362.463ZM358.441%20381.976H348.685V372.22H358.441V381.976ZM358.441%20372.22H348.685V362.463H358.441V372.22ZM358.441%20362.463H348.685V352.707H358.441V362.463ZM358.441%20352.707H348.685V342.951H358.441V352.707ZM348.685%20342.951H338.929V333.195H348.685V342.951ZM348.685%20333.195H338.929V323.439H348.685V333.195ZM348.685%20352.707H338.929V342.951H348.685V352.707ZM348.685%20362.463H338.929V352.707H348.685V362.463ZM348.685%20372.22H338.929V362.463H348.685V372.22ZM348.685%20381.976H338.929V372.22H348.685V381.976ZM348.685%20391.732H338.929V381.976H348.685V391.732ZM358.441%20342.951H348.685V333.195H358.441V342.951ZM358.441%20333.195H348.685V323.439H358.441V333.195ZM358.441%20323.439H348.685V313.683H358.441V323.439ZM358.441%20313.683H348.685V303.927H358.441V313.683ZM358.441%20303.927H348.685V294.171H358.441V303.927ZM358.441%20294.171H348.685V284.415H358.441V294.171ZM358.441%20284.415H348.685V274.659H358.441V284.415ZM358.441%20274.659H348.685V264.902H358.441V274.659ZM358.441%20264.902H348.685V255.146H358.441V264.902ZM368.197%20274.659H358.441V264.902H368.197V274.659ZM368.197%20284.415H358.441V274.659H368.197V284.415ZM290.149%20421H280.393V411.244H290.149V421ZM299.905%20421H290.149V411.244H299.905V421ZM309.661%20421H299.905V411.244H309.661V421ZM319.417%20421H309.661V411.244H319.417V421ZM329.173%20411.244H319.417V401.488H329.173V411.244ZM319.417%20411.244H309.661V401.488H319.417V411.244ZM309.661%20411.244H299.905V401.488H309.661V411.244ZM299.905%20411.244H290.149V401.488H299.905V411.244ZM290.149%20411.244H280.393V401.488H290.149V411.244ZM280.393%20411.244H270.636V401.488H280.393V411.244ZM280.393%20401.488H270.636V391.732H280.393V401.488ZM280.393%20391.732H270.636V381.976H280.393V391.732ZM290.149%20401.488H280.393V391.732H290.149V401.488ZM299.905%20401.488H290.149V391.732H299.905V401.488ZM309.661%20401.488H299.905V391.732H309.661V401.488ZM319.417%20401.488H309.661V391.732H319.417V401.488ZM329.173%20401.488H319.417V391.732H329.173V401.488ZM329.173%20391.732H319.417V381.976H329.173V391.732ZM319.417%20391.732H309.661V381.976H319.417V391.732ZM309.661%20391.732H299.905V381.976H309.661V391.732ZM299.905%20391.732H290.149V381.976H299.905V391.732ZM290.149%20391.732H280.393V381.976H290.149V391.732ZM280.393%20381.976H270.636V372.22H280.393V381.976ZM290.149%20381.976H280.393V372.22H290.149V381.976ZM329.173%20381.976H319.417V372.22H329.173V381.976ZM319.417%20381.976H309.661V372.22H319.417V381.976ZM329.173%20372.22H319.417V362.463H329.173V372.22ZM280.393%20372.22H270.636V362.463H280.393V372.22ZM260.88%20391.732H251.124V381.976H260.88V391.732ZM260.88%20381.976H251.124V372.22H260.88V381.976ZM251.124%20381.976H241.368V372.22H251.124V381.976ZM241.368%20372.22H231.612V362.463H241.368V372.22ZM231.612%20362.463H221.856V352.707H231.612V362.463ZM280.393%20362.463H270.636V352.707H280.393V362.463ZM290.149%20372.22H280.393V362.463H290.149V372.22ZM299.905%20381.976H290.149V372.22H299.905V381.976ZM309.661%20381.976H299.905V372.22H309.661V381.976ZM319.417%20372.22H309.661V362.463H319.417V372.22ZM329.173%20362.463H319.417V352.707H329.173V362.463ZM299.905%20372.22H290.149V362.463H299.905V372.22ZM309.661%20372.22H299.905V362.463H309.661V372.22ZM290.149%20362.463H280.393V352.707H290.149V362.463ZM280.393%20352.707H270.636V342.951H280.393V352.707ZM319.417%20362.463H309.661V352.707H319.417V362.463ZM329.173%20352.707H319.417V342.951H329.173V352.707Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+
+  <locale lang="zh-Hans" description="菜单栏里的 AI 用量与花费" />
+
+  <permissions>
+    <network origin="https://esm.sh" />
+    <network origin="https://vibefriends.com" />
+    <network origin="https://api.iconify.design" />
+    <file path="~/.vibe-usage/config.json" />
+  </permissions>
+
+  <inputs>
+    <input name="trayFormat"
+           type="select"
+           default="both"
+           label="Menu bar">
+      <locale lang="zh-Hans" label="菜单栏" />
+      <option value="both" label="Cost + Tokens"><locale lang="zh-Hans" label="费用 + Token" /></option>
+      <option value="cost" label="Cost only"><locale lang="zh-Hans" label="仅费用" /></option>
+      <option value="tokens" label="Tokens only"><locale lang="zh-Hans" label="仅 Token" /></option>
+      <option value="icon" label="Icon only"><locale lang="zh-Hans" label="仅图标" /></option>
+    </input>
+    <input name="apiKey"
+           type="secret"
+           label="API key"
+           help="Starts with vbu_. Leave empty to read ~/.vibe-usage/config.json.">
+      <locale lang="zh-Hans" label="API Key" help="以 vbu_ 开头。留空则读取本机 ~/.vibe-usage/config.json。" />
+    </input>
+  </inputs>
+
+  <docs><![CDATA[Reads your usage from vibefriends.com with the API key of the vibe-usage CLI: leave the key empty to use ~/.vibe-usage/config.json, or paste one in settings. Costs, tokens, active time and the trend curve follow the selected period (today, 24H, 7D, 30D, 90D). The panel language follows Metrix.Bar's display language.]]><locale lang="zh-Hans"><![CDATA[数据来自 vibefriends.com，用 vibe-usage CLI 的 API Key 读取：留空即读本机 ~/.vibe-usage/config.json，也可在设置里粘贴。费用、Token、活跃时长与趋势曲线跟随所选周期（今天 / 24H / 7D / 30D / 90D）。界面语言跟随 Metrix.Bar 显示语言。]]></locale></docs>
+
+  <script apis="intl clipboard screenshot dialog shell"><![CDATA[
+// src/host.js
+function timeZone() {
+  if (typeof $metrix !== "undefined" && $metrix && typeof $metrix.timeZone === "string" && $metrix.timeZone) {
+    return $metrix.timeZone;
+  }
+  try {
+    return new Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  } catch {
+    return "UTC";
+  }
+}
+async function appLocale() {
+  if (typeof $metrix === "undefined" || !$metrix || typeof $metrix.system !== "function") return null;
+  try {
+    const locale = await $metrix.system("app.locale");
+    return locale ? String(locale) : null;
+  } catch {
+    return null;
+  }
+}
+function invalidate() {
+  if (typeof $metrix !== "undefined" && $metrix && typeof $metrix.invalidate === "function") $metrix.invalidate();
+}
+function secretValue(name) {
+  if (typeof $metrix === "undefined" || !$metrix) return null;
+  try {
+    const value = $metrix.secret(name);
+    return value ? String(value).trim() || null : null;
+  } catch {
+    return null;
+  }
+}
+async function readFileText(path) {
+  if (typeof $metrix === "undefined" || !$metrix || typeof $metrix.readFile !== "function") return null;
+  try {
+    return await $metrix.readFile(path);
+  } catch {
+    return null;
+  }
+}
+
+// src/i18n.js
+var lang = "en";
+try {
+  if (typeof navigator !== "undefined" && String(navigator.language || "").toLowerCase().startsWith("zh")) lang = "zh";
+} catch {
+}
+function setLang(locale) {
+  const tag = String(locale || "").toLowerCase();
+  if (tag.startsWith("zh")) lang = "zh";
+  else if (/^[a-z]{2}(-|$)/.test(tag)) lang = "en";
+}
+var I18N = {
+  zh: {
+    "panel.title": "\u8FD1\u671F\u6D88\u8017",
+    "header.web": "\u7F51\u9875\u7248",
+    "header.rank": "\u6392\u884C\u699C",
+    "footer.expand": "\u5C55\u5F00\u8BE6\u60C5",
+    "footer.collapse": "\u6536\u8D77\u8BE6\u60C5",
+    "footer.retry": "\u91CD\u8BD5",
+    "footer.syncTooltip": "\u540C\u6B65\u7528\u91CF",
+    "metric.cost": "\u9884\u4F30\u8D39\u7528",
+    "metric.tokens": "\u603B Token",
+    "metric.active": "\u6D3B\u8DC3\u65F6\u957F",
+    "metric.short.cost": "\u8D39\u7528",
+    "metric.short.tokens": "Token",
+    "metric.short.active": "\u6D3B\u8DC3",
+    "metric.work": "AI \u5DE5\u65F6",
+    "compare.flat": "\u6301\u5E73",
+    "range.today": "\u4ECA\u5929",
+    "range.24h": "24H",
+    "range.7d": "7D",
+    "range.30d": "30D",
+    "range.90d": "90D",
+    "dist.models": "\u6A21\u578B\u5206\u5E03",
+    "dist.composition": "Token \u6784\u6210",
+    "dist.hostnames": "\u7EC8\u7AEF\u5206\u5E03",
+    "dist.sources": "\u5DE5\u5177\u5206\u5E03",
+    "dist.cost": "\u8D39\u7528",
+    "dist.cache": "\u7F13\u5B58",
+    "dist.input": "\u8F93\u5165",
+    "dist.output": "\u8F93\u51FA",
+    "dist.restPrefix": "\u5176\u4F59",
+    "dist.restSuffix": "\u4E2A",
+    "heat.title": "\u6D3B\u8DC3\u70ED\u529B\u56FE",
+    "heat.subtitle": "\u6700\u8FD1 13 \u5468 \xB7 Token",
+    "common.noData": "\u6682\u65E0\u6570\u636E",
+    "common.loading": "\u52A0\u8F7D\u4E2D",
+    "common.noOptions": "\u6682\u65E0\u9009\u9879",
+    "axis.now": "\u73B0\u5728",
+    "chart.invalidKey": "API Key \u65E0\u6548",
+    "chart.timeout": "\u8BFB\u53D6\u8D85\u65F6",
+    "chart.loadFailed": "\u8BFB\u53D6\u5931\u8D25",
+    "sync.justNow": "\u521A\u521A\u540C\u6B65",
+    "sync.syncing": "\u540C\u6B65\u4E2D",
+    "sync.failed": "\u540C\u6B65\u51FA\u9519",
+    "sync.never": "\u8FD8\u6CA1\u540C\u6B65\u8FC7",
+    "sync.prefix": "",
+    "sync.minutesAgo": "\u5206\u949F\u524D\u540C\u6B65",
+    "sync.hoursAgo": "\u5C0F\u65F6\u524D\u540C\u6B65",
+    "sync.daysAgo": "\u5929\u524D\u540C\u6B65",
+    "filter.sources": "\u5DE5\u5177",
+    "filter.models": "\u6A21\u578B",
+    "filter.projects": "\u9879\u76EE",
+    "filter.hostnames": "\u7EC8\u7AEF",
+    "filter.back": "\u2039 \u8FD4\u56DE",
+    "filter.from": "\u4ECE",
+    "filter.to": "\u5230",
+    "filter.apply": "\u5E94\u7528",
+    "filter.clear": "\u6E05\u9664\u7B5B\u9009",
+    "filter.clearCustom": "\u6E05\u9664\u81EA\u5B9A\u4E49\u65E5\u671F",
+    "error.noKey": "\u672A\u627E\u5230 API Key\uFF1A\u8BF7\u5728\u8BBE\u7F6E\u91CC\u586B\u5199\uFF0C\u6216\u5148\u5728\u672C\u673A\u8FD0\u884C vibe-usage \u767B\u5F55",
+    "error.keyInvalid": "API Key \u65E0\u6548\u6216\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u5728\u8BBE\u7F6E\u91CC\u91CD\u65B0\u586B\u5199",
+    "error.httpFailed": "\u8BFB\u53D6\u7528\u91CF\u5931\u8D25\uFF08HTTP {0}\uFF09",
+    "error.timeout": "\u8BFB\u53D6\u7528\u91CF\u8D85\u65F6\uFF0830 \u79D2\uFF09\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5",
+    "error.unknown": "\u672A\u77E5\u9519\u8BEF",
+    "toast.noScreenshot": "\u5F53\u524D\u73AF\u5883\u4E0D\u652F\u6301\u622A\u56FE",
+    "toast.noClipboard": "\u5F53\u524D\u73AF\u5883\u4E0D\u652F\u6301\u5199\u526A\u8D34\u677F",
+    "toast.noSaveDialog": "\u5F53\u524D\u73AF\u5883\u4E0D\u652F\u6301\u53E6\u5B58\u4E3A\u6587\u4EF6",
+    "toast.captureFailed": "\u622A\u56FE\u5931\u8D25",
+    "toast.copied": "\u5DF2\u590D\u5236\u9762\u677F\u56FE",
+    "toast.copyFailed": "\u590D\u5236\u5931\u8D25\uFF1A{0}",
+    "toast.saved": "\u5DF2\u4FDD\u5B58 {0}",
+    "toast.saveFailed": "\u4FDD\u5B58\u5931\u8D25\uFF1A{0}",
+    "widget.today": "\u4ECA\u65E5",
+    "widget.noModels": "\u6682\u65E0\u6A21\u578B\u6570\u636E",
+    "widget.topModels": "Top 3 \u6A21\u578B",
+    "widget.last7d": "\u8FD1 7 \u5929",
+    "tray.copyImage": "\u590D\u5236\u9762\u677F\u56FE",
+    "tray.saveImage": "\u4FDD\u5B58\u9762\u677F\u56FE",
+    "tray.openWeb": "\u6253\u5F00\u7F51\u9875\u7248",
+    "tray.openRank": "\u6253\u5F00\u6392\u884C\u699C"
+  },
+  en: {
+    "panel.title": "Recent usage",
+    "header.web": "Web",
+    "header.rank": "Leaderboard",
+    "footer.expand": "Details",
+    "footer.collapse": "Hide details",
+    "footer.retry": "Retry",
+    "footer.syncTooltip": "Sync usage",
+    "metric.cost": "Est. cost",
+    "metric.tokens": "Total tokens",
+    "metric.active": "Active time",
+    "metric.short.cost": "Cost",
+    "metric.short.tokens": "Token",
+    "metric.short.active": "Active",
+    "metric.work": "AI time",
+    "compare.flat": "Flat",
+    "range.today": "Today",
+    "range.24h": "24H",
+    "range.7d": "7D",
+    "range.30d": "30D",
+    "range.90d": "90D",
+    "dist.models": "Models",
+    "dist.composition": "Token mix",
+    "dist.hostnames": "Devices",
+    "dist.sources": "Tools",
+    "dist.cost": "Cost",
+    "dist.cache": "Cache",
+    "dist.input": "Input",
+    "dist.output": "Output",
+    "dist.restPrefix": "",
+    "dist.restSuffix": " more",
+    "heat.title": "Activity heatmap",
+    "heat.subtitle": "Last 13 weeks \xB7 Token",
+    "common.noData": "No data",
+    "common.loading": "Loading",
+    "common.noOptions": "No options",
+    "axis.now": "Now",
+    "chart.invalidKey": "Invalid API key",
+    "chart.timeout": "Read timed out",
+    "chart.loadFailed": "Couldn't load",
+    "sync.justNow": "Synced just now",
+    "sync.syncing": "Syncing",
+    "sync.failed": "Sync failed",
+    "sync.never": "Never synced",
+    "sync.prefix": "Synced ",
+    "sync.minutesAgo": "m ago",
+    "sync.hoursAgo": "h ago",
+    "sync.daysAgo": "d ago",
+    "filter.sources": "Tools",
+    "filter.models": "Models",
+    "filter.projects": "Projects",
+    "filter.hostnames": "Devices",
+    "filter.back": "\u2039 Back",
+    "filter.from": "From",
+    "filter.to": "To",
+    "filter.apply": "Apply",
+    "filter.clear": "Clear filters",
+    "filter.clearCustom": "Clear dates",
+    "error.noKey": "No API key found: set it in Settings, or run vibe-usage login on this machine first",
+    "error.keyInvalid": "API key is invalid or expired, please re-enter it in Settings",
+    "error.httpFailed": "Couldn't load usage (HTTP {0})",
+    "error.timeout": "Loading usage timed out (30s), please try again later",
+    "error.unknown": "Unknown error",
+    "toast.noScreenshot": "Screenshots aren't supported here",
+    "toast.noClipboard": "Writing to the clipboard isn't supported here",
+    "toast.noSaveDialog": "Saving to a file isn't supported here",
+    "toast.captureFailed": "Screenshot failed",
+    "toast.copied": "Panel image copied",
+    "toast.copyFailed": "Copy failed: {0}",
+    "toast.saved": "Saved {0}",
+    "toast.saveFailed": "Save failed: {0}",
+    "widget.today": "Today",
+    "widget.noModels": "No model data",
+    "widget.topModels": "Top 3 models",
+    "widget.last7d": "Last 7 days",
+    "tray.copyImage": "Copy panel image",
+    "tray.saveImage": "Save panel image",
+    "tray.openWeb": "Open web",
+    "tray.openRank": "Open leaderboard"
+  }
+};
+var t = (key, ...args) => {
+  const text2 = I18N[lang][key] ?? I18N.en[key] ?? key;
+  if (!args.length) return text2;
+  return text2.replace(/\{(\d+)\}/g, (whole, index) => {
+    const value = args[Number(index)];
+    return value === void 0 || value === null ? whole : String(value);
+  });
+};
+
+// src/tz.js
+var formatters = /* @__PURE__ */ new Map();
+function formatter(key, tz, options) {
+  const zone = tz || "UTC";
+  const id = `${key}|${zone}`;
+  let f = formatters.get(id);
+  if (!f) {
+    f = new Intl.DateTimeFormat("en-US", { timeZone: zone, ...options });
+    formatters.set(id, f);
+  }
+  return f;
+}
+function parts(date, fmt) {
+  const out = {};
+  for (const part of fmt.formatToParts(date)) {
+    if (part.type !== "literal") out[part.type] = part.value;
+  }
+  return out;
+}
+function localDayKey(date, tz) {
+  const p = parts(date, formatter("date", tz, { year: "numeric", month: "2-digit", day: "2-digit" }));
+  return `${p.year}-${p.month}-${p.day}`;
+}
+function localHourKey(date, tz) {
+  const p = parts(date, formatter("hour", tz, { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }));
+  return `${p.year}-${p.month}-${p.day}T${p.hour}`;
+}
+function startOfLocalDay(tz, at = Date.now()) {
+  const p = parts(new Date(at), formatter("date", tz, { year: "numeric", month: "2-digit", day: "2-digit" }));
+  return localInstant(Number(p.year), Number(p.month), Number(p.day), tz);
+}
+function dayStart(tz, day) {
+  const [year, month, date] = String(day).split("-").map(Number);
+  return localInstant(year, month, date, tz);
+}
+function localInstant(year, month, day, tz) {
+  const guess = Date.UTC(year, month - 1, day);
+  const first = guess - offsetMs(guess, tz);
+  return guess - offsetMs(first, tz);
+}
+function offsetMs(ms, tz) {
+  const p = parts(new Date(ms), formatter("offset", tz, {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23"
+  }));
+  const asUtc = Date.UTC(
+    Number(p.year),
+    Number(p.month) - 1,
+    Number(p.day),
+    Number(p.hour),
+    Number(p.minute),
+    Number(p.second)
+  );
+  return asUtc - Math.floor(ms / 1e3) * 1e3;
+}
+
+// src/format.js
+var TOKEN_UNITS = [
+  [1e3, "K"],
+  [1e6, "M"],
+  [1e9, "B"],
+  [1e12, "T"]
+];
+function isNum(n) {
+  return typeof n === "number" && Number.isFinite(n);
+}
+function num(value) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : 0;
+}
+function money(n) {
+  if (!isNum(n)) return "\u2014";
+  if (n === 0) return "$0.00";
+  if (Math.abs(n) < 0.01) return `$${n.toFixed(4)}`;
+  return `$${n.toFixed(2)}`;
+}
+function bigMoney(n) {
+  if (!isNum(n)) return null;
+  if (Math.abs(n) >= 100) return { symbol: "$", int: String(Math.round(n)), frac: "" };
+  if (n === 0) return { symbol: "$", int: "0", frac: ".00" };
+  const digits = Math.abs(n) < 0.01 ? 4 : 2;
+  const [int, frac] = n.toFixed(digits).split(".");
+  return { symbol: "$", int, frac: `.${frac}` };
+}
+function tokens(n) {
+  if (!isNum(n)) return "\u2014";
+  const abs = Math.abs(n);
+  if (abs < 1e3) return String(Math.round(n));
+  for (const [size, suffix] of TOKEN_UNITS) {
+    const value = abs / size;
+    if (value < 999.5) return `${significant(value)}${suffix}`;
+  }
+  return `${significant(abs / 1e12)}T`;
+}
+function significant(v) {
+  const fixed = v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2);
+  return fixed.includes(".") ? fixed.replace(/\.?0+$/, "") : fixed;
+}
+function duration(sec) {
+  if (!isNum(sec)) return "\u2014";
+  const total = Math.round(sec);
+  if (total <= 0) return "0m";
+  if (total < 60) return `${total}s`;
+  if (total < 3600) return `${Math.floor(total / 60)}m`;
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor(total % 3600 / 60);
+  return minutes === 0 ? `${hours}h` : `${hours}h ${String(minutes).padStart(2, "0")}m`;
+}
+function relativeTime(ms) {
+  const sec = Math.max(0, Math.floor((isNum(ms) ? ms : 0) / 1e3));
+  if (sec < 60) return { num: "", unit: "" };
+  const min = Math.floor(sec / 60);
+  if (min < 60) return { num: String(min), unit: "minute" };
+  const hours = Math.floor(min / 60);
+  if (hours < 24) return { num: String(hours), unit: "hour" };
+  return { num: String(Math.floor(hours / 24)), unit: "day" };
+}
+function axisValue(kind, v) {
+  if (!isNum(v)) return "";
+  if (kind === "cost") {
+    if (v >= 10) return `$${Math.round(v)}`;
+    if (v >= 1) return `$${v.toFixed(1)}`;
+    return money(v);
+  }
+  if (kind === "tokens") return tokens(v);
+  if (kind === "active") return duration(v);
+  return "";
+}
+function clockLabel(date, tz) {
+  const p = parts(date, formatter("clock", tz, { hour: "numeric", minute: "2-digit", hourCycle: "h23" }));
+  return `${Number(p.hour)}:${p.minute}`;
+}
+function dayLabel(date, tz) {
+  const p = parts(date, formatter("day", tz, { month: "numeric", day: "2-digit" }));
+  return `${Number(p.month)}/${Number(p.day)}`;
+}
+
+// src/grid.js
+var HOUR = 36e5;
+var DAY = 864e5;
+var RANGE_SPEC = {
+  today: { days: 1, hourly: true, fromMidnight: true },
+  "24h": { days: 1, hourly: true },
+  "7d": { days: 7 },
+  "30d": { days: 30 },
+  "90d": { days: 90, groupDays: 7 }
+};
+function buildGrid(range, custom, tz, now) {
+  if (range === "custom" && custom) return customGrid(custom, tz);
+  const spec = RANGE_SPEC[range] || RANGE_SPEC["7d"];
+  const raw = spec.hourly ? hourSlots(spec, tz, now) : daySlots(spec, tz, now);
+  return makeGrid(spec.groupDays ? groupSlots(raw, spec.groupDays) : raw, Boolean(spec.hourly));
+}
+function hourSlots(spec, tz, now) {
+  const anchor = spec.fromMidnight ? startOfLocalDay(tz, now) : now - spec.days * DAY;
+  const start = Math.floor(anchor / HOUR) * HOUR;
+  const count = Math.max(1, Math.ceil((now - start) / HOUR));
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const at = start + i * HOUR;
+    out.push({ start: at, keys: [localHourKey(new Date(at), tz)] });
+  }
+  return out;
+}
+function daySlots(spec, tz, now) {
+  const starts = [];
+  let at = startOfLocalDay(tz, now);
+  for (let i = 0; i < spec.days; i++) {
+    starts.unshift(at);
+    at = startOfLocalDay(tz, at - 1);
+  }
+  return starts.map((start) => ({ start, keys: [localDayKey(new Date(start), tz)] }));
+}
+function groupSlots(raw, size) {
+  const out = [];
+  for (let end = raw.length; end > 0; end -= size) {
+    const group = raw.slice(Math.max(0, end - size), end);
+    out.unshift({ start: group[0].start, keys: group.flatMap((cell) => cell.keys) });
+  }
+  return out;
+}
+function customGrid(custom, tz) {
+  const from = dayStart(tz, custom.from);
+  const to = dayStart(tz, custom.to);
+  const days = Math.max(1, Math.round((to - from) / DAY) + 1);
+  const hourly = days === 1;
+  const raw = [];
+  if (hourly) {
+    const end = to + DAY;
+    for (let at = from; at < end; at += HOUR) raw.push({ start: at, keys: [localHourKey(new Date(at), tz)] });
+  } else {
+    let at = from;
+    for (let i = 0; i < days; i += 1) {
+      raw.push({ start: at, keys: [localDayKey(new Date(at), tz)] });
+      at = startOfLocalDay(tz, at + DAY);
+    }
+  }
+  return makeGrid(raw, hourly);
+}
+function makeGrid(cells, hourly) {
+  const index = /* @__PURE__ */ new Map();
+  const slots = cells.map((cell, i) => {
+    for (const key of cell.keys) index.set(key, i);
+    const next = cells[i + 1];
+    const prev = cells[i - 1];
+    const duration2 = next ? (next.start - cell.start) / 1e3 : prev ? (cell.start - prev.start) / 1e3 : hourly ? 3600 : 86400;
+    return { start: cell.start, duration: duration2, cost: 0, input: 0, output: 0, cached: 0, active: 0, work: 0 };
+  });
+  return { slots, index, hourly };
+}
+function slotIndex(grid, iso, tz) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return -1;
+  const key = grid.hourly ? localHourKey(date, tz) : localDayKey(date, tz);
+  const index = grid.index.get(key);
+  return index === void 0 ? -1 : index;
+}
+function previousWindow(range, custom, tz, now = Date.now()) {
+  if (range === "24h") return { from: now - 2 * DAY, to: now - DAY };
+  if (range === "custom" && custom) {
+    const from = dayStart(tz, custom.from);
+    const to = dayStart(tz, custom.to) + DAY - 1;
+    const length2 = Math.max(HOUR, to - from + 1);
+    return { from: from - length2, to: from - 1 };
+  }
+  const spec = RANGE_SPEC[range] || RANGE_SPEC["7d"];
+  const start = spec.fromMidnight ? startOfLocalDay(tz, now) : startOfLocalDay(tz, now) - (spec.days - 1) * DAY;
+  const length = Math.max(HOUR, now - start);
+  return { from: start - length, to: start - 1 };
+}
+
+// src/aggregate.js
+var HEAT_DAYS = 91;
+var DIMENSIONS = ["models", "sources", "projects", "hostnames"];
+function bucketTokens(bucket) {
+  return {
+    input: num(bucket.inputTokens) + num(bucket.cacheCreation5mTokens) + num(bucket.cacheCreation1hTokens),
+    output: num(bucket.outputTokens) + num(bucket.reasoningOutputTokens),
+    cached: num(bucket.cachedInputTokens),
+    cost: num(bucket.estimatedCost)
+  };
+}
+function displayName(dimension, bucket, names) {
+  const table = names || {};
+  if (dimension === "sources") return table.sources && table.sources[bucket.source] || bucket.source;
+  if (dimension === "models") return table.models && table.models[bucket.model] || bucket.model;
+  if (dimension === "projects") return bucket.project;
+  return bucket.hostname;
+}
+function matchesFilters(bucket, filters, names) {
+  if (filters.sources.length && !filters.sources.includes(displayName("sources", bucket, names))) return false;
+  if (filters.models.length && !filters.models.includes(displayName("models", bucket, names))) return false;
+  if (filters.projects.length && !filters.projects.includes(displayName("projects", bucket, names))) return false;
+  if (filters.hostnames.length && !filters.hostnames.includes(displayName("hostnames", bucket, names))) return false;
+  return true;
+}
+function scan(usage, { grid = null, tz, filters = null, heat = false } = {}) {
+  const buckets = usage && Array.isArray(usage.buckets) ? usage.buckets : [];
+  const names = usage && usage.names || {};
+  const dist = { models: /* @__PURE__ */ new Map(), sources: /* @__PURE__ */ new Map(), projects: /* @__PURE__ */ new Map(), hostnames: /* @__PURE__ */ new Map() };
+  const options = { models: /* @__PURE__ */ new Map(), sources: /* @__PURE__ */ new Map(), projects: /* @__PURE__ */ new Map(), hostnames: /* @__PURE__ */ new Map() };
+  const composition = { input: 0, output: 0, cached: 0 };
+  const today = { cost: 0, tokens: 0 };
+  const byDay = heat ? /* @__PURE__ */ new Map() : null;
+  for (const bucket of buckets) {
+    const part = bucketTokens(bucket);
+    const total = part.input + part.output + part.cached;
+    today.cost += part.cost;
+    today.tokens += total;
+    if (byDay) {
+      const key = localDayKey(new Date(bucket.bucketStart), tz);
+      byDay.set(key, (byDay.get(key) || 0) + total);
+    }
+    if (!grid) continue;
+    for (const dimension of DIMENSIONS) addOption(options[dimension], displayName(dimension, bucket, names));
+    if (filters && !matchesFilters(bucket, filters, names)) continue;
+    const index = slotIndex(grid, bucket.bucketStart, tz);
+    if (index < 0) continue;
+    const slot = grid.slots[index];
+    slot.input += part.input;
+    slot.output += part.output;
+    slot.cached += part.cached;
+    slot.cost += part.cost;
+    composition.input += part.input;
+    composition.output += part.output;
+    composition.cached += part.cached;
+    for (const dimension of DIMENSIONS) {
+      addDist(dist[dimension], displayName(dimension, bucket, names), total, part.cost);
+    }
+  }
+  return { usage: usage || null, count: buckets.length, dist, composition, options, today, byDay };
+}
+function aggregate(grid, activity, tz) {
+  if (activity && Array.isArray(activity.series)) {
+    for (const period of activity.series) {
+      const index = slotIndex(grid, period.periodStart, tz);
+      if (index < 0) continue;
+      grid.slots[index].active += num(period.activeSeconds);
+      grid.slots[index].work += num(period.workSeconds);
+    }
+  }
+  let cost = 0, tokenTotal = 0, active = 0, work = 0;
+  for (const slot of grid.slots) {
+    cost += slot.cost;
+    tokenTotal += slot.input + slot.output + slot.cached;
+    active += slot.active;
+    work += slot.work;
+  }
+  const hasSeries = Boolean(activity && Array.isArray(activity.series) && activity.series.length);
+  const root = { active: num(activity && activity.activeSeconds), work: num(activity && activity.workSeconds) };
+  return {
+    cost,
+    tokens: tokenTotal,
+    // 活跃时长只有 activity 有去重口径；sessions 的 activeSeconds 是并发累加值
+    // （实测 90 天合计 2237h，超过墙钟），用它回退会得到荒谬数字，所以缺失时置 null。
+    active: hasSeries ? root.active > 0 ? root.active : active : null,
+    // AI 工时只有 activity 有，缺失时为 null（UI 显示 "—"）
+    work: hasSeries ? root.work > 0 ? root.work : work : null
+  };
+}
+function aggregateDist(scanned) {
+  if (!scanned.count) return { models: [], sources: [], projects: [], hostnames: [], composition: [] };
+  const { input, output, cached: cached2 } = scanned.composition;
+  const total = input + output + cached2;
+  const part = (label, value) => ({ label, tokens: value, share: total > 0 ? value / total : 0 });
+  return {
+    models: rank(scanned.dist.models),
+    sources: rank(scanned.dist.sources),
+    projects: rank(scanned.dist.projects),
+    hostnames: rank(scanned.dist.hostnames),
+    composition: total > 0 ? [part(t("dist.cache"), cached2), part(t("dist.input"), input), part(t("dist.output"), output)] : []
+  };
+}
+function todayView(scanned) {
+  if (!scanned.usage) return { cost: "\u2014", tokens: "\u2014", costValue: 0, tokenValue: 0 };
+  const { cost, tokens: total } = scanned.today;
+  return { cost: money(cost), tokens: tokens(total), costValue: cost, tokenValue: total };
+}
+function heatView(scanned, tz) {
+  if (!scanned.count) return [];
+  const days = [];
+  let at = startOfLocalDay(tz, Date.now());
+  for (let i = 0; i < HEAT_DAYS; i += 1) {
+    const key = localDayKey(new Date(at), tz);
+    days.unshift({ date: key, tokens: scanned.byDay.get(key) || 0 });
+    at = startOfLocalDay(tz, at - 1);
+  }
+  const positives = days.map((day) => day.tokens).filter((value) => value > 0).sort((a, b) => a - b);
+  const p92 = positives.length ? positives[Math.min(positives.length - 1, Math.floor(positives.length * 0.92))] : 0;
+  return days.map((day) => ({
+    ...day,
+    level: day.tokens <= 0 || p92 <= 0 ? 0 : Math.max(1, Math.min(4, Math.ceil(day.tokens / p92 * 4)))
+  }));
+}
+function compareView(prevUsage, currentCost) {
+  if (!prevUsage || !Array.isArray(prevUsage.buckets) || !prevUsage.buckets.length) return null;
+  const previous = prevUsage.buckets.reduce((sum, bucket) => sum + num(bucket.estimatedCost), 0);
+  if (!(previous > 0)) return null;
+  const delta = (currentCost - previous) / previous;
+  const percent = Math.round(Math.abs(delta) * 100);
+  if (percent === 0) return { delta: 0, text: t("compare.flat"), direction: "flat" };
+  return { delta, text: `${delta > 0 ? "+" : "-"}${percent}%`, direction: delta > 0 ? "up" : "down" };
+}
+function seriesValues(grid, metric) {
+  return grid.slots.map((slot) => {
+    if (metric === "tokens") return slot.input + slot.output + slot.cached;
+    if (metric === "active") return slot.active;
+    return slot.cost;
+  });
+}
+function rank(map) {
+  const total = [...map.values()].reduce((sum, item) => sum + item.tokens, 0);
+  return [...map.entries()].map(([label, item]) => ({ label, tokens: item.tokens, cost: item.cost, share: total > 0 ? item.tokens / total : 0 })).sort((a, b) => b.tokens - a.tokens);
+}
+function addDist(map, key, tokens2, cost) {
+  const label = key && String(key).trim();
+  if (!label || label === "unknown") return;
+  const cur = map.get(label) || { tokens: 0, cost: 0 };
+  cur.tokens += tokens2;
+  cur.cost += cost;
+  map.set(label, cur);
+}
+function addOption(map, key) {
+  const label = key && String(key).trim();
+  if (!label || label === "unknown" || map.has(label)) return;
+  map.set(label, label);
+}
+
+// src/api.js
+var BASE_URL = "https://vibefriends.com";
+var CONFIG_PATH = "~/.vibe-usage/config.json";
+var KEY_TTL = 5 * 6e4;
+var TIMEOUT = 3e4;
+var DAY2 = 864e5;
+var keyCache = { value: null, at: 0 };
+async function resolveKey(env) {
+  const now = Date.now();
+  if (keyCache.at && now - keyCache.at < KEY_TTL) return keyCache.value;
+  const key = secretValue("apiKey") || await readConfigKey();
+  keyCache = { value: key, at: now };
+  return key;
+}
+async function readConfigKey() {
+  const raw = await readFileText(CONFIG_PATH);
+  if (!raw) return null;
+  try {
+    const config = JSON.parse(raw);
+    const value = config && typeof config.apiKey === "string" ? config.apiKey.trim() : "";
+    return value || null;
+  } catch {
+    return null;
+  }
+}
+function granularityFor(range, custom) {
+  if (range === "custom" && custom && custom.from && custom.to) {
+    return custom.from === custom.to ? "hour" : "day";
+  }
+  return range === "today" || range === "24h" ? "hour" : "day";
+}
+async function fetchUsage(env, range, tz, custom) {
+  const key = await requireKey(env);
+  return normalizeUsage(await request(`/api/usage?${rangeQuery(range, tz, custom)}`, key));
+}
+async function fetchUsageWindow(env, from, to, tz) {
+  const key = await requireKey(env);
+  const params = new URLSearchParams();
+  params.set("from", new Date(from).toISOString());
+  params.set("to", new Date(to).toISOString());
+  params.set("tz", tz);
+  return normalizeUsage(await request(`/api/usage?${params}`, key));
+}
+async function fetchActivity(env, range, tz, granularity, custom) {
+  const key = await requireKey(env);
+  const params = rangeQuery(range, tz, custom);
+  params.set("granularity", granularity || granularityFor(range));
+  return normalizeActivity(await request(`/api/usage/activity?${params}`, key));
+}
+async function requireKey(env) {
+  const key = await resolveKey(env);
+  if (!key) throw new Error(t("error.noKey"));
+  return key;
+}
+function rangeQuery(range, tz, custom) {
+  const params = new URLSearchParams();
+  if (range === "custom" && custom && custom.from && custom.to) {
+    params.set("from", new Date(dayStart(tz, custom.from)).toISOString());
+    params.set("to", new Date(dayStart(tz, custom.to) + DAY2 - 1).toISOString());
+  } else if (range === "today") params.set("from", new Date(startOfLocalDay(tz)).toISOString());
+  else if (range === "24h") params.set("days", "1");
+  else params.set("days", String(Number.parseInt(range, 10) || 7));
+  params.set("tz", tz);
+  return params;
+}
+async function request(path, key) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT);
+  try {
+    const res = await fetch(`${BASE_URL}${path}`, {
+      headers: { Authorization: `Bearer ${key}` },
+      signal: controller.signal
+    });
+    if (res.status === 401) throw new Error(t("error.keyInvalid"));
+    if (!res.ok) throw new Error(t("error.httpFailed", res.status));
+    return await res.json();
+  } catch (err) {
+    if (err && err.name === "AbortError") throw new Error(t("error.timeout"));
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+function normalizeUsage(json) {
+  const names = json && json.names || {};
+  return {
+    buckets: Array.isArray(json && json.buckets) ? json.buckets : [],
+    // 显示名表：老服务器没有 names，全部回退到原始 id
+    names: {
+      sources: names && names.sources || {},
+      models: names && names.models || {}
+    }
+  };
+}
+function normalizeActivity(json) {
+  return {
+    activeSeconds: Number(json && json.activeSeconds) || 0,
+    workSeconds: Number(json && json.workSeconds) || 0,
+    series: Array.isArray(json && json.series) ? json.series : []
+  };
+}
+
+// src/persist.js
+var CACHE_PREFIX = "vibe-usage:v1:";
+var CACHE_TTL = 24 * 36e5;
+var EXPANDED_KEY = "vibe-usage:v1:expanded";
+function storage() {
+  try {
+    return typeof localStorage !== "undefined" && localStorage ? localStorage : null;
+  } catch {
+    return null;
+  }
+}
+function readCache(range) {
+  const store = storage();
+  if (!store) return null;
+  let cached2 = null;
+  try {
+    cached2 = JSON.parse(store.getItem(CACHE_PREFIX + range));
+  } catch {
+    return null;
+  }
+  if (!cached2 || !cached2.usage || !cached2.activity) return null;
+  if (!Number.isFinite(cached2.at) || Date.now() - cached2.at > CACHE_TTL) return null;
+  return cached2;
+}
+function writeCache(range, usage, activity, at) {
+  const store = storage();
+  if (!store) return;
+  try {
+    store.setItem(CACHE_PREFIX + range, JSON.stringify({ usage, activity, at }));
+  } catch {
+  }
+}
+function readExpanded() {
+  const store = storage();
+  if (!store) return false;
+  try {
+    return store.getItem(EXPANDED_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+function writeExpanded(expanded) {
+  const store = storage();
+  if (!store) return;
+  try {
+    store.setItem(EXPANDED_KEY, expanded ? "1" : "0");
+  } catch {
+  }
+}
+
+// src/state.js
+var RANGES = [
+  { id: "today" },
+  { id: "24h" },
+  { id: "7d" },
+  { id: "30d" },
+  { id: "90d" }
+];
+var BIG_METRICS = ["cost", "tokens", "active"];
+var emptyFilters = () => ({ sources: [], models: [], projects: [], hostnames: [] });
+var state = {
+  range: "7d",
+  phase: "boot",
+  error: null,
+  usage: null,
+  activity: null,
+  lastLoadedAt: 0,
+  // 展开态：只在模块初始化读一次存储，之后 setter 只写
+  expanded: readExpanded(),
+  bigMetric: "cost",
+  // 每张分布卡自己的 Token / 费用 口径（源码在会话内保留，不随面板打开复位）
+  distMetrics: { models: "tokens", sources: "tokens", projects: "tokens", hostnames: "tokens" },
+  // 小组件固定显示「今天」，与面板当前周期无关
+  todayUsage: null,
+  // 环比：上一周期的 usage
+  prevUsage: null,
+  // 热力图：最近 91 天的 usage（展开详情时才拉，缓存 6 小时）
+  heatUsage: null,
+  heatAt: 0,
+  // 筛选：空数组表示该维度不过滤（模型筛选不影响 activity，源码同）
+  filters: emptyFilters(),
+  // 自定义日期：{ from:"YYYY-MM-DD", to:"YYYY-MM-DD" }；设置后 range 变 "custom"
+  custom: null,
+  // 筛选覆盖层是否打开
+  filterOpen: false,
+  view: null
+};
+var effects = { commit() {
+}, refetch() {
+}, loadHeat() {
+} };
+function bindEffects(next) {
+  effects = next;
+}
+function beginQuery(patch) {
+  Object.assign(state, patch);
+  state.phase = state.usage ? "stale" : "loading";
+  state.error = null;
+  effects.commit();
+  effects.refetch();
+}
+function setRange(id) {
+  if (id === state.range || !RANGES.some((r) => r.id === id)) return;
+  beginQuery({ range: id });
+}
+function setCustomRange(from, to) {
+  if (!from || !to) return;
+  const [start, end] = from <= to ? [from, to] : [to, from];
+  beginQuery({ custom: { from: start, to: end }, range: "custom" });
+}
+function clearCustomRange() {
+  if (state.range !== "custom") return;
+  beginQuery({ custom: null, range: "7d" });
+}
+function toggleExpanded() {
+  state.expanded = !state.expanded;
+  writeExpanded(state.expanded);
+  effects.commit();
+  if (state.expanded) effects.loadHeat();
+}
+function toggleFilterMenu(open) {
+  state.filterOpen = open === void 0 ? !state.filterOpen : Boolean(open);
+  effects.commit();
+}
+function toggleFilter(dimension, id) {
+  const list = state.filters[dimension];
+  if (!list) return;
+  const index = list.indexOf(id);
+  if (index >= 0) list.splice(index, 1);
+  else list.push(id);
+  effects.commit();
+}
+function clearFilters() {
+  state.filters = emptyFilters();
+  effects.commit();
+}
+function toggleDistMetric(dimension) {
+  if (!state.distMetrics[dimension]) return;
+  state.distMetrics[dimension] = state.distMetrics[dimension] === "tokens" ? "cost" : "tokens";
+  effects.commit();
+}
+function cycleBigMetric() {
+  const next = (BIG_METRICS.indexOf(state.bigMetric) + 1) % BIG_METRICS.length;
+  state.bigMetric = BIG_METRICS[next];
+  effects.commit();
+}
+
+// src/derive.js
+var PEAK_Y = 18.5;
+var METRIC_LABELS = { cost: "metric.short.cost", tokens: "metric.short.tokens", active: "metric.short.active" };
+var STATUS = { boot: "idle", loading: "loading", stale: "loading", ready: "ready", empty: "ready", error: "error" };
+function buildView() {
+  const tz = timeZone();
+  const grid = buildGrid(state.range, state.custom, tz, Date.now());
+  const main = scan(state.usage, { grid, tz, filters: state.filters });
+  const totals = aggregate(grid, state.activity, tz);
+  const hasData = totals.cost > 0 || totals.tokens > 0 || totals.active > 0 || (totals.work || 0) > 0;
+  const status = STATUS[state.phase] || "idle";
+  const shown = (value, format) => hasData ? format(value) : "\u2014";
+  const text2 = {
+    cost: shown(totals.cost, money),
+    tokens: shown(totals.tokens, tokens),
+    active: totals.active === null ? "\u2014" : shown(totals.active, duration)
+  };
+  const workText = totals.work === null ? "\u2014" : shown(totals.work, duration);
+  const values = seriesValues(grid, state.bigMetric);
+  const max = values.reduce((a, b) => Math.max(a, b), 0);
+  const n = values.length;
+  const points = values.map((y, i) => ({ x: i === n - 1 ? 1 : (i + 0.5) / n, y }));
+  if (points.length) points.unshift({ x: 0, y: state.range === "24h" ? points[0].y : 0 });
+  const series = hasData ? points : [];
+  const peak = hasData && max > 0 ? { value: max, label: axisValue(state.bigMetric, max), y: PEAK_Y } : null;
+  const rows = BIG_METRICS.filter((key) => key !== state.bigMetric).map((key) => ({
+    key,
+    label: t(METRIC_LABELS[key]),
+    value: text2[key]
+  }));
+  rows.push({ key: "work", label: t("metric.work"), value: workText });
+  const todayUsage = state.todayUsage || (state.range === "today" ? state.usage : null);
+  const todayScanned = todayUsage && todayUsage === state.usage ? main : scan(todayUsage, { tz });
+  return {
+    status,
+    faded: status === "loading" && hasData,
+    hasData,
+    error: state.error,
+    range: state.range,
+    cost: { text: text2.cost, big: hasData ? bigMoney(totals.cost) : null },
+    tokens: { text: text2.tokens, big: hasData ? splitBig(text2.tokens) : null },
+    active: { text: text2.active, big: hasData ? splitBig(text2.active) : null },
+    work: { text: workText },
+    rows,
+    series,
+    axis: hasData ? buildAxis(grid, tz) : { start: "", ticks: [], end: "" },
+    peak,
+    dist: aggregateDist(main),
+    distMetrics: { ...state.distMetrics },
+    filters: { ...state.filters },
+    filterOpen: state.filterOpen,
+    filterOptions: filterOptions(main),
+    custom: state.custom,
+    today: todayView(todayScanned),
+    compare: compareView(state.prevUsage, totals.cost),
+    heatmap: heatView(scan(state.heatUsage, { tz, heat: true }), tz),
+    lastLoadedAt: state.lastLoadedAt,
+    sync: syncState(status)
+  };
+}
+function splitBig(text2) {
+  const m = /^([\d.,]+)(.*)$/.exec(text2);
+  return m ? { symbol: "", int: m[1], frac: m[2] } : null;
+}
+function syncState(status) {
+  const relative = state.lastLoadedAt ? relativeTime(Date.now() - state.lastLoadedAt) : null;
+  if (status === "error") return { kind: "error", num: "", unit: "", detail: state.error };
+  if (status === "loading") return { kind: "syncing", num: "", unit: "" };
+  if (!relative) return { kind: "never", num: "", unit: "" };
+  return { kind: "ok", num: relative.num, unit: relative.unit };
+}
+function buildAxis(grid, tz) {
+  const slots = grid.slots;
+  const count = slots.length;
+  const label = grid.hourly ? (start) => clockLabel(new Date(start), tz) : (start) => dayLabel(new Date(start), tz);
+  const base = grid.hourly && slots[0].duration < 3599 ? 1 : 0;
+  const third = (count - base) / 3;
+  const step = grid.hourly ? [1, 2, 3, 4, 6, 8, 12].reduce((a, b) => Math.abs(b - third) < Math.abs(a - third) ? b : a, 1) : Math.max(1, Math.round(third));
+  const ticks = [];
+  for (const i of [base + step, base + 2 * step]) {
+    if (i <= 0 || i >= count) continue;
+    const x = i / count;
+    if (x <= 0.12 || x >= 0.85) continue;
+    if (ticks.some((tick) => Math.abs(tick.x - x) < 1e-6)) continue;
+    ticks.push({ x, label: label(slots[i].start) });
+  }
+  return { start: label(slots[0].start), ticks, end: t("axis.now") };
+}
+function filterOptions(scanned) {
+  const out = { sources: [], models: [], projects: [], hostnames: [] };
+  for (const dimension of Object.keys(out)) {
+    out[dimension] = [...scanned.options[dimension].entries()].map(([id, label]) => ({ id, label })).sort((a, b) => a.label.localeCompare(b.label));
+  }
+  return out;
+}
+
+// src/store.js
+var HOUR2 = 36e5;
+var DAY3 = 864e5;
+var HEAT_TTL = 6 * HOUR2;
+var inflight = null;
+var heatInflight = null;
+var lastEnv = null;
+function reload(env) {
+  if (env !== void 0) lastEnv = env;
+  if (inflight) return inflight;
+  const task = (async () => {
+    let range = state.range;
+    for (; ; ) {
+      await fetchAll(lastEnv, range);
+      if (state.range === range) break;
+      range = state.range;
+    }
+  })();
+  inflight = task.finally(() => {
+    inflight = null;
+  });
+  return inflight;
+}
+function view() {
+  if (!state.view) rebuild();
+  return state.view;
+}
+async function fetchAll(env, range) {
+  const tz = timeZone();
+  state.phase = state.usage ? "stale" : "loading";
+  state.error = null;
+  rebuild();
+  invalidate();
+  try {
+    const prev = previousWindow(range, state.custom, tz);
+    const [usage, activity, todayUsage, prevUsage] = await Promise.all([
+      fetchUsage(env, range, tz, state.custom),
+      fetchActivity(env, range, tz, granularityFor(range, state.custom), state.custom),
+      // 小组件固定显示今天：非 today 周期时额外拉一次今日用量（失败不影响主视图）
+      range === "today" ? Promise.resolve(null) : fetchUsage(env, "today", tz).catch(() => null),
+      // 环比：同长度的上一段窗口
+      prev ? fetchUsageWindow(env, prev.from, prev.to, tz).catch(() => null) : Promise.resolve(null)
+    ]);
+    if (state.range !== range) return;
+    state.usage = usage;
+    state.activity = activity;
+    state.todayUsage = todayUsage || (range === "today" ? usage : state.todayUsage);
+    if (prevUsage) state.prevUsage = prevUsage;
+    state.phase = usage.buckets.length || activity.series.length || activity.activeSeconds > 0 ? "ready" : "empty";
+    state.lastLoadedAt = Date.now();
+    writeCache(range, usage, activity, state.lastLoadedAt);
+    if (state.expanded) await loadHeat(env);
+  } catch (err) {
+    if (state.range !== range) return;
+    state.phase = "error";
+    state.error = err?.message ?? t("chart.loadFailed");
+  } finally {
+    if (state.range === range) {
+      rebuild();
+      invalidate();
+    }
+  }
+}
+async function loadHeat(env) {
+  if (heatInflight) return heatInflight;
+  if (state.heatUsage && Date.now() - state.heatAt < HEAT_TTL) return void 0;
+  heatInflight = (async () => {
+    try {
+      const tz = timeZone();
+      const now = Date.now();
+      state.heatUsage = await fetchUsageWindow(env, now - HEAT_DAYS * DAY3, now, tz);
+      state.heatAt = now;
+      rebuild();
+      invalidate();
+    } catch {
+    }
+  })().finally(() => {
+    heatInflight = null;
+  });
+  return heatInflight;
+}
+function rebuild() {
+  state.view = buildView();
+}
+bindEffects({
+  commit() {
+    rebuild();
+    invalidate();
+  },
+  refetch() {
+    void reload(lastEnv);
+  },
+  loadHeat() {
+    void loadHeat(lastEnv);
+  }
+});
+var cached = readCache(state.range);
+if (cached) {
+  state.usage = cached.usage;
+  state.activity = cached.activity;
+  state.lastLoadedAt = cached.at;
+}
+rebuild();
+
+// src/ui/theme.js
+import htm from "https://esm.sh/htm@3.1.1";
+var flatten = (list, out = []) => {
+  for (const c of list) {
+    if (Array.isArray(c)) flatten(c, out);
+    else if (c === null || c === void 0 || c === false || c === true || c === "") continue;
+    else out.push(c);
+  }
+  return out;
+};
+var h = (type, props, ...children) => {
+  const p = { ...props || {} };
+  const kids = flatten(children);
+  if (kids.length) p.children = kids;
+  if (typeof type === "function") return type(p);
+  const node2 = { type, props: p };
+  if (p.children) {
+    node2.children = p.children;
+    delete p.children;
+  }
+  return node2;
+};
+var html = htm.bind(h);
+var cls = (...parts2) => parts2.filter(Boolean).join(" ");
+var TXT = "E7EBEE";
+var INK = "EDE9E1";
+var alpha = (hex, pct) => `#${hex}${Math.round(pct / 100 * 255).toString(16).padStart(2, "0").toUpperCase()}`;
+var C = {
+  panel: "#131619",
+  cardTop: "#1E2227",
+  cardBottom: "#181B1F",
+  blockTop: "#2A2E34",
+  // 浮层底板渐变上端
+  blockBottom: "#22262B",
+  // 浮层底板渐变下端
+  stroke: "#00000073",
+  // 浮层外描边（黑 45%）
+  text: `#${TXT}`,
+  strong: alpha(TXT, 86),
+  // 同步出错 / 菜单未选中项
+  secondary: alpha(TXT, 62),
+  // 次要文字 / 未选中 chip
+  tertiary: alpha(TXT, 50),
+  // 单位、$ 符号
+  empty: alpha(TXT, 30),
+  // 空态大数字
+  chip: alpha(TXT, 10),
+  // chip 选中填充
+  chipDivider: alpha(TXT, 16),
+  // chip 与筛选图标之间的竖线
+  placeholder: alpha(TXT, 7),
+  // 加载灰块
+  dash: alpha(TXT, 12),
+  // 峰值虚线
+  tick: alpha(TXT, 20),
+  // 曲线上小刻度
+  baseline: alpha(TXT, 8),
+  // 加载态基线
+  white: alpha("FFFFFF", 7),
+  // 卡片顶边高光（规格 0.4）
+  whiteFloating: alpha("FFFFFF", 8),
+  // 浮层顶边高光（规格 4.10）
+  ink: `#${INK}`,
+  // 曲线墨色
+  ink92: alpha(INK, 92),
+  // 描边
+  ink14: alpha(INK, 14),
+  // 零线
+  red: "#E8796C",
+  // 同步出错
+  // 分布卡排名色：按位置给（第 4 名起用 26% 灰），只用于色块与环刻度，绝不用于文字。
+  rank: ["#608ECA", "#4EB397", "#9C5B88", alpha(TXT, 26)],
+  ringOff: alpha(INK, 13),
+  // 环的未点亮段
+  menuLine: alpha(TXT, 8),
+  // 菜单行 hover / 分隔线
+  well: "#0D1013"
+  // 选中灯的井底
+};
+var inkAlpha = (a) => alpha(INK, Math.max(0, Math.min(1, a)) * 100);
+var L = {
+  panelWidth: 520,
+  cardInset: 12,
+  cardPadding: 16,
+  cardRadius: 10,
+  cardSpacing: 8,
+  // 标题行 → body；卡片之间
+  leadingColumnWidth: 160,
+  cardBodyHeight: 148,
+  headerGap: 4,
+  // 无「概览」行时标题下的 4pt 空白
+  titleRowHeight: 20,
+  // 分布卡（展开详情）：内容区 192 = 顶 4 + 环 88 + 12 + 4 行 × 22
+  distBodyHeight: 192,
+  distRowHeight: 22,
+  ringSize: 88,
+  ringTop: 4,
+  // 环距内容顶
+  ringToRows: 12
+  // 环 → 列表
+};
+L.textInset = L.cardInset + L.cardPadding;
+L.headerHeight = 12 + L.titleRowHeight + 8;
+L.footerHeight = 10 + 18 + 10;
+L.cardWidth = L.panelWidth - L.cardInset * 2;
+L.cardContentWidth = L.cardWidth - L.cardPadding * 2;
+L.cardHeight = L.cardPadding * 2 + L.titleRowHeight + L.cardSpacing + L.cardBodyHeight;
+L.panelHeight = L.headerHeight + L.headerGap + L.cardHeight + L.footerHeight;
+L.distCardWidth = (L.cardWidth - L.cardSpacing) / 2;
+L.distCardHeight = L.cardPadding * 2 + L.titleRowHeight + L.cardSpacing + L.distBodyHeight;
+L.distRowInner = L.distCardWidth - L.cardPadding * 2;
+var glyph = (d, width = 1.4) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+var GLYPH = {
+  arrowUpRight: glyph("M3.6 8.4 8.4 3.6M4.9 3.6h3.5v3.5", 1.5),
+  chevronDown: glyph("M2.6 4.4 6 7.8l3.4-3.4", 1.6),
+  chevronUp: glyph("M2.6 7.6 6 4.2l3.4 3.4", 1.6),
+  chevronRight: glyph("M4.4 2.6 7.8 6l-3.4 3.4", 1.6),
+  filter: glyph("M1.2 3.4h9.6M3.2 6h5.6M5 8.6h2", 1.2),
+  sync: glyph("M4 2.6v6.8M1.7 5 4 2.6 6.3 5M8 9.4V2.6M5.7 7 8 9.4l2.3-2.4", 1.4),
+  share: glyph("M6 1.5v5.4M4.1 3.2 6 1.3l1.9 1.9M2.4 5.6H1.7v4.9h8.6V5.6h-.7", 1.2),
+  alert: glyph("M6 1.4a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 0 0 0-9.2M6 3.6v2.9M6 8.3v.15", 1.2),
+  dot: glyph("M6 6v.01", 2)
+};
+var TX = ({ t: t2, size = 13, color = C.text, mono = false, weight, tracking, hover, tw = "", ...rest }) => {
+  const props = {
+    text: t2 == null ? "" : String(t2),
+    fontSize: size,
+    tw: cls(
+      mono && "font-mono",
+      weight && `font-${weight}`,
+      "whitespace-nowrap",
+      `text-[${color}]`,
+      hover && `hover:text-[${hover}]`,
+      tw
+    )
+  };
+  if (tracking !== void 0) props.letterSpacing = tracking;
+  return { type: "Text", props: { ...props, ...rest } };
+};
+var ICO = ({ name, size = 12, color = C.secondary, opacity, tw = "" }) => {
+  const props = { svg: GLYPH[name] || GLYPH.dot, fontSize: size, textColor: color };
+  const classes = cls(opacity !== void 0 && `opacity-[${opacity}]`, tw);
+  if (classes) props.tw = classes;
+  return { type: "Icon", props };
+};
+var TopHighlight = ({ radius = L.cardRadius, color = C.white }) => ({
+  type: "Box",
+  props: { tw: `absolute left-0 right-0 top-0 h-px rounded-t-[${radius}px] bg-[${color}]` }
+});
+var Card = ({
+  children = [],
+  tw = "",
+  pad = L.cardPadding,
+  radius = L.cardRadius,
+  variant = "base",
+  border = false,
+  ...rest
+}) => {
+  const floating = variant === "floating";
+  return {
+    type: "Box",
+    props: {
+      ...rest,
+      radius,
+      padding: pad,
+      tw: cls("relative overflow-hidden", border && `border border-[${C.stroke}]`, tw),
+      linearGradient: floating ? { from: C.blockTop, to: C.blockBottom, angle: 180 } : { from: C.cardTop, to: C.cardBottom, angle: 180 },
+      shadow: floating ? { x: 0, y: 8, blur: 11, spread: 0, color: "#00000080" } : { x: 0, y: 1, blur: 1, spread: 0, color: "#00000073" }
+    },
+    children: [TopHighlight({ radius, color: floating ? C.whiteFloating : C.white }), ...flatten([children])]
+  };
+};
+var CardTitle = ({ title, children }) => h(
+  "Row",
+  { height: L.titleRowHeight, gap: 8, alignItems: "center" },
+  TX({ t: title, size: 13, weight: "semibold", color: C.secondary }),
+  { type: "Spacer" },
+  children
+);
+var Chip = ({ label, selected = false, mono = false, onClick }) => h(
+  "Row",
+  {
+    height: 20,
+    // chip 高 20（与标题行同高）
+    tw: cls("rounded-full px-2 items-center justify-center", selected && `bg-[${C.chip}]`),
+    onClick
+  },
+  TX({
+    t: label,
+    size: 11,
+    mono,
+    weight: selected ? "medium" : void 0,
+    color: selected ? C.text : C.secondary,
+    tw: "leading-none",
+    hover: C.text
+  })
+);
+var Hairline = ({ vertical = false, length, color, dashed = false, tw = "" }) => {
+  const props = vertical ? { width: 1 } : { height: 1 };
+  if (length !== void 0) props[vertical ? "height" : "width"] = length;
+  props.tw = cls(dashed ? `border-t border-dashed border-[${color}]` : `bg-[${color}]`, tw);
+  return { type: "Box", props };
+};
+var Abs = (tw, children, props = {}) => {
+  const node2 = { type: "Box", props: { ...props, tw: `absolute ${tw}`.trim() } };
+  const kids = flatten([children]);
+  if (kids.length) node2.children = kids;
+  return node2;
+};
+var Center = (tw, children) => {
+  const node2 = { type: "Row", props: { tw: `absolute inset-0 justify-center items-center ${tw}`.trim() } };
+  const kids = flatten([children]);
+  if (kids.length) node2.children = kids;
+  return node2;
+};
+var MONO_ADVANCE = 7.5;
+var SWATCH = 7;
+var PERCENT_W = 32;
+var NAME_MIN = 40;
+var nameWidth = (valueText, inner) => Math.max(NAME_MIN, inner - (SWATCH + 7 + 8 + PERCENT_W) - Math.ceil(String(valueText).length * MONO_ADVANCE) - 1);
+var nameText = (label, width) => ({
+  type: "Text",
+  props: {
+    text: label == null ? "" : String(label),
+    fontSize: 13,
+    width,
+    truncateMiddle: true,
+    tw: `font-medium truncate text-[${C.text}]`
+  }
+});
+var MetricRow = ({ label, value, pct, color, onClick, height = L.distRowHeight, inner = L.distRowInner }) => {
+  const valueText = String(value);
+  const width = nameWidth(valueText, inner);
+  const props = { height, gap: 0, alignItems: "center", tw: "shrink-0" };
+  if (onClick) props.onClick = onClick;
+  return h("Row", props, [
+    h("Box", { width: SWATCH, height: SWATCH, radius: 2, tw: `mr-[7px] bg-[${color}]` }),
+    typeof label === "function" ? label(width) : nameText(label, width),
+    h("Box", { width: 8 }),
+    TX({ t: valueText, size: 13, mono: true, weight: "medium", tracking: -0.26 }),
+    TX({ t: pct, size: 11, mono: true, color: C.secondary, tw: `w-[${PERCENT_W}px] text-right` })
+  ]);
+};
+
+// src/ui/rows.js
+var LIST_MAX = 4;
+var num2 = (v) => Number.isFinite(Number(v)) ? Number(v) : 0;
+var metricOf = (v, dim) => dim.switchable ? (v.distMetrics && v.distMetrics[dim.id]) === "cost" ? "cost" : "tokens" : "tokens";
+function buildList(v, dim, metric) {
+  const raw = (v.dist && Array.isArray(v.dist[dim.id]) ? v.dist[dim.id] : []).map((item) => ({
+    label: item && item.label != null ? String(item.label) : "",
+    tokens: num2(item && item.tokens),
+    cost: num2(item && item.cost)
+  }));
+  if (dim.fixed) {
+    const total2 = raw.reduce((sum, item) => sum + item.tokens, 0);
+    return raw.map((item) => ({
+      label: item.label,
+      value: item.tokens,
+      share: total2 > 0 ? item.tokens / total2 : 0
+    }));
+  }
+  const value = (item) => metric === "cost" ? item.cost : item.tokens;
+  const list = raw.filter((item) => value(item) > 0).map((item) => ({ label: item.label, value: value(item) })).sort((a, b) => b.value - a.value || a.label.localeCompare(b.label));
+  const total = list.reduce((sum, item) => sum + item.value, 0);
+  return list.map((item) => ({ ...item, share: total > 0 ? item.value / total : 0 }));
+}
+function displayRows(list) {
+  if (list.length <= LIST_MAX) {
+    return list.map((item, i) => ({ ...item, color: C.rank[Math.min(i, C.rank.length - 1)] }));
+  }
+  const head = list.slice(0, 3).map((item, i) => ({ ...item, color: C.rank[i] }));
+  const tail = list.slice(3);
+  return [
+    ...head,
+    {
+      label: "",
+      rest: tail.length,
+      value: tail.reduce((sum, item) => sum + item.value, 0),
+      share: tail.reduce((sum, item) => sum + item.share, 0),
+      color: C.rank[C.rank.length - 1]
+    }
+  ];
+}
+var fmtValue = (value, metric) => metric === "cost" ? money(value) : tokens(value);
+function fmtCenter(total, metric) {
+  if (metric !== "cost") return tokens(total);
+  if (!(total > 0)) return "$0";
+  return total >= 100 ? `$${Math.round(total)}` : money(total);
+}
+function fmtShare(share) {
+  const safe = Math.max(0, num2(share));
+  const pct = Math.round(safe * 100);
+  if (pct === 0 && safe > 0) return "<1%";
+  return `${pct}%`;
+}
+var unitLabel = (metric) => t(metric === "cost" ? "metric.short.cost" : "metric.short.tokens");
+
+// src/ui/ring.js
+var RING = L.ringSize;
+var CENTER = RING / 2;
+var R_IN = 30;
+var R_OUT = 43;
+var RING_GAP_RAD = 0.035;
+var r2 = (n) => Math.round(n * 100) / 100;
+function arcPath(from, to, rIn, rOut) {
+  const steps = Math.max(2, Math.ceil((to - from) / (Math.PI / 90)));
+  const path = [];
+  for (let i = 0; i <= steps; i += 1) {
+    const a = from + (to - from) * i / steps;
+    path.push([i === 0 ? "M" : "L", r2(CENTER + Math.sin(a) * rOut), r2(CENTER - Math.cos(a) * rOut)]);
+  }
+  for (let i = steps; i >= 0; i -= 1) {
+    const a = from + (to - from) * i / steps;
+    path.push(["L", r2(CENTER + Math.sin(a) * rIn), r2(CENTER - Math.cos(a) * rIn)]);
+  }
+  path.push(["Z"]);
+  return path;
+}
+function ringCommands(segments) {
+  const list = segments.filter((seg) => Number(seg.share) > 0);
+  if (!list.length) {
+    return [{ op: "path", path: arcPath(0, Math.PI * 2, R_IN, R_OUT), width: 0, color: C.ringOff }];
+  }
+  const total = list.reduce((sum, seg) => sum + Number(seg.share), 0) || 1;
+  const single = list.length === 1;
+  const commands2 = [];
+  let angle = 0;
+  for (const seg of list) {
+    const sweep = Number(seg.share) / total * Math.PI * 2;
+    const from = single ? angle : angle + RING_GAP_RAD / 2;
+    const to = single ? angle + sweep : angle + sweep - RING_GAP_RAD / 2;
+    if (to > from) {
+      commands2.push({ op: "path", path: arcPath(from, to, R_IN, R_OUT), width: 0, color: seg.color });
+    }
+    angle += sweep;
+  }
+  return commands2;
+}
+function centerNode(phase, total, metric) {
+  if (phase === "loading") {
+    return h("Box", { width: 44, height: 10, radius: 3, tw: `bg-[${C.placeholder}]` });
+  }
+  if (phase === "unavailable") return TX({ t: "\u2014", size: 13, mono: true, weight: "medium", color: C.secondary });
+  if (phase === "empty") return TX({ t: fmtCenter(0, metric), size: 13, mono: true, weight: "medium", color: C.empty });
+  return TX({ t: fmtCenter(total, metric), size: 13, mono: true, weight: "medium", color: C.text });
+}
+function ringBlock(dim, phase, rows, total, metric) {
+  const segments = phase === "figures" ? rows.map((row) => ({ share: row.share, color: row.color })) : [];
+  return h("Box", { width: RING, height: RING, tw: `relative self-center mt-[${L.ringTop}px]` }, [
+    {
+      type: "Canvas",
+      key: `ring-${dim.id}`,
+      props: { width: RING, height: RING, commands: ringCommands(segments) }
+    },
+    h("Column", { tw: "absolute inset-0 items-center justify-center", gap: 0 }, [
+      centerNode(phase, total, metric),
+      TX({
+        t: unitLabel(metric),
+        size: 11,
+        mono: metric !== "cost",
+        color: C.secondary,
+        tw: "leading-none pt-[2px]"
+      })
+    ])
+  ]);
+}
+
+// src/ui/details.js
+var DIMS = [
+  { id: "models", title: "dist.models", switchable: true, fixed: false },
+  { id: "composition", title: "dist.composition", switchable: false, fixed: true },
+  { id: "hostnames", title: "dist.hostnames", switchable: true, fixed: false },
+  { id: "sources", title: "dist.sources", switchable: true, fixed: false }
+];
+var ROW_TOP_IN_CARD = L.cardPadding + L.titleRowHeight + L.cardSpacing + L.ringTop + L.ringSize + L.ringToRows + 3 * L.distRowHeight;
+var DETAILS_HEIGHT = L.cardSpacing + L.distCardHeight * 2 + L.cardSpacing;
+function metricChips(dim, metric) {
+  const costLabel = t("dist.cost");
+  return h("Row", { gap: 2, tw: "-mr-2" }, [
+    Chip({ label: "Token", selected: metric === "tokens", mono: true, onClick: () => toggleDistMetric(dim.id) }),
+    Chip({ label: costLabel, selected: metric === "cost", mono: false, onClick: () => toggleDistMetric(dim.id) })
+  ]);
+}
+var restLabel = (row) => (width) => {
+  const prefix = t("dist.restPrefix");
+  const suffix = t("dist.restSuffix");
+  return h("Row", { width, tw: "items-center" }, [
+    prefix ? TX({ t: prefix, size: 13, weight: "medium", color: C.secondary }) : null,
+    TX({ t: String(row.rest), size: 13, mono: true, weight: "medium", color: C.secondary, tw: "px-[2px]" }),
+    TX({ t: suffix, size: 13, weight: "medium", color: C.secondary })
+  ]);
+};
+function DistributionCard(v, dim) {
+  const metric = metricOf(v, dim);
+  const list = buildList(v, dim, metric);
+  const rows = dim.fixed ? list.map((item, i) => ({ ...item, color: C.rank[i] })) : displayRows(list);
+  const total = list.reduce((sum, item) => sum + item.value, 0);
+  let phase = "figures";
+  if (!v.hasData) phase = v.status === "loading" ? "loading" : "unavailable";
+  else if (!list.length || !(total > 0)) phase = "empty";
+  const body = phase === "figures" ? rows.map(
+    (row) => MetricRow({
+      label: row.rest ? restLabel(row) : row.label,
+      value: fmtValue(row.value, metric),
+      pct: fmtShare(row.share),
+      color: row.color,
+      onClick: row.rest ? () => toggleRemainder(dim.id) : void 0
+    })
+  ) : [];
+  return Card({
+    tw: `w-[${L.distCardWidth}px] h-[${L.distCardHeight}px] shrink-0`,
+    children: h("Column", { gap: L.cardSpacing }, [
+      CardTitle({ title: t(dim.title), children: dim.switchable ? metricChips(dim, metric) : null }),
+      h(
+        "Column",
+        { height: L.distBodyHeight, gap: L.ringToRows, tw: v.faded ? "opacity-[0.38]" : "" },
+        [ringBlock(dim, phase, rows, total, metric), h("Column", { gap: 0 }, body)]
+      )
+    ])
+  });
+}
+var openRemainder = null;
+function invalidate2() {
+  const m = globalThis.$metrix;
+  if (m && typeof m.invalidate === "function") m.invalidate();
+}
+function toggleRemainder(id) {
+  openRemainder = openRemainder === id ? null : id;
+  invalidate2();
+}
+function remainderOverlay(v) {
+  if (!openRemainder) return null;
+  const index = DIMS.findIndex((dim2) => dim2.id === openRemainder);
+  if (index < 0) return null;
+  const dim = DIMS[index];
+  const metric = metricOf(v, dim);
+  const list = buildList(v, dim, metric);
+  if (list.length < 5) return null;
+  const tail = list.slice(3, 12);
+  const col = index % 2;
+  const line = Math.floor(index / 2);
+  const height = 10 + tail.length * L.distRowHeight;
+  const top = line * (L.distCardHeight + L.cardSpacing) + Math.max(0, ROW_TOP_IN_CARD - 2 - height);
+  const left = col * (L.distCardWidth + L.cardSpacing) + 7;
+  return Card({
+    variant: "floating",
+    radius: 9,
+    pad: 0,
+    tw: `absolute z-10 w-[${L.distCardWidth - 14}px] px-[9px] py-[5px]`,
+    left,
+    top,
+    children: h(
+      "Column",
+      { gap: 0 },
+      tail.map(
+        (item) => MetricRow({
+          label: item.label,
+          value: fmtValue(item.value, metric),
+          pct: fmtShare(item.share),
+          color: C.rank[C.rank.length - 1]
+        })
+      )
+    )
+  });
+}
+function Details(v) {
+  const cards = DIMS.map((dim) => DistributionCard(v, dim));
+  return h("Box", { tw: "relative" }, [
+    h("Column", { gap: L.cardSpacing }, [
+      h("Row", { gap: L.cardSpacing }, [cards[0], cards[1]]),
+      h("Row", { gap: L.cardSpacing }, [cards[2], cards[3]])
+    ]),
+    remainderOverlay(v)
+  ].filter(Boolean));
+}
+
+// src/ui/filters.js
+var MENU_WIDTH = 260;
+var MENU_PAD = 6;
+var MENU_RADIUS = 10;
+var ROW_H = 26;
+var ACTION_H = 24;
+var ROW_INSET = 8;
+var ROW_RADIUS = 6;
+var ROW_GAP = 8;
+var LAMP = 12;
+var LABEL_W = 30;
+var LIST_ROWS = 6;
+var LIST_MAX_H = ROW_H * LIST_ROWS;
+var GROUPS = [
+  { key: "sources", title: "filter.sources" },
+  { key: "models", title: "filter.models" },
+  { key: "projects", title: "filter.projects" },
+  { key: "hostnames", title: "filter.hostnames" }
+];
+var NAME_W = MENU_WIDTH - MENU_PAD * 2 - ROW_INSET * 2 - LAMP - ROW_GAP;
+var openGroup = null;
+var pendingFrom = "";
+var pendingTo = "";
+var wasOpen = false;
+function isoDate(offsetDays = 0) {
+  const d = /* @__PURE__ */ new Date();
+  d.setDate(d.getDate() + offsetDays);
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+function invalidate3() {
+  if (typeof $metrix !== "undefined" && $metrix && typeof $metrix.invalidate === "function") $metrix.invalidate();
+}
+function openGroupAt(key) {
+  openGroup = key;
+  invalidate3();
+}
+function closeGroup() {
+  if (openGroup === null) return;
+  openGroup = null;
+  invalidate3();
+}
+function shell(children) {
+  return Card({
+    variant: "floating",
+    border: true,
+    radius: MENU_RADIUS,
+    pad: MENU_PAD,
+    width: MENU_WIDTH,
+    children
+  });
+}
+function groupRow(group, count) {
+  const title = t(group.title);
+  return h(
+    "Row",
+    {
+      key: `group:${group.key}`,
+      height: ROW_H,
+      gap: ROW_GAP,
+      alignItems: "center",
+      tw: `px-[${ROW_INSET}px] rounded-[${ROW_RADIUS}px] hover:bg-[${C.menuLine}]`,
+      onClick: () => openGroupAt(group.key)
+    },
+    [
+      TX({ t: title, size: 13, color: C.text }),
+      { type: "Spacer" },
+      count > 0 ? TX({ t: String(count), size: 11, mono: true, color: C.secondary }) : ICO({ name: "chevronRight", size: 7.5 })
+    ]
+  );
+}
+function lamp(selected) {
+  return h("Row", { width: LAMP, height: LAMP, tw: `rounded-full items-center justify-center bg-[${C.well}]` }, [
+    selected ? h("Box", { width: 6, height: 6, radius: 3, tw: `bg-[${C.text}]` }) : null
+  ]);
+}
+function optionRow(dimension, option, selected) {
+  return h(
+    "Row",
+    {
+      key: `${dimension}:${option.id}`,
+      height: ROW_H,
+      gap: ROW_GAP,
+      alignItems: "center",
+      tw: `px-[${ROW_INSET}px] rounded-[${ROW_RADIUS}px] hover:bg-[${C.menuLine}]`,
+      onClick: () => toggleFilter(dimension, option.id)
+    },
+    [
+      {
+        type: "Text",
+        props: {
+          text: option.label == null ? "" : String(option.label),
+          fontSize: 13,
+          width: NAME_W,
+          truncateMiddle: true,
+          tw: `truncate text-[${selected ? C.text : C.strong}]`
+        }
+      },
+      lamp(selected)
+    ]
+  );
+}
+function emptyRow() {
+  const label = t("common.noOptions");
+  return h("Row", { height: ROW_H, alignItems: "center", tw: `px-[${ROW_INSET}px]` }, [
+    TX({ t: label, size: 11, color: C.secondary })
+  ]);
+}
+function subHeader(title) {
+  const back = t("filter.back");
+  return h("Row", { height: ROW_H, alignItems: "center", tw: `px-[${ROW_INSET}px]` }, [
+    h("Row", { height: ROW_H, alignItems: "center", tw: "pr-2", onClick: closeGroup }, [
+      TX({ t: back, size: 11, color: C.secondary, hover: C.text })
+    ]),
+    { type: "Spacer" },
+    TX({ t: title, size: 11, color: C.secondary })
+  ]);
+}
+function subView(v, group) {
+  const options = v.filterOptions || {};
+  const filters = v.filters || {};
+  const list = Array.isArray(options[group.key]) ? options[group.key] : [];
+  const selected = Array.isArray(filters[group.key]) ? filters[group.key] : [];
+  const rows = list.length ? list.map((option) => optionRow(group.key, option, selected.indexOf(option.id) >= 0)) : [emptyRow()];
+  const body = rows.length > LIST_ROWS ? [{ type: "Scroll", props: { maxHeight: LIST_MAX_H, scrollbars: false }, children: rows }] : rows;
+  return [subHeader(t(group.title)), ...body];
+}
+function dateRow(label, value, onChange) {
+  return h("Row", { height: ROW_H, gap: ROW_GAP, alignItems: "center", tw: `px-[${ROW_INSET}px]` }, [
+    TX({ t: label, size: 11, color: C.secondary, tw: `w-[${LABEL_W}px]` }),
+    // DateInput 是原生控件，不跟随面板的深色；用 Themed 作用域单独压成深色
+    h("Themed", { theme: "dark", gap: 0, tw: "flex-1" }, [
+      { type: "DateInput", props: { value: value || "", onChange, tw: "flex-1" } }
+    ])
+  ]);
+}
+function applyCustom() {
+  const from = pendingFrom || pendingTo;
+  const to = pendingTo || pendingFrom;
+  if (!from || !to) return;
+  setCustomRange(from, to);
+  toggleFilterMenu(false);
+}
+function customRows() {
+  return [
+    dateRow(t("filter.from"), pendingFrom, (value) => {
+      pendingFrom = value;
+      invalidate3();
+    }),
+    dateRow(t("filter.to"), pendingTo, (value) => {
+      pendingTo = value;
+      invalidate3();
+    }),
+    actionRow(t("filter.apply"), applyCustom)
+  ];
+}
+function actionRow(label, onClick) {
+  return h(
+    "Row",
+    {
+      height: ACTION_H,
+      alignItems: "center",
+      tw: `px-[${ROW_INSET}px] rounded-[${ROW_RADIUS}px] hover:bg-[${C.menuLine}]`,
+      onClick
+    },
+    [TX({ t: label, size: 13, color: C.secondary, hover: C.text })]
+  );
+}
+function divider() {
+  return h("Column", { tw: `px-[${ROW_INSET}px] py-[3px]` }, [Hairline({ color: C.menuLine })]);
+}
+function mainView(v) {
+  const filters = v.filters || {};
+  const countOf = (key) => Array.isArray(filters[key]) ? filters[key].length : 0;
+  const total = GROUPS.reduce((sum, group) => sum + countOf(group.key), 0);
+  const rows = GROUPS.filter((group) => {
+    const list = (v.filterOptions || {})[group.key];
+    return Array.isArray(list) && list.length > 0;
+  }).map((group) => groupRow(group, countOf(group.key)));
+  const actions2 = [];
+  if (total > 0) actions2.push(actionRow(t("filter.clear"), clearFilters));
+  if (v.custom) actions2.push(actionRow(t("filter.clearCustom"), clearCustomRange));
+  return [...rows, divider(), ...customRows(v), ...actions2];
+}
+function FilterMenu(v) {
+  if (!v || !v.filterOpen) {
+    openGroup = null;
+    wasOpen = false;
+    return null;
+  }
+  if (!wasOpen) {
+    wasOpen = true;
+    pendingFrom = v.custom && v.custom.from || isoDate(-6);
+    pendingTo = v.custom && v.custom.to || isoDate(0);
+  }
+  const group = GROUPS.find((item) => item.key === openGroup) || null;
+  if (!group) openGroup = null;
+  return {
+    type: "Popover",
+    props: {
+      open: true,
+      anchor: "filter-button",
+      onDismiss: () => toggleFilterMenu(false)
+    },
+    children: [shell(group ? subView(v, group) : mainView(v))]
+  };
+}
+
+// src/ui/heatmap.js
+var CONTENT_W = L.cardContentWidth;
+var COLS = 13;
+var ROWS = 7;
+var SLOTS = COLS * ROWS;
+var CELL_W = 28;
+var CELL_H = 10;
+var CELL_GAP = 5;
+var CELL_RADIUS = 2;
+var GRID_H = ROWS * CELL_H + (ROWS - 1) * CELL_GAP;
+var GRID_W = COLS * CELL_W + (COLS - 1) * CELL_GAP;
+var GRID_X = Math.round((CONTENT_W - GRID_W) / 2);
+var TITLE_GAP = L.cardSpacing;
+var HEATMAP_HEIGHT = L.cardPadding * 2 + L.titleRowHeight + TITLE_GAP + GRID_H;
+var LEVELS = ["#E7EBEE12", inkAlpha(0.16), inkAlpha(0.28), inkAlpha(0.42), inkAlpha(0.58)];
+function weekday(date) {
+  const d = /* @__PURE__ */ new Date(`${date}T00:00:00`);
+  if (Number.isNaN(d.getTime())) return null;
+  return (d.getDay() + 6) % 7;
+}
+var levelOf = (value) => Math.max(0, Math.min(4, Math.round(Number(value) || 0)));
+function place(days) {
+  if (!days.length) return [];
+  const lastWeekday = weekday(days[days.length - 1].date);
+  const offset = (COLS - 1) * ROWS + (lastWeekday === null ? 0 : lastWeekday) - (days.length - 1);
+  const cells = [];
+  days.forEach((day, i) => {
+    const p = i + offset;
+    if (p < 0 || p > SLOTS - 1) return;
+    const row = p % ROWS;
+    cells.push({ col: (p - row) / ROWS, row, level: levelOf(day.level) });
+  });
+  return cells;
+}
+function blankCells() {
+  const cells = [];
+  for (let col = 0; col < COLS; col += 1) {
+    for (let row = 0; row < ROWS; row += 1) cells.push({ col, row, level: 0 });
+  }
+  return cells;
+}
+function commands(cells) {
+  return cells.map((cell) => ({
+    op: "rect",
+    rect: {
+      x: GRID_X + cell.col * (CELL_W + CELL_GAP),
+      y: cell.row * (CELL_H + CELL_GAP),
+      width: CELL_W,
+      height: CELL_H
+    },
+    radius: CELL_RADIUS,
+    color: LEVELS[cell.level]
+  }));
+}
+function Heatmap(v) {
+  const days = Array.isArray(v.heatmap) ? v.heatmap.filter((day) => day && day.date) : [];
+  const cells = place(days);
+  const noData = t("common.noData");
+  const empty = cells.length === 0;
+  const subtitle = t("heat.subtitle");
+  return Card({
+    tw: `w-[${L.cardWidth}px] h-[${HEATMAP_HEIGHT}px] shrink-0`,
+    children: h("Column", { gap: TITLE_GAP }, [
+      CardTitle({
+        title: t("heat.title"),
+        children: TX({ t: subtitle, size: 11, color: C.secondary })
+      }),
+      h("Box", { width: CONTENT_W, height: GRID_H, tw: "relative" }, [
+        {
+          type: "Canvas",
+          key: "heatmap",
+          props: {
+            width: CONTENT_W,
+            height: GRID_H,
+            commands: commands(empty ? blankCells() : cells)
+          }
+        },
+        empty ? TX({ t: noData, size: 11, color: C.secondary, tw: "absolute right-0 bottom-0 h-[18px] leading-[18px]" }) : null
+      ])
+    ])
+  });
+}
+
+// src/ui/labels.js
+var LINKS = {
+  web: "https://vibefriends.com/usage",
+  rank: "https://vibefriends.com/usage/rank"
+};
+var METRICS = {
+  cost: "metric.cost",
+  tokens: "metric.tokens",
+  active: "metric.active"
+};
+var metricId = () => METRICS[state.bigMetric] ? state.bigMetric : "cost";
+var rangeLabel = (id) => t(`range.${id}`);
+function customLabel(custom) {
+  const mmdd = (date) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(date || ""));
+    return m ? `${Number(m[2])}/${Number(m[3])}` : "";
+  };
+  const from = mmdd(custom && custom.from);
+  const to = mmdd(custom && custom.to);
+  return from && to ? `${from}\u2013${to}` : "";
+}
+function filterCount(v) {
+  const filters = v.filters || {};
+  return ["sources", "models", "projects", "hostnames"].reduce(
+    (sum, key) => sum + (Array.isArray(filters[key]) ? filters[key].length : 0),
+    0
+  );
+}
+var AGO_KEY = { minute: "sync.minutesAgo", hour: "sync.hoursAgo", day: "sync.daysAgo" };
+function syncLabel(sync) {
+  const kind = sync && sync.kind || "never";
+  if (kind === "syncing") return { kind, prefix: "", num: "", suffix: t("sync.syncing"), detail: "" };
+  if (kind === "error") {
+    return { kind, prefix: "", num: "", suffix: t("sync.failed"), detail: sync && sync.detail || "" };
+  }
+  if (kind !== "ok") return { kind: "never", prefix: "", num: "", suffix: t("sync.never"), detail: "" };
+  if (!sync.num) return { kind, prefix: "", num: "", suffix: t("sync.justNow"), detail: "" };
+  return { kind, prefix: t("sync.prefix"), num: sync.num, suffix: t(AGO_KEY[sync.unit] || "sync.minutesAgo"), detail: "" };
+}
+
+// src/ui/big-number.js
+function BigNumber(v, { loading, dim }) {
+  if (loading) {
+    return h("Row", { height: 44, alignItems: "end" }, [
+      h("Box", { width: 108, height: 32, radius: 6, marginBottom: 5, tw: `bg-[${C.placeholder}]` })
+    ]);
+  }
+  const big = v[metricId()] && v[metricId()].big || null;
+  const cSymbol = dim ? C.empty : C.tertiary;
+  const cInt = dim ? C.empty : C.text;
+  const cFrac = dim ? C.empty : C.secondary;
+  if (!big) {
+    return h("Row", { height: 44, alignItems: "end" }, [
+      TX({ t: "\u2014", size: 44, color: cInt, tw: "leading-none" })
+    ]);
+  }
+  const parts2 = [];
+  if (big.symbol) {
+    parts2.push(TX({ t: String(big.symbol), size: 22, mono: true, color: cSymbol, tw: "leading-none -mr-[3px] mb-[7px]" }));
+  }
+  if (big.int !== void 0 && big.int !== "") {
+    parts2.push(TX({ t: String(big.int), size: 44, mono: true, color: cInt, tracking: -2.64, tw: "leading-none" }));
+  }
+  if (big.frac) {
+    const isCents = String(big.frac).startsWith(".");
+    parts2.push(
+      TX({
+        t: String(big.frac),
+        size: 22,
+        mono: true,
+        color: cFrac,
+        tracking: isCents ? -1.1 : void 0,
+        tw: `leading-none mb-[7px] ${isCents ? "-ml-[3px]" : "pl-[2px]"}`
+      })
+    );
+  }
+  return h("Row", { height: 44, alignItems: "end", onClick: cycleBigMetric }, parts2);
+}
+function StatRow({ label, value, loading, dim, blockWidth }) {
+  const labelCell = TX({ t: label, size: 11, color: C.secondary, tw: "min-w-[36px]" });
+  const valueCell = loading ? h("Box", { width: blockWidth, height: 10, radius: 3, tw: `bg-[${C.placeholder}]` }) : TX({ t: value, size: 13, mono: true, weight: "medium", color: dim ? C.secondary : C.text });
+  return h("Row", { height: 18, gap: 10, alignItems: "center" }, [labelCell, valueCell]);
+}
+function MetricLabel(v, { loading }) {
+  const compare = !loading && metricId() === "cost" ? v.compare : null;
+  const color = compare && compare.direction === "up" ? C.red : C.secondary;
+  const label = t(METRICS[metricId()]);
+  return h("Row", { height: 18, gap: 8, alignItems: "center" }, [
+    TX({ t: label, size: 11, color: C.secondary }),
+    compare && compare.text ? TX({ t: compare.text, size: 11, color }) : null
+  ]);
+}
+function Numbers(v) {
+  const loading = v.status === "loading" && !v.hasData;
+  const dim = !v.hasData && !loading;
+  const rows = Array.isArray(v.rows) ? v.rows : [];
+  const stats = rows.map(
+    (r, i) => StatRow({ label: r.label, value: r.value, loading, dim, blockWidth: i === 0 ? 50 : 42 })
+  );
+  return h(
+    "Column",
+    {
+      width: L.leadingColumnWidth,
+      height: L.cardBodyHeight,
+      gap: 0,
+      tw: v.faded ? "opacity-[0.38]" : ""
+      // 切周期时数字列淡化
+    },
+    [BigNumber(v, { loading, dim }), MetricLabel(v, { loading }), { type: "Spacer" }, ...stats]
+  );
+}
+
+// src/ui/chart-path.js
+var PLOT = {
+  axisHeight: 18,
+  axisGap: 2,
+  width: L.cardContentWidth - L.leadingColumnWidth,
+  // 464 − 160 = 304
+  height: L.cardBodyHeight - 18 - 2,
+  // 148 − axisHeight − axisGap = 128
+  peakY: 18.5,
+  // labelBottom 14 + markerRadius 4 + 0.5
+  zeroY: 126.5,
+  // height − 1.5
+  endDotRadius: 3,
+  bleed: 3
+  // 画布四周留白，避免末端圆点被裁
+};
+var clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+var r22 = (n) => Math.round(n * 100) / 100;
+function project(series, peakY) {
+  const list = Array.isArray(series) ? series.filter((p) => p && Number.isFinite(p.x) && Number.isFinite(p.y)) : [];
+  if (!list.length) return { points: [], topY: PLOT.peakY };
+  let vmax = 0;
+  for (const p of list) vmax = Math.max(vmax, p.y);
+  const topY = clamp(Number.isFinite(peakY) ? peakY : PLOT.peakY, PLOT.peakY, PLOT.zeroY);
+  const scale = vmax > 0 ? (PLOT.zeroY - topY) / vmax : 0;
+  const points = [];
+  for (const p of list) {
+    const x = r22(clamp(p.x, 0, 1) * PLOT.width);
+    if (points.length && x <= points[points.length - 1].x) continue;
+    points.push({ x, y: r22(PLOT.zeroY - Math.max(0, p.y) * scale) });
+  }
+  return { points, topY };
+}
+function tangents(points) {
+  const n = points.length;
+  const hStep = [];
+  const delta = [];
+  for (let i = 0; i < n - 1; i += 1) {
+    const hx = points[i + 1].x - points[i].x;
+    hStep[i] = hx;
+    delta[i] = hx === 0 ? 0 : (points[i + 1].y - points[i].y) / hx;
+  }
+  const m = new Array(n).fill(0);
+  if (n === 1) return m;
+  m[0] = delta[0];
+  m[n - 1] = delta[n - 2];
+  for (let i = 1; i < n - 1; i += 1) {
+    if (delta[i - 1] * delta[i] <= 0) m[i] = 0;
+    else {
+      const w1 = 2 * hStep[i] + hStep[i - 1];
+      const w2 = hStep[i] + 2 * hStep[i - 1];
+      m[i] = (w1 + w2) / (w1 / delta[i - 1] + w2 / delta[i]);
+    }
+  }
+  for (let i = 0; i < n - 1; i += 1) {
+    if (delta[i] === 0) {
+      m[i] = 0;
+      m[i + 1] = 0;
+      continue;
+    }
+    const a = m[i] / delta[i];
+    const b = m[i + 1] / delta[i];
+    const s = a * a + b * b;
+    if (s > 9) {
+      const t2 = 3 / Math.sqrt(s);
+      m[i] = t2 * a * delta[i];
+      m[i + 1] = t2 * b * delta[i];
+    }
+  }
+  return m;
+}
+function strokePath(points) {
+  if (!points.length) return [];
+  const path = [["M", points[0].x, points[0].y]];
+  if (points.length === 1) return path;
+  const m = tangents(points);
+  for (let i = 0; i < points.length - 1; i += 1) {
+    const hx = points[i + 1].x - points[i].x;
+    path.push([
+      "C",
+      r22(points[i].x + hx / 3),
+      r22(points[i].y + m[i] * hx / 3),
+      r22(points[i + 1].x - hx / 3),
+      r22(points[i + 1].y - m[i + 1] * hx / 3),
+      r22(points[i + 1].x),
+      r22(points[i + 1].y)
+    ]);
+  }
+  return path;
+}
+function fillPath(points) {
+  if (!points.length) return [];
+  const line = strokePath(points);
+  const first = points[0];
+  const last = points[points.length - 1];
+  return [...line, ["L", last.x, PLOT.height], ["L", first.x, PLOT.height], ["Z"]];
+}
+function curveCommands(points, topY) {
+  if (!points.length) return [];
+  const commands2 = [];
+  const fill = fillPath(points);
+  const top = Math.floor(clamp(topY, PLOT.peakY, PLOT.height));
+  const span = Math.max(1, PLOT.height - top);
+  for (let y = top; y < PLOT.height; y += 4) {
+    const band = Math.min(4, PLOT.height - y);
+    const t2 = (y + band / 2 - top) / span;
+    commands2.push({
+      op: "clip",
+      rect: { x: 0, y, width: PLOT.width, height: band },
+      commands: [{ op: "path", path: fill, width: 0, color: inkAlpha(0.28 + (0.02 - 0.28) * t2) }]
+    });
+  }
+  commands2.push({ op: "path", path: strokePath(points), width: 1.5, color: C.ink92 });
+  const end = points[points.length - 1];
+  commands2.push({ op: "circle", x: end.x, y: end.y, radius: PLOT.endDotRadius, color: C.ink });
+  return [{ op: "transform", translate: [PLOT.bleed, PLOT.bleed], commands: commands2 }];
+}
+
+// src/ui/chart.js
+function errorLabel(err) {
+  const text2 = String(err || "");
+  if (/key/i.test(text2)) return t("chart.invalidKey");
+  if (/超时|timed out|timeout/i.test(text2)) return t("chart.timeout");
+  return t("chart.loadFailed");
+}
+function busyLabel(text2) {
+  return Center("gap-1.5", [
+    { type: "Spinner", props: { tw: `size-[12px] text-[${C.secondary}]` } },
+    TX({ t: text2, size: 11, color: C.secondary })
+  ]);
+}
+function messageLabel(text2, { size = 13, color = C.secondary, tw = "", tooltip } = {}) {
+  return Center("", [TX({ t: text2, size, color, tw, tooltip })]);
+}
+function Plot(v, points, topY) {
+  const faded = !!v.faded;
+  const loading = v.status === "loading" && !v.hasData;
+  const empty = v.status === "ready" && !v.hasData && !loading && !v.error;
+  const hasCurve = points.length > 0 && !loading;
+  const layers = [];
+  if (hasCurve) {
+    const marks = [];
+    if (!faded && v.peak && v.peak.label) {
+      marks.push(Abs("left-0 top-[2px]", TX({ t: v.peak.label, size: 11, mono: true, color: C.secondary })));
+      marks.push(Hairline({ dashed: true, color: C.dash, tw: "absolute left-0 right-0 top-[18px]" }));
+    }
+    const ticks = (v.axis && Array.isArray(v.axis.ticks) ? v.axis.ticks : []) || [];
+    if (!faded) {
+      for (const tick of ticks) {
+        if (!tick || !Number.isFinite(tick.x)) continue;
+        marks.push(
+          Hairline({
+            vertical: true,
+            length: 4,
+            color: C.tick,
+            tw: `absolute top-[124px] left-[${Math.round(Math.max(0, Math.min(1, tick.x)) * PLOT.width)}px]`
+          })
+        );
+      }
+    }
+    layers.push(
+      h("Box", { tw: `absolute left-0 top-0 w-[${PLOT.width}px] h-[${PLOT.height}px] ${faded ? "opacity-30" : ""}` }, [
+        {
+          type: "Canvas",
+          key: "trend",
+          props: {
+            width: PLOT.width + PLOT.bleed * 2,
+            height: PLOT.height + PLOT.bleed * 2,
+            tw: `absolute left-[-${PLOT.bleed}px] top-[-${PLOT.bleed}px]`,
+            commands: curveCommands(points, topY)
+          }
+        },
+        Hairline({ color: C.ink14, tw: "absolute left-0 right-0 bottom-0" }),
+        ...marks
+      ])
+    );
+  } else {
+    layers.push(Hairline({ color: loading ? C.baseline : C.ink14, tw: "absolute left-0 right-0 bottom-0" }));
+  }
+  if (loading || faded && hasCurve) layers.push(busyLabel(t("common.loading")));
+  else if (empty) layers.push(messageLabel(t("common.noData")));
+  else if (!hasCurve && v.error) {
+    layers.push(
+      messageLabel(errorLabel(v.error), {
+        size: 11,
+        tw: "whitespace-normal line-clamp-2 text-center",
+        tooltip: String(v.error)
+      })
+    );
+  }
+  return h("Box", { width: PLOT.width, height: PLOT.height, tw: "relative" }, layers);
+}
+function Axis(v, hasCurve) {
+  const axis = v.axis || {};
+  const ticks = Array.isArray(axis.ticks) ? axis.ticks : [];
+  const end = axis.end;
+  const endIsWord = typeof end === "string" && end.length > 0 && !/^\d/.test(end);
+  const children = [];
+  if (hasCurve && axis.start) {
+    children.push(
+      TX({ t: axis.start, size: 11, mono: true, color: C.secondary, tw: "absolute left-0 top-0 h-[18px] leading-[18px]" })
+    );
+  }
+  if (hasCurve) {
+    for (const tick of ticks) {
+      if (!tick || !Number.isFinite(tick.x) || !tick.label) continue;
+      const x = Math.round(Math.max(0, Math.min(1, tick.x)) * PLOT.width - 40);
+      children.push(
+        TX({
+          t: tick.label,
+          size: 11,
+          mono: true,
+          color: C.secondary,
+          tw: `absolute top-0 left-[${x}px] w-[80px] h-[18px] leading-[18px] text-center`
+        })
+      );
+    }
+  }
+  if (hasCurve && end) {
+    children.push(
+      endIsWord ? TX({ t: end, size: 11, weight: "medium", color: C.text, tw: "absolute right-0 top-0 h-[18px] leading-[18px]" }) : TX({ t: end, size: 11, mono: true, color: C.secondary, tw: "absolute right-0 top-0 h-[18px] leading-[18px]" })
+    );
+  }
+  return h("Box", { width: PLOT.width, height: PLOT.axisHeight, tw: "relative" }, children);
+}
+function Trend(v) {
+  const { points, topY } = project(v.series, v.peak && v.peak.y);
+  const hasCurve = points.length > 0 && !(v.status === "loading" && !v.hasData);
+  return h(
+    "Column",
+    { width: PLOT.width, height: L.cardBodyHeight, gap: PLOT.axisGap, tw: "shrink-0" },
+    Plot(v, points, topY),
+    Axis(v, hasCurve)
+  );
+}
+
+// src/ui/footer.js
+function expandButton() {
+  const expanded = !!state.expanded;
+  const label = expanded ? t("footer.collapse") : t("footer.expand");
+  return h("Row", { gap: 8, alignItems: "center", onClick: toggleExpanded }, [
+    TX({ t: label, size: 13, color: C.text }),
+    ICO({ name: expanded ? "chevronUp" : "chevronDown", size: 9, color: C.text, opacity: 0.7 })
+  ]);
+}
+function SyncBlock(v, env) {
+  const sync = syncLabel(v.sync);
+  const refresh = () => reload(env);
+  const tooltip = sync.detail || t("footer.syncTooltip");
+  const retryLabel = t("footer.retry");
+  if (sync.kind === "syncing") {
+    return h("Row", { gap: 6, alignItems: "center" }, [
+      { type: "Spinner", props: { tw: `size-[12px] text-[${C.secondary}]` } },
+      TX({ t: sync.suffix, size: 11, color: C.secondary })
+    ]);
+  }
+  if (sync.kind === "error") {
+    return h("Row", { gap: 6, alignItems: "center", onClick: refresh }, [
+      ICO({ name: "alert", size: 12, color: C.red }),
+      TX({ t: sync.suffix, size: 11, color: C.strong, tooltip }),
+      TX({ t: retryLabel, size: 11, weight: "medium", color: C.text, tw: "pl-0.5" })
+    ]);
+  }
+  return h("Row", { gap: 6, alignItems: "center", onClick: refresh }, [
+    ICO({ name: "sync", size: 12, color: C.secondary }),
+    h("Row", { gap: 0, alignItems: "center" }, [
+      sync.prefix ? TX({ t: sync.prefix, size: 11, color: C.secondary }) : null,
+      sync.num ? TX({ t: sync.num, size: 11, mono: true, color: C.secondary }) : null,
+      TX({ t: sync.suffix, size: 11, color: C.secondary, tooltip })
+    ])
+  ]);
+}
+function Footer(v, env) {
+  return h(
+    "Row",
+    {
+      height: L.footerHeight,
+      // 含上下内边距（宿主按 border-box 计）
+      alignItems: "center",
+      paddingX: L.textInset,
+      paddingTop: 10,
+      paddingBottom: 10
+    },
+    [expandButton(), { type: "Spacer" }, SyncBlock(v, env)]
+  );
+}
+
+// src/share.js
+function host() {
+  return typeof $metrix !== "undefined" && $metrix ? $metrix : null;
+}
+function toast(message) {
+  const metrix = host();
+  if (metrix && typeof metrix.toast === "function") metrix.toast(message);
+}
+var reason = (err) => String(err && err.message || err || t("error.unknown"));
+async function supported(metrix, name) {
+  if (typeof metrix.caniuse !== "function") return false;
+  try {
+    return !!await metrix.caniuse(name);
+  } catch {
+    return false;
+  }
+}
+async function capture(metrix) {
+  if (!metrix.panel || typeof metrix.panel.screenshot !== "function") {
+    throw new Error(t("toast.noScreenshot"));
+  }
+  return metrix.panel.screenshot({ output: "blob", scale: 2, theme: "dark" });
+}
+async function copyPanel() {
+  const metrix = host();
+  if (!metrix) return toast(t("toast.noScreenshot"));
+  try {
+    if (!await supported(metrix, "panel.screenshot")) return toast(t("toast.noScreenshot"));
+    if (typeof navigator === "undefined" || !navigator.clipboard || typeof ClipboardItem !== "function") {
+      return toast(t("toast.noClipboard"));
+    }
+    const blob = await capture(metrix);
+    if (!blob) return toast(t("toast.captureFailed"));
+    await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+    toast(t("toast.copied"));
+  } catch (err) {
+    toast(t("toast.copyFailed", reason(err)));
+  }
+}
+async function savePanel() {
+  const metrix = host();
+  if (!metrix) return toast(t("toast.noScreenshot"));
+  try {
+    if (!await supported(metrix, "panel.screenshot")) return toast(t("toast.noScreenshot"));
+    if (typeof metrix.showSaveDialog !== "function" || typeof metrix.writeFile !== "function" || !await supported(metrix, "dialog")) {
+      return toast(t("toast.noSaveDialog"));
+    }
+    const blob = await capture(metrix);
+    if (!blob) return toast(t("toast.captureFailed"));
+    const dest = await metrix.showSaveDialog({ defaultPath: fileName() });
+    if (!dest) return;
+    await metrix.writeFile(dest, await blob.arrayBuffer());
+    toast(t("toast.saved", dest));
+  } catch (err) {
+    toast(t("toast.saveFailed", reason(err)));
+  }
+}
+function fileName() {
+  const now = /* @__PURE__ */ new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  return `vibe-usage-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}.png`;
+}
+
+// src/ui/header.js
+function webLink(label, url) {
+  return h("Row", { gap: 3, alignItems: "center" }, [
+    { type: "Link", props: { text: label, url, tw: `text-[13px] text-[${C.secondary}] hover:text-[${C.text}]` } },
+    ICO({ name: "arrowUpRight", size: 7, color: C.secondary, opacity: 0.8 })
+  ]);
+}
+function shareButton() {
+  return h(
+    "Row",
+    {
+      key: "share-button",
+      width: 14,
+      height: 14,
+      tw: "items-center justify-center",
+      onClick: () => copyPanel()
+    },
+    [ICO({ name: "share", size: 12, color: C.secondary })]
+  );
+}
+function Header() {
+  return h(
+    "Row",
+    {
+      height: L.headerHeight,
+      // 含上下内边距（宿主按 border-box 计）
+      gap: 16,
+      alignItems: "center",
+      paddingX: L.textInset,
+      paddingTop: 12,
+      paddingBottom: 8
+    },
+    [
+      TX({ t: "Vibe Usage", size: 13, weight: "semibold", tracking: -0.13 }),
+      { type: "Spacer" },
+      webLink(t("header.web"), LINKS.web),
+      webLink(t("header.rank"), LINKS.rank),
+      shareButton()
+    ]
+  );
+}
+
+// src/ui/panel.js
+var EXPANDED_HEIGHT = DETAILS_HEIGHT + L.cardSpacing + HEATMAP_HEIGHT;
+var FILTER_MENU_HEIGHT = 0;
+function FilterButton(v) {
+  const count = filterCount(v);
+  const open = !!v.filterOpen;
+  const active = open || count > 0;
+  const cls2 = [
+    "rounded-full items-center justify-center",
+    count > 0 ? "px-[6px] gap-[2px]" : "w-[26px]",
+    open ? `bg-[${C.chip}]` : ""
+  ].filter(Boolean).join(" ");
+  return h("Row", { key: "filter-button", height: 20, tw: cls2, onClick: () => toggleFilterMenu() }, [
+    ICO({ name: "filter", size: 12, color: active ? C.text : C.secondary }),
+    count > 0 ? TX({ t: String(count), size: 11, mono: true, color: C.text, tw: "leading-none", hover: C.text }) : null
+  ]);
+}
+function ChipRow(v) {
+  const chips = RANGES.map(
+    (r) => Chip({
+      label: rangeLabel(r.id),
+      selected: v.range === r.id,
+      mono: r.id !== "today",
+      // 只有「今天」用比例字体
+      onClick: () => setRange(r.id)
+    })
+  );
+  const custom = v.custom ? customLabel(v.custom) : "";
+  return h("Row", { gap: 2, alignItems: "center" }, [
+    ...chips,
+    custom ? Chip({ label: custom, selected: true, mono: true, onClick: clearCustomRange }) : null,
+    Hairline({ vertical: true, length: 12, color: C.chipDivider }),
+    // 1 × 12，与 chip 行同高居中
+    FilterButton(v)
+  ]);
+}
+function RecentUsageCard(v) {
+  return Card({
+    children: h("Column", { gap: 8 }, [
+      CardTitle({ title: t("panel.title"), children: ChipRow(v) }),
+      h("Row", { height: L.cardBodyHeight }, [Numbers(v), Trend(v)])
+    ])
+  });
+}
+function panel(env) {
+  const v = view();
+  const expanded = !!state.expanded;
+  return {
+    type: "Column",
+    props: {
+      preferredWidth: L.panelWidth,
+      // 筛选菜单是 Popover，但宿主按窗口高度裁剪：打开时把面板临时加高，菜单才有空间
+      preferredHeight: L.panelHeight + (expanded ? EXPANDED_HEIGHT : 0) + (v.filterOpen ? FILTER_MENU_HEIGHT : 0),
+      background: C.panel,
+      gap: 0,
+      fill: true,
+      // 背景铺满内容区，避免边角露出宿主底色
+      tw: "relative"
+      // 覆盖层（筛选菜单）锚点用，不影响布局
+    },
+    children: [
+      Header(),
+      // 卡片与展开区同属 paddingX 12 的列：标题下 4pt 空白 + 卡片间距 8
+      h("Column", { paddingX: L.cardInset, paddingTop: L.headerGap, gap: L.cardSpacing }, [
+        RecentUsageCard(v),
+        expanded ? Details(v) : null,
+        expanded ? Heatmap(v) : null
+      ]),
+      Footer(v, env),
+      // 筛选菜单：宿主绘制的覆盖层，不参与布局（高度仍是 290 / 986）
+      FilterMenu(v)
+    ].filter(Boolean)
+  };
+}
+
+// src/brand-mark.js
+var U_PATH = "M231.612 186.854H221.856V177.098H231.612V186.854ZM231.612 196.61H221.856V186.854H231.612V196.61ZM231.612 206.366H221.856V196.61H231.612V206.366ZM231.612 216.122H221.856V206.366H231.612V216.122ZM231.612 225.878H221.856V216.122H231.612V225.878ZM231.612 235.634H221.856V225.878H231.612V235.634ZM231.612 245.39H221.856V235.634H231.612V245.39ZM231.612 255.146H221.856V245.39H231.612V255.146ZM231.612 264.902H221.856V255.146H231.612V264.902ZM231.612 274.659H221.856V264.902H231.612V274.659ZM231.612 284.415H221.856V274.659H231.612V284.415ZM231.612 294.171H221.856V284.415H231.612V294.171ZM231.612 303.927H221.856V294.171H231.612V303.927ZM231.612 313.683H221.856V303.927H231.612V313.683ZM231.612 323.439H221.856V313.683H231.612V323.439ZM241.368 323.439H231.612V313.683H241.368V323.439ZM241.368 313.683H231.612V303.927H241.368V313.683ZM241.368 303.927H231.612V294.171H241.368V303.927ZM241.368 294.171H231.612V284.415H241.368V294.171ZM241.368 284.415H231.612V274.659H241.368V284.415ZM241.368 274.659H231.612V264.902H241.368V274.659ZM241.368 264.902H231.612V255.146H241.368V264.902ZM251.124 255.146H241.368V245.39H251.124V255.146ZM251.124 245.39H241.368V235.634H251.124V245.39ZM251.124 235.634H241.368V225.878H251.124V235.634ZM251.124 225.878H241.368V216.122H251.124V225.878ZM251.124 216.122H241.368V206.366H251.124V216.122ZM251.124 206.366H241.368V196.61H251.124V206.366ZM251.124 196.61H241.368V186.854H251.124V196.61ZM251.124 186.854H241.368V177.098H251.124V186.854ZM260.88 186.854H251.124V177.098H260.88V186.854ZM270.636 186.854H260.88V177.098H270.636V186.854ZM270.636 196.61H260.88V186.854H270.636V196.61ZM270.636 206.366H260.88V196.61H270.636V206.366ZM270.636 216.122H260.88V206.366H270.636V216.122ZM270.636 225.878H260.88V216.122H270.636V225.878ZM270.636 235.634H260.88V225.878H270.636V235.634ZM270.636 245.39H260.88V235.634H270.636V245.39ZM270.636 255.146H260.88V245.39H270.636V255.146ZM260.88 255.146H251.124V245.39H260.88V255.146ZM260.88 264.902H251.124V255.146H260.88V264.902ZM260.88 245.39H251.124V235.634H260.88V245.39ZM260.88 235.634H251.124V225.878H260.88V235.634ZM260.88 225.878H251.124V216.122H260.88V225.878ZM260.88 216.122H251.124V206.366H260.88V216.122ZM260.88 206.366H251.124V196.61H260.88V206.366ZM260.88 196.61H251.124V186.854H260.88V196.61ZM241.368 186.854H231.612V177.098H241.368V186.854ZM241.368 196.61H231.612V186.854H241.368V196.61ZM241.368 206.366H231.612V196.61H241.368V206.366ZM241.368 216.122H231.612V206.366H241.368V216.122ZM241.368 225.878H231.612V216.122H241.368V225.878ZM241.368 235.634H231.612V225.878H241.368V235.634ZM241.368 245.39H231.612V235.634H241.368V245.39ZM241.368 255.146H231.612V245.39H241.368V255.146ZM231.612 352.707H221.856V342.951H231.612V352.707ZM231.612 342.951H221.856V333.195H231.612V342.951ZM231.612 333.195H221.856V323.439H231.612V333.195ZM260.88 372.22H251.124V362.463H260.88V372.22ZM260.88 352.707H251.124V342.951H260.88V352.707ZM260.88 342.951H251.124V333.195H260.88V342.951ZM260.88 333.195H251.124V323.439H260.88V333.195ZM260.88 323.439H251.124V313.683H260.88V323.439ZM260.88 313.683H251.124V303.927H260.88V313.683ZM260.88 303.927H251.124V294.171H260.88V303.927ZM260.88 294.171H251.124V284.415H260.88V294.171ZM270.636 284.415H260.88V274.659H270.636V284.415ZM270.636 274.659H260.88V264.902H270.636V274.659ZM270.636 264.902H260.88V255.146H270.636V264.902ZM270.636 294.171H260.88V284.415H270.636V294.171ZM270.636 303.927H260.88V294.171H270.636V303.927ZM270.636 313.683H260.88V303.927H270.636V313.683ZM270.636 323.439H260.88V313.683H270.636V323.439ZM270.636 333.195H260.88V323.439H270.636V333.195ZM270.636 342.951H260.88V333.195H270.636V342.951ZM270.636 352.707H260.88V342.951H270.636V352.707ZM270.636 362.463H260.88V352.707H270.636V362.463ZM270.636 372.22H260.88V362.463H270.636V372.22ZM270.636 381.976H260.88V372.22H270.636V381.976ZM260.88 362.463H251.124V352.707H260.88V362.463ZM270.636 391.732H260.88V381.976H270.636V391.732ZM270.636 401.488H260.88V391.732H270.636V401.488ZM251.124 372.22H241.368V362.463H251.124V372.22ZM251.124 362.463H241.368V352.707H251.124V362.463ZM251.124 352.707H241.368V342.951H251.124V352.707ZM241.368 342.951H231.612V333.195H241.368V342.951ZM241.368 333.195H231.612V323.439H241.368V333.195ZM241.368 352.707H231.612V342.951H241.368V352.707ZM241.368 362.463H231.612V352.707H241.368V362.463ZM251.124 342.951H241.368V333.195H251.124V342.951ZM251.124 333.195H241.368V323.439H251.124V333.195ZM251.124 323.439H241.368V313.683H251.124V323.439ZM251.124 313.683H241.368V303.927H251.124V313.683ZM251.124 303.927H241.368V294.171H251.124V303.927ZM251.124 294.171H241.368V284.415H251.124V294.171ZM251.124 284.415H241.368V274.659H251.124V284.415ZM251.124 274.659H241.368V264.902H251.124V274.659ZM251.124 264.902H241.368V255.146H251.124V264.902ZM260.88 274.659H251.124V264.902H260.88V274.659ZM260.88 284.415H251.124V274.659H260.88V284.415ZM338.929 186.854H329.173V177.098H338.929V186.854ZM338.929 196.61H329.173V186.854H338.929V196.61ZM338.929 206.366H329.173V196.61H338.929V206.366ZM338.929 216.122H329.173V206.366H338.929V216.122ZM338.929 225.878H329.173V216.122H338.929V225.878ZM338.929 235.634H329.173V225.878H338.929V235.634ZM338.929 245.39H329.173V235.634H338.929V245.39ZM338.929 255.146H329.173V245.39H338.929V255.146ZM338.929 264.902H329.173V255.146H338.929V264.902ZM338.929 274.659H329.173V264.902H338.929V274.659ZM338.929 284.415H329.173V274.659H338.929V284.415ZM338.929 294.171H329.173V284.415H338.929V294.171ZM338.929 303.927H329.173V294.171H338.929V303.927ZM338.929 313.683H329.173V303.927H338.929V313.683ZM338.929 323.439H329.173V313.683H338.929V323.439ZM348.685 323.439H338.929V313.683H348.685V323.439ZM348.685 313.683H338.929V303.927H348.685V313.683ZM348.685 303.927H338.929V294.171H348.685V303.927ZM348.685 294.171H338.929V284.415H348.685V294.171ZM348.685 284.415H338.929V274.659H348.685V284.415ZM348.685 274.659H338.929V264.902H348.685V274.659ZM348.685 264.902H338.929V255.146H348.685V264.902ZM358.441 255.146H348.685V245.39H358.441V255.146ZM358.441 245.39H348.685V235.634H358.441V245.39ZM358.441 235.634H348.685V225.878H358.441V235.634ZM358.441 225.878H348.685V216.122H358.441V225.878ZM358.441 216.122H348.685V206.366H358.441V216.122ZM358.441 206.366H348.685V196.61H358.441V206.366ZM358.441 196.61H348.685V186.854H358.441V196.61ZM358.441 186.854H348.685V177.098H358.441V186.854ZM368.197 186.854H358.441V177.098H368.197V186.854ZM377.954 186.854H368.197V177.098H377.954V186.854ZM377.954 196.61H368.197V186.854H377.954V196.61ZM377.954 206.366H368.197V196.61H377.954V206.366ZM377.954 216.122H368.197V206.366H377.954V216.122ZM377.954 225.878H368.197V216.122H377.954V225.878ZM377.954 235.634H368.197V225.878H377.954V235.634ZM377.954 245.39H368.197V235.634H377.954V245.39ZM377.954 255.146H368.197V245.39H377.954V255.146ZM368.197 255.146H358.441V245.39H368.197V255.146ZM368.197 264.902H358.441V255.146H368.197V264.902ZM368.197 245.39H358.441V235.634H368.197V245.39ZM368.197 235.634H358.441V225.878H368.197V235.634ZM368.197 225.878H358.441V216.122H368.197V225.878ZM368.197 216.122H358.441V206.366H368.197V216.122ZM368.197 206.366H358.441V196.61H368.197V206.366ZM368.197 196.61H358.441V186.854H368.197V196.61ZM348.685 186.854H338.929V177.098H348.685V186.854ZM348.685 196.61H338.929V186.854H348.685V196.61ZM348.685 206.366H338.929V196.61H348.685V206.366ZM348.685 216.122H338.929V206.366H348.685V216.122ZM348.685 225.878H338.929V216.122H348.685V225.878ZM348.685 235.634H338.929V225.878H348.685V235.634ZM348.685 245.39H338.929V235.634H348.685V245.39ZM348.685 255.146H338.929V245.39H348.685V255.146ZM338.929 401.488H329.173V391.732H338.929V401.488ZM338.929 391.732H329.173V381.976H338.929V391.732ZM338.929 381.976H329.173V372.22H338.929V381.976ZM338.929 372.22H329.173V362.463H338.929V372.22ZM338.929 362.463H329.173V352.707H338.929V362.463ZM338.929 352.707H329.173V342.951H338.929V352.707ZM338.929 342.951H329.173V333.195H338.929V342.951ZM338.929 333.195H329.173V323.439H338.929V333.195ZM368.197 372.22H358.441V362.463H368.197V372.22ZM368.197 352.707H358.441V342.951H368.197V352.707ZM368.197 342.951H358.441V333.195H368.197V342.951ZM368.197 333.195H358.441V323.439H368.197V333.195ZM368.197 323.439H358.441V313.683H368.197V323.439ZM368.197 313.683H358.441V303.927H368.197V313.683ZM368.197 303.927H358.441V294.171H368.197V303.927ZM368.197 294.171H358.441V284.415H368.197V294.171ZM377.954 284.415H368.197V274.659H377.954V284.415ZM377.954 274.659H368.197V264.902H377.954V274.659ZM377.954 264.902H368.197V255.146H377.954V264.902ZM377.954 294.171H368.197V284.415H377.954V294.171ZM377.954 303.927H368.197V294.171H377.954V303.927ZM377.954 313.683H368.197V303.927H377.954V313.683ZM377.954 323.439H368.197V313.683H377.954V323.439ZM377.954 333.195H368.197V323.439H377.954V333.195ZM377.954 342.951H368.197V333.195H377.954V342.951ZM377.954 352.707H368.197V342.951H377.954V352.707ZM377.954 362.463H368.197V352.707H377.954V362.463ZM368.197 362.463H358.441V352.707H368.197V362.463ZM358.441 381.976H348.685V372.22H358.441V381.976ZM358.441 372.22H348.685V362.463H358.441V372.22ZM358.441 362.463H348.685V352.707H358.441V362.463ZM358.441 352.707H348.685V342.951H358.441V352.707ZM348.685 342.951H338.929V333.195H348.685V342.951ZM348.685 333.195H338.929V323.439H348.685V333.195ZM348.685 352.707H338.929V342.951H348.685V352.707ZM348.685 362.463H338.929V352.707H348.685V362.463ZM348.685 372.22H338.929V362.463H348.685V372.22ZM348.685 381.976H338.929V372.22H348.685V381.976ZM348.685 391.732H338.929V381.976H348.685V391.732ZM358.441 342.951H348.685V333.195H358.441V342.951ZM358.441 333.195H348.685V323.439H358.441V333.195ZM358.441 323.439H348.685V313.683H358.441V323.439ZM358.441 313.683H348.685V303.927H358.441V313.683ZM358.441 303.927H348.685V294.171H358.441V303.927ZM358.441 294.171H348.685V284.415H358.441V294.171ZM358.441 284.415H348.685V274.659H358.441V284.415ZM358.441 274.659H348.685V264.902H358.441V274.659ZM358.441 264.902H348.685V255.146H358.441V264.902ZM368.197 274.659H358.441V264.902H368.197V274.659ZM368.197 284.415H358.441V274.659H368.197V284.415ZM290.149 421H280.393V411.244H290.149V421ZM299.905 421H290.149V411.244H299.905V421ZM309.661 421H299.905V411.244H309.661V421ZM319.417 421H309.661V411.244H319.417V421ZM329.173 411.244H319.417V401.488H329.173V411.244ZM319.417 411.244H309.661V401.488H319.417V411.244ZM309.661 411.244H299.905V401.488H309.661V411.244ZM299.905 411.244H290.149V401.488H299.905V411.244ZM290.149 411.244H280.393V401.488H290.149V411.244ZM280.393 411.244H270.636V401.488H280.393V411.244ZM280.393 401.488H270.636V391.732H280.393V401.488ZM280.393 391.732H270.636V381.976H280.393V391.732ZM290.149 401.488H280.393V391.732H290.149V401.488ZM299.905 401.488H290.149V391.732H299.905V401.488ZM309.661 401.488H299.905V391.732H309.661V401.488ZM319.417 401.488H309.661V391.732H319.417V401.488ZM329.173 401.488H319.417V391.732H329.173V401.488ZM329.173 391.732H319.417V381.976H329.173V391.732ZM319.417 391.732H309.661V381.976H319.417V391.732ZM309.661 391.732H299.905V381.976H309.661V391.732ZM299.905 391.732H290.149V381.976H299.905V391.732ZM290.149 391.732H280.393V381.976H290.149V391.732ZM280.393 381.976H270.636V372.22H280.393V381.976ZM290.149 381.976H280.393V372.22H290.149V381.976ZM329.173 381.976H319.417V372.22H329.173V381.976ZM319.417 381.976H309.661V372.22H319.417V381.976ZM329.173 372.22H319.417V362.463H329.173V372.22ZM280.393 372.22H270.636V362.463H280.393V372.22ZM260.88 391.732H251.124V381.976H260.88V391.732ZM260.88 381.976H251.124V372.22H260.88V381.976ZM251.124 381.976H241.368V372.22H251.124V381.976ZM241.368 372.22H231.612V362.463H241.368V372.22ZM231.612 362.463H221.856V352.707H231.612V362.463ZM280.393 362.463H270.636V352.707H280.393V362.463ZM290.149 372.22H280.393V362.463H290.149V372.22ZM299.905 381.976H290.149V372.22H299.905V381.976ZM309.661 381.976H299.905V372.22H309.661V381.976ZM319.417 372.22H309.661V362.463H319.417V372.22ZM329.173 362.463H319.417V352.707H329.173V362.463ZM299.905 372.22H290.149V362.463H299.905V372.22ZM309.661 372.22H299.905V362.463H309.661V372.22ZM290.149 362.463H280.393V352.707H290.149V362.463ZM280.393 352.707H270.636V342.951H280.393V352.707ZM319.417 362.463H309.661V352.707H319.417V362.463ZM329.173 352.707H319.417V342.951H329.173V352.707Z";
+
+// src/brand.js
+var U = U_PATH;
+var FRAME = '<rect x="60" y="540" width="480" height="60"/><rect x="60" width="420" height="60"/><rect x="540" y="120" width="60" height="480"/><rect width="60" height="540"/><rect x="480" y="60" width="60" height="60"/>';
+var ICON = "data:image/svg+xml," + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect width="600" height="600" fill="#fff"/><g fill="#000">${FRAME}<path d="${U}"/></g></svg>`
+);
+var U_SMALL = "M222 177V323A78 98 0 0 0 378 323V177H358.5V323A58.5 78.5 0 0 1 241.5 323V177Z";
+var MARK_SMALL = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="currentColor">${FRAME}<path d="${U_SMALL}"/></svg>`;
+var MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="currentColor">${FRAME}<path d="${U}"/></svg>`;
+
+// src/ui/widget.js
+var ICON2 = MARK;
+var MEDIUM_CHART_WIDTH = 152;
+var LARGE_CHART_WIDTH = 260;
+var node = (type, props, children) => {
+  const out = { type, props: { ...props || {} } };
+  const kids = (children || []).filter((child) => child);
+  if (kids.length) out.children = kids;
+  return out;
+};
+var text = (value, { size = 12, weight, color = "primary", maxLines } = {}) => {
+  const props = { text: value == null ? "" : String(value), fontSize: size, color };
+  if (weight) props.fontWeight = weight;
+  if (maxLines) props.maxLines = maxLines;
+  return { type: "Text", props };
+};
+var spacer = () => ({ type: "Spacer", props: {} });
+var todayCost = (v) => v && v.today && v.today.cost || "\u2014";
+var todayTokens = (v) => v && v.today && v.today.tokens || "\u2014";
+function statusText(v) {
+  if (!v || v.status === "idle") return t("sync.never");
+  if (v.status === "loading") return t("sync.syncing");
+  if (v.status === "error") return t("sync.failed");
+  return t("widget.today");
+}
+function heading(v) {
+  return node("Row", { gap: 6, alignItems: "center" }, [
+    { type: "Icon", props: { svg: ICON2, size: 12, color: "accent" } },
+    text("Vibe Usage", { size: 12, weight: 600, maxLines: 1 }),
+    spacer(),
+    text(statusText(v), { size: 11, color: "secondary", maxLines: 1 })
+  ]);
+}
+function hero(v, size) {
+  return node("Column", { gap: 2 }, [
+    text(todayCost(v), { size, weight: 700, maxLines: 1 }),
+    node("Row", { gap: 4, alignItems: "center" }, [
+      text("Token", { size: 11, color: "secondary" }),
+      text(todayTokens(v), { size: 12, weight: 600, maxLines: 1 })
+    ])
+  ]);
+}
+function errorLine(v) {
+  if (!v || v.status !== "error") return null;
+  return text(v.error || t("sync.failed"), { size: 10, color: "warning", maxLines: 1 });
+}
+function areaChart(v, { height, width, limit }) {
+  const series = v && Array.isArray(v.series) ? v.series : [];
+  const points = (limit ? series.slice(-limit) : series).map(
+    (point) => point && Number.isFinite(point.y) ? point.y : 0
+  );
+  if (!points.length) {
+    return node("Box", { height, width }, [text("\u2014", { size: 11, color: "secondary" })]);
+  }
+  return {
+    type: "Chart",
+    props: { type: "area", height, width, series: [{ color: "accent", points }] }
+  };
+}
+function modelRows(v) {
+  const models = v && v.dist && Array.isArray(v.dist.models) ? v.dist.models.slice(0, 3) : [];
+  if (!models.length) return [text(t("widget.noModels"), { size: 11, color: "secondary" })];
+  return models.map(
+    (model) => node("Row", { gap: 6, alignItems: "center" }, [
+      text(model.label, { size: 12, maxLines: 1 }),
+      spacer(),
+      text(tokens(model.tokens), { size: 12, weight: 600 })
+    ])
+  );
+}
+function widget(v) {
+  return { small: small(v), medium: medium(v), large: large(v) };
+}
+function small(v) {
+  return node("Column", { gap: 4, padding: 12 }, [
+    heading(v),
+    spacer(),
+    hero(v, 28),
+    spacer(),
+    errorLine(v)
+  ]);
+}
+function medium(v) {
+  return node("Column", { gap: 6, padding: 12 }, [
+    heading(v),
+    spacer(),
+    node("Row", { gap: 16, alignItems: "end" }, [
+      hero(v, 24),
+      node("Column", { gap: 2, width: MEDIUM_CHART_WIDTH }, [
+        areaChart(v, { height: 48, width: MEDIUM_CHART_WIDTH, limit: 7 }),
+        node("Row", { gap: 4, alignItems: "center" }, [
+          text(t("widget.last7d"), { size: 11, color: "secondary" }),
+          spacer(),
+          text("Token", { size: 11, color: "secondary" })
+        ])
+      ])
+    ]),
+    errorLine(v),
+    spacer()
+  ]);
+}
+function large(v) {
+  return node("Column", { gap: 8, padding: 12 }, [
+    heading(v),
+    node("Row", { gap: 12, alignItems: "end" }, [
+      hero(v, 30),
+      spacer(),
+      text(rangeLabel(v && v.range || "today"), { size: 11, color: "secondary" })
+    ]),
+    areaChart(v, { height: 64, width: LARGE_CHART_WIDTH }),
+    { type: "Divider", props: { orientation: "horizontal" } },
+    text(t("widget.topModels"), { size: 11, weight: 600, color: "secondary" }),
+    ...modelRows(v),
+    errorLine(v),
+    spacer()
+  ]);
+}
+
+// src/ui/tray.js
+var ICON3 = "data:image/svg+xml," + encodeURIComponent(MARK);
+var ICON_W = 14;
+var GAP = 7;
+var PAD = 4;
+var charW = (text2, size) => Math.ceil(String(text2).length * size * 0.62);
+var clampW = (w) => Math.max(16, Math.min(240, Math.ceil(w)));
+var contentSupported = false;
+var iconSupported = false;
+var contentProbe = null;
+function trayContentSupported() {
+  if (!contentProbe) contentProbe = probeTrayContent();
+  return contentProbe;
+}
+async function probeTrayContent() {
+  const probe = async (name) => {
+    try {
+      return typeof $metrix !== "undefined" && !!$metrix && typeof $metrix.caniuse === "function" && !!await $metrix.caniuse(name);
+    } catch {
+      return false;
+    }
+  };
+  contentSupported = await probe("render.tray.content");
+  iconSupported = contentSupported && await probe("render.tray.content.icon");
+  return contentSupported;
+}
+var todayValue = (v, key) => v && v.today && v.today[key] || "\u2014";
+function trayOutput(v, format = "both") {
+  const cost = todayValue(v, "cost");
+  const tokens2 = todayValue(v, "tokens");
+  const mode = ["both", "cost", "tokens", "icon"].includes(format) ? format : "both";
+  const title = mode === "icon" ? "" : mode === "tokens" ? tokens2 : mode === "cost" ? cost : `${cost} \xB7 ${tokens2}`;
+  const output = { title, icon: ICON3, iconTemplate: true, tooltip: `${cost} \xB7 ${tokens2}` };
+  if (!contentSupported) return output;
+  const parts2 = mode === "both" ? [
+    { text: cost, size: 12, weight: 600 },
+    { text: tokens2, size: 11, weight: 400 }
+  ] : mode === "cost" ? [{ text: cost, size: 12, weight: 600 }] : mode === "tokens" ? [{ text: tokens2, size: 12, weight: 600 }] : [];
+  const children = [];
+  if (iconSupported) children.push({ type: "Icon", props: { svg: MARK_SMALL, fontSize: ICON_W } });
+  for (const part of parts2) {
+    children.push({ type: "Text", props: { text: part.text, fontSize: part.size, fontWeight: part.weight } });
+  }
+  const gaps = Math.max(0, children.length - 1);
+  const gap = gaps > 0 ? GAP : 0;
+  const width = clampW(
+    (iconSupported ? ICON_W : 0) + gaps * GAP + parts2.reduce((sum, part) => sum + charW(part.text, part.size), 0) + PAD
+  );
+  output.content = {
+    type: "Row",
+    props: { width, height: 22, gap, alignItems: "center", justify: "center" },
+    children
+  };
+  return output;
+}
+var run = (action) => () => {
+  if (typeof action === "function") action();
+};
+function trayMenu(v, actions2 = {}) {
+  const current = v && v.range;
+  const items = RANGES.map((range) => ({
+    id: `range-${range.id}`,
+    label: rangeLabel(range.id),
+    checked: range.id === current,
+    onClick: () => setRange(range.id)
+  }));
+  items.push({ separator: true });
+  items.push({ id: "copy-image", label: t("tray.copyImage"), onClick: run(actions2.copyImage) });
+  items.push({ id: "save-image", label: t("tray.saveImage"), onClick: run(actions2.saveImage) });
+  items.push({ id: "open-web", label: t("tray.openWeb"), onClick: run(actions2.openWeb) });
+  items.push({ id: "open-rank", label: t("tray.openRank"), onClick: run(actions2.openRank) });
+  return items;
+}
+
+// src/main.js
+var openURL = (url) => {
+  if (typeof $metrix !== "undefined" && $metrix && typeof $metrix.openURL === "function") $metrix.openURL(url);
+};
+var actions = {
+  refresh: () => reload(),
+  openWeb: () => openURL("https://vibefriends.com/usage"),
+  openRank: () => openURL("https://vibefriends.com/usage/rank"),
+  copyImage: () => copyPanel(),
+  saveImage: () => savePanel()
+};
+var main_default = {
+  async scheduled(env) {
+    setLang(await appLocale());
+    await trayContentSupported();
+    await reload(env);
+  },
+  render(env) {
+    const v = view();
+    const format = env && env.inputs && env.inputs.trayFormat || "both";
+    return {
+      tray: { ...trayOutput(v, format), menu: trayMenu(v, actions) },
+      panel: panel(env),
+      widget: widget(v)
+    };
+  },
+  event(name, payload) {
+    if (name === "lifecycle" && payload && payload.type === "expand") {
+      if (!state.lastLoadedAt || Date.now() - state.lastLoadedAt > 6e4) reload();
+    }
+  }
+};
+export {
+  main_default as default
+};
+  ]]></script>
+</bar>
