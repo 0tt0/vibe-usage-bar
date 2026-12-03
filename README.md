@@ -1,10 +1,12 @@
 # Vibe Usage Bar
 
+**English** · [简体中文](README.zh-CN.md)
+
 Your AI spend and token burn, in the menu bar.
 
 <img src="screenshot-en.webp" width="520" alt="Today: cost, tokens and the trend curve">
 
-Data comes from your own [vibefriends.com](https://vibefriends.com) account. The panel follows the macOS app [Vibe Usage](https://github.com/vibe-cafe/vibe-usage-app) — dark, quiet, readable at a glance. [中文说明](README.zh-CN.md)
+Data comes from your own [vibefriends.com](https://vibefriends.com) account. The panel follows the macOS app [Vibe Usage](https://github.com/vibe-cafe/vibe-usage-app) — dark, quiet, readable at a glance.
 
 ## What you get
 

@@ -1,10 +1,12 @@
 # Vibe Usage Bar
 
+[English](README.md) · **简体中文**
+
 在菜单栏里看你的 AI 花费和 Token。
 
 <img src="screenshot.webp" width="520" alt="今天：费用、Token 与趋势曲线">
 
-数据来自你的 [vibefriends.com](https://vibefriends.com) 账号，界面照着 [Vibe Usage](https://github.com/vibe-cafe/vibe-usage-app) 的 macOS 面板做的——深色、克制、一眼读完。[English](README.md)
+数据来自你的 [vibefriends.com](https://vibefriends.com) 账号，界面照着 [Vibe Usage](https://github.com/vibe-cafe/vibe-usage-app) 的 macOS 面板做的——深色、克制、一眼读完。
 
 ## 你能看到
 
