@@ -2,7 +2,7 @@
 // 状态与 setter 在 state.js，派生在 derive.js；这里只做网络与生命周期。
 
 import { HEAT_DAYS } from "./aggregate.js";
-import { fetchActivity, fetchUsage, fetchUsageWindow, granularityFor } from "./api.js";
+import { MissingKeyError, fetchActivity, fetchUsage, fetchUsageWindow, granularityFor } from "./api.js";
 import { buildView } from "./derive.js";
 import { previousWindow } from "./grid.js";
 import { invalidate, timeZone } from "./host.js";
@@ -79,6 +79,8 @@ async function fetchAll(env, range) {
     if (prevUsage) state.prevUsage = prevUsage;
     state.phase = usage.buckets.length || activity.series.length || activity.activeSeconds > 0 ? "ready" : "empty";
     state.lastLoadedAt = Date.now();
+    state.failStreak = 0;
+    state.keyMissing = false;
     writeCache(range, usage, activity, state.lastLoadedAt);
     // 展开状态下顺带把热力图数据补齐（缓存 6 小时）
     if (state.expanded) await loadHeat(env);
@@ -87,6 +89,9 @@ async function fetchAll(env, range) {
     // 失败保留旧 usage/activity，只把状态置为 error
     state.phase = "error";
     state.error = err?.message ?? t("chart.loadFailed");
+    // 连续失败计数供告警机用；缺 Key 是配置问题，不是网络抖动
+    state.failStreak += 1;
+    state.keyMissing = err instanceof MissingKeyError;
   } finally {
     if (state.range === range) {
       rebuild();

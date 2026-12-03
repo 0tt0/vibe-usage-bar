@@ -29,6 +29,8 @@ Data comes from your own [vibefriends.com](https://vibefriends.com) account. The
 - Right-click: switch period, copy/save the panel as PNG, open the web dashboard
 - System widgets: small / medium / large
 - Share button in the header: copies the panel image to the clipboard
+- **Alerts**: set today's cost or token limit in settings — one notification when it is crossed (and after three failed syncs in a row)
+- **Notch & share card**: Plus users see today's spend in the notch wing, today + period summaries when expanded; right-click → save an 800×480 card with the period's cost, tokens and top models
 
 <img src="screenshot-en-details.webp" width="520" alt="Expanded: model, token composition, device and tool breakdowns">
 
@@ -38,12 +40,12 @@ Data comes from your own [vibefriends.com](https://vibefriends.com) account. The
 
 Open the link, then open the downloaded file — Metrix.Bar imports `.bar` files directly.
 
-- [`vibe-usage.bar`](https://cdn.jsdelivr.net/gh/0tt0/vibe-usage-bar@v0.1.0/vibe-usage.bar)
+- [`vibe-usage.bar`](https://cdn.jsdelivr.net/gh/0tt0/vibe-usage-bar@v0.2.0/vibe-usage.bar)
 
 Or paste this into your browser's address bar to import straight from the CDN:
 
 ```text
-metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fvibe-usage-bar%40v0.1.0%2Fvibe-usage.bar&sha256=85180674e8335f7353121a9037a2666483f297a1501cd29aa80df612580b6064
+metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fvibe-usage-bar%40v0.2.0%2Fvibe-usage.bar&sha256=0226ca0d8611fc994e444a110f88ee906a52db11a24146048c11da54a2c2131b
 ```
 
 GitHub strips custom schemes from rendered Markdown, so that link is copyable text rather than a clickable anchor.

@@ -1,13 +1,16 @@
 // Worker 入口：定时刷新 + 拉取式渲染 + 事件。
-// 面板在 ui/panel.js，小组件在 ui/widget.js，菜单栏与右键菜单在 ui/tray.js。
+// 面板在 ui/panel.js，小组件在 ui/widget.js，菜单栏与右键菜单在 ui/tray.js，刘海在 ui/notch.js，
+// 阈值告警在 alerts.js。
 
-import { appLocale } from "./host.js";
+import { detectNotification, handleNotificationClick, syncAlerts } from "./alerts.js";
+import { appLocale, detectSettingsOpen, invalidate } from "./host.js";
 import { setLang } from "./i18n.js";
 import { reload, state, view } from "./store.js";
+import { notchOutput, notchSupported } from "./ui/notch.js";
 import { panel } from "./ui/panel.js";
 import { widget } from "./ui/widget.js";
 import { trayContentSupported, trayMenu, trayOutput } from "./ui/tray.js";
-import { copyPanel, savePanel } from "./share.js";
+import { copyPanel, saveCard, savePanel } from "./share.js";
 
 const openURL = url => {
   if (typeof $metrix !== "undefined" && $metrix && typeof $metrix.openURL === "function") $metrix.openURL(url);
@@ -19,28 +22,50 @@ const actions = {
   openRank: () => openURL("https://vibefriends.com/usage/rank"),
   copyImage: () => copyPanel(),
   saveImage: () => savePanel(),
+  saveCard: () => saveCard(),
+};
+
+// 可选能力都要在 render 之前探测好：render 是同步的
+const readInputs = env => {
+  if (env && env.inputs) state.inputs = env.inputs;
 };
 
 export default {
   async scheduled(env) {
     // 语言要在 view() 之前定下来：读宿主的 app.locale，失败沿用 navigator.language
     setLang(await appLocale());
-    // render() 是同步的，菜单栏 content 的支持情况要先探测好
-    await trayContentSupported();
+    readInputs(env);
+    await Promise.all([trayContentSupported(), notchSupported(), detectNotification(), detectSettingsOpen()]);
     await reload(env);
+    // 告警机只看状态变化：同一轮里连发两条也只会各发一次
+    syncAlerts();
   },
 
   render(env) {
+    // 改设置后立即生效，不必等下一轮 scheduled
+    readInputs(env);
     const v = view();
     const format = (env && env.inputs && env.inputs.trayFormat) || "both";
+    const notch = notchOutput(v);
     return {
       tray: { ...trayOutput(v, format), menu: trayMenu(v, actions) },
       panel: panel(env),
       widget: widget(v),
+      ...(notch ? { notch } : {}),
     };
   },
 
   event(name, payload) {
+    // 通知点击：旧实例已被关闭时只有系统事件送达，按 tag 还原同一个动作
+    if (name === "system" && payload && payload.type === "notification.click") {
+      handleNotificationClick(payload.tag);
+      return;
+    }
+    // 菜单栏 / 面板 / 刘海 / 小组件的消费需求变化 → 重取树
+    if (name === "outputs") {
+      invalidate();
+      return;
+    }
     // 面板展开时，距上次读取超过 60 秒就补拉一次（与官方面板一致）
     if (name === "lifecycle" && payload && payload.type === "expand") {
       if (!state.lastLoadedAt || Date.now() - state.lastLoadedAt > 60e3) reload();

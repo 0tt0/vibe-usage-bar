@@ -55,6 +55,46 @@ function significant(v) {
   return fixed.includes(".") ? fixed.replace(/\.?0+$/, "") : fixed;
 }
 
+// 刘海翼宽只有 ≥36 DIP（≈4 个字符）：先把数字压到 3 个字符，再按剩余位宽决定要不要 $。
+// 12.4 → "$12" · 1234 → "$1k" · 12400 → "$12k" · 123400 → "123k"（放不下 $，省掉以免被裁）
+const ABBREV_UNITS = [
+  [1e3, "k"],
+  [1e6, "M"],
+  [1e9, "B"],
+  [1e12, "T"],
+];
+
+// 三位有效数字、不带单位：1.2 / 12 / 123（每个都 ≤3 字符）
+function abbrevDigits(value) {
+  if (value >= 100) return String(Math.round(value));
+  if (value >= 10) return String(Math.round(value));
+  return String(Math.round(value * 10) / 10);
+}
+
+function abbrev(abs) {
+  for (const [size, suffix] of ABBREV_UNITS) {
+    if (abs / size < 999.5) return `${abbrevDigits(abs / size)}${suffix}`;
+  }
+  return `${abbrevDigits(abs / 1e12)}T`;
+}
+
+// 花费缩写：<1000 保留整元，更大走 k/M/B；整体硬上限 4 字符（宿主的翼宽只容 4 个字符）。
+export function compactMoney(n) {
+  if (!isNum(n)) return "—";
+  const abs = Math.abs(n);
+  if (abs < 1000) return `$${Math.round(abs)}`;
+  const body = abbrev(abs);
+  return body.length <= 3 ? `$${body}` : body;
+}
+
+// Token 缩写：同样 4 字符上限，单位本身就是语境，不加前缀。
+export function compactTokens(n) {
+  if (!isNum(n)) return "—";
+  const abs = Math.abs(n);
+  if (abs < 1000) return String(Math.round(abs));
+  return abbrev(abs);
+}
+
 // 11520 → "3h 12m"；整点 → "4h"；<1h → "48m"；<60s → "47s"；0 → "0m"
 export function duration(sec) {
   if (!isNum(sec)) return "—";

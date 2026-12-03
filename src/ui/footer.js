@@ -1,10 +1,16 @@
 // 底部栏：38 高（上下 10 + 行 18），左右 28。
 // 左「展开详情 ⌄」13pt 主色；右同步状态（图标 + 11pt 文案），点击重新拉取。
 
+import { openInputsSettings, toast } from "../host.js";
 import { t } from "../i18n.js";
 import { reload, state, toggleExpanded } from "../store.js";
 import { C, ICO, L, TX, h } from "./theme.js";
 import { syncLabel } from "./labels.js";
+
+// 打开宿主的「输入」设置页（API Key 在这里）；不支持时用原来的说明文案提示
+function openSettings() {
+  if (!openInputsSettings()) toast(t("error.noKey"));
+}
 
 function expandButton() {
   const expanded = !!state.expanded;
@@ -31,6 +37,15 @@ function SyncBlock(v, env) {
     ]);
   }
   if (sync.kind === "error") {
+    // 缺配置（缺 Key）时重试没有意义：按钮改成打开宿主的 inputs 设置页，仍保留原来的说明文案。
+    // settings.open 必须在原生点击里同步调用，探测结果由 scheduled 预取；不支持就退回 toast 说明。
+    if (v.keyMissing) {
+      return h("Row", { gap: 6, alignItems: "center", onClick: openSettings }, [
+        ICO({ name: "alert", size: 12, color: C.red }),
+        TX({ t: sync.suffix, size: 11, color: C.strong, tooltip: t("error.noKey") }),
+        TX({ t: t("footer.openSettings"), size: 11, weight: "medium", color: C.text }),
+      ]);
+    }
     return h("Row", { gap: 6, alignItems: "center", onClick: refresh }, [
       ICO({ name: "alert", size: 12, color: C.red }),
       TX({ t: sync.suffix, size: 11, color: C.strong, tooltip }),

@@ -4,6 +4,7 @@
 // 不 import ui/theme.js（它依赖 esm.sh 的 htm，Node 里 import 不了）。
 
 import { MARK, MARK_SMALL } from "../brand.js";
+import { canIUse } from "../host.js";
 import { t } from "../i18n.js";
 import { RANGES, setRange } from "../store.js";
 import { rangeLabel } from "./labels.js";
@@ -31,15 +32,8 @@ export function trayContentSupported() {
 }
 
 async function probeTrayContent() {
-  const probe = async (name) => {
-    try {
-      return typeof $metrix !== "undefined" && !!$metrix && typeof $metrix.caniuse === "function" && !!(await $metrix.caniuse(name));
-    } catch {
-      return false;
-    }
-  };
-  contentSupported = await probe("render.tray.content");
-  iconSupported = contentSupported && (await probe("render.tray.content.icon"));
+  contentSupported = await canIUse("render.tray.content");
+  iconSupported = contentSupported && (await canIUse("render.tray.content.icon"));
   return contentSupported;
 }
 
@@ -103,6 +97,7 @@ export function trayMenu(v, actions = {}) {
   items.push({ separator: true });
   items.push({ id: "copy-image", label: t("tray.copyImage"), onClick: run(actions.copyImage) });
   items.push({ id: "save-image", label: t("tray.saveImage"), onClick: run(actions.saveImage) });
+  items.push({ id: "save-card", label: t("tray.saveCard"), onClick: run(actions.saveCard) });
   items.push({ id: "open-web", label: t("tray.openWeb"), onClick: run(actions.openWeb) });
   items.push({ id: "open-rank", label: t("tray.openRank"), onClick: run(actions.openRank) });
   return items;

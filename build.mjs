@@ -3,13 +3,16 @@
 //   node build.mjs --check 校验仓库内 vibe-usage.bar：XML 良构、CDATA 语法、与 src/ 构建一致
 import { build } from "esbuild";
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ICON } from "./src/brand.js";
 
 const OUT = "vibe-usage.bar";
-const VERSION = "0.1.0";
+const VERSION = "0.2.0";
+
+// 声明的宿主能力（<script apis>）。build 时注入模板，check 时拿它和 src/ 的调用点比对。
+const APIS = ["intl", "clipboard", "screenshot", "dialog", "shell", "notification", "html", "localStorage"];
 
 async function bundle() {
   const result = await build({
@@ -40,6 +43,7 @@ const template = js => `<bar protocol-version="0"
      open-mode="flyout"
      material="solid"
      widget="true"
+     notch="true"
      description="Your AI token spend and activity, in the menu bar."
      homepage="https://github.com/0tt0/vibe-usage-bar"
      icon="${ICON}">
@@ -64,6 +68,18 @@ const template = js => `<bar protocol-version="0"
       <option value="tokens" label="Tokens only"><locale lang="zh-Hans" label="仅 Token" /></option>
       <option value="icon" label="Icon only"><locale lang="zh-Hans" label="仅图标" /></option>
     </input>
+    <input name="costAlert"
+           type="number"
+           label="Cost alert (today)"
+           help="Notify once when today's cost reaches this amount. Leave empty to turn alerts off.">
+      <locale lang="zh-Hans" label="今日花费提醒" help="今日花费达到这个金额时提醒一次；留空则不提醒。" />
+    </input>
+    <input name="tokenAlert"
+           type="number"
+           label="Token alert (today)"
+           help="Notify once when today's tokens reach this count. Leave empty to turn alerts off.">
+      <locale lang="zh-Hans" label="今日 Token 提醒" help="今日 Token 达到这个数量时提醒一次；留空则不提醒。" />
+    </input>
     <input name="apiKey"
            type="secret"
            label="API key"
@@ -74,11 +90,81 @@ const template = js => `<bar protocol-version="0"
 
   <docs><![CDATA[Reads your usage from vibefriends.com with the API key of the vibe-usage CLI: leave the key empty to use ~/.vibe-usage/config.json, or paste one in settings. Costs, tokens, active time and the trend curve follow the selected period (today, 24H, 7D, 30D, 90D). The panel language follows Metrix.Bar's display language.]]><locale lang="zh-Hans"><![CDATA[数据来自 vibefriends.com，用 vibe-usage CLI 的 API Key 读取：留空即读本机 ~/.vibe-usage/config.json，也可在设置里粘贴。费用、Token、活跃时长与趋势曲线跟随所选周期（今天 / 24H / 7D / 30D / 90D）。界面语言跟随 Metrix.Bar 显示语言。]]></locale></docs>
 
-  <script apis="intl clipboard screenshot dialog shell"><![CDATA[
+  <script apis="${APIS.join(" ")}"><![CDATA[
 ${js}
   ]]></script>
 </bar>
 `;
+
+// ---- apis 与调用点审计 ----
+// 每条规则 = 一个 <script apis> 能力名 + 会用到它的调用点。
+// 缺声明 → 构建失败（宿主对未声明的能力是静默降级，只能在这里拦）；
+// 声明未用 → 只提示（可能是有意的兼容备份）。
+// 调用点有两种写法：$metrix.xxx(...) 与别名 metrix.xxx(...)（host() 返回的宿主对象），
+// 所以模式统一成「$metrix.路径 或 .路径(」。
+const call = (path) => new RegExp(`\\$metrix\\.${path}\\b|\\.${path}\\s*\\(`);
+
+const API_RULES = [
+  { api: "shell", patterns: [call("openURL"), call("openPath"), call("showItemInFolder"), call("beep")] },
+  { api: "dialog", patterns: [call("showSaveDialog"), call("showOpenDialog"), call("writeFile"), call("showMessageBox")] },
+  { api: "app", patterns: [call("quit")] },
+  { api: "screenshot", patterns: [call("panel\\.screenshot")] },
+  { api: "html", patterns: [call("html\\.render")] },
+  { api: "image", patterns: [call("image\\.load")] },
+  { api: "notification", patterns: [/\bnew Notification\s*\(/, call("notify")] },
+  { api: "clipboard", patterns: [/\bnavigator\.clipboard\b/, /\bClipboardItem\b/] },
+  { api: "intl", patterns: [/\bIntl\./] },
+  { api: "localStorage", patterns: [/\blocalStorage\b/] },
+  { api: "match-media", patterns: [/\bmatchMedia\b/] },
+  { api: "caches", patterns: [/\bglobalThis\.caches\b/, /\bcaches\.(default|open)\b/] },
+  { api: "sqlite", patterns: [call("sqlite")] },
+  { api: "websocket", patterns: [/\bnew WebSocket\b/] },
+];
+
+function sourceFiles(dir = "src") {
+  const out = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...sourceFiles(path));
+    else if (entry.name.endsWith(".js")) out.push(path);
+  }
+  return out.sort();
+}
+
+// 返回 { missing: [{api, at[]}], unused: [api] }；调用方决定打印与失败
+function auditApis(apis = APIS) {
+  const used = new Map();
+  for (const file of sourceFiles()) {
+    readFileSync(file, "utf8")
+      .split("\n")
+      .forEach((line, index) => {
+        for (const rule of API_RULES) {
+          if (!rule.patterns.some((pattern) => pattern.test(line))) continue;
+          const at = used.get(rule.api) || [];
+          at.push(`${file}:${index + 1}`);
+          used.set(rule.api, at);
+        }
+      });
+  }
+  const declared = new Set(apis);
+  const missing = [...used.entries()]
+    .filter(([api]) => !declared.has(api))
+    .map(([api, at]) => ({ api, at }));
+  const unused = [...declared].filter((api) => !used.has(api));
+  return { missing, unused, used };
+}
+
+function reportApis() {
+  const { missing, unused, used } = auditApis();
+  if (missing.length) {
+    const detail = missing.map(({ api, at }) => `  - ${api}：${at.join("、")}`).join("\n");
+    throw new Error(`apis 缺少声明（调用点在 src/）:\n${detail}\n请在 build.mjs 的 APIS 里补上。`);
+  }
+  const lines = [`apis 审计：${APIS.length} 项声明，${used.size} 项在用`];
+  if (unused.length) lines.push(`  提示：声明未用 ${unused.join("、")}`);
+  for (const [api, at] of [...used.entries()].sort()) lines.push(`  ✓ ${api} ← ${at.length} 处`);
+  console.log(lines.join("\n"));
+}
 
 // 从 .bar 提取 CDATA 脚本（校验用）
 function extractScript(src) {
@@ -101,6 +187,7 @@ function validate(path) {
   const file = join(dir, "script.mjs");
   writeFileSync(file, js);
   execFileSync(process.execPath, ["--check", file], { stdio: "pipe" });
+  reportApis();
   return js;
 }
 

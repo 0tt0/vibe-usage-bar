@@ -37,6 +37,7 @@ const I18N = {
     "metric.short.cost": "费用",
     "metric.short.tokens": "Token",
     "metric.short.active": "活跃",
+  "环比": "环比",
     "metric.work": "AI 工时",
     "compare.flat": "持平",
 
@@ -103,6 +104,21 @@ const I18N = {
     "toast.copyFailed": "复制失败：{0}",
     "toast.saved": "已保存 {0}",
     "toast.saveFailed": "保存失败：{0}",
+    "toast.cardFallback": "分享卡渲染不可用，已改用面板截图",
+    "toast.cardSaved": "已生成分享卡 {0}",
+
+    "alert.title": "Vibe 用量提醒",
+    "alert.cost.title": "今日花费超过阈值",
+    "alert.cost.body": "今日已花 {0}，提醒阈值 {1}",
+    "alert.tokens.title": "今日 Token 超过阈值",
+    "alert.tokens.body": "今日已用 {0}，提醒阈值 {1}",
+    "alert.sync.title": "同步连续失败",
+    "alert.sync.body": "已连续 {0} 次读取失败：{1}",
+
+    "footer.openSettings": "打开设置",
+
+    "card.title": "Vibe Usage",
+    "card.period": "区间",
 
     "widget.today": "今日",
     "widget.noModels": "暂无模型数据",
@@ -111,6 +127,7 @@ const I18N = {
 
     "tray.copyImage": "复制面板图",
     "tray.saveImage": "保存面板图",
+    "tray.saveCard": "保存分享卡",
     "tray.openWeb": "打开网页版",
     "tray.openRank": "打开排行榜",
   },
@@ -129,6 +146,7 @@ const I18N = {
     "metric.short.cost": "Cost",
     "metric.short.tokens": "Token",
     "metric.short.active": "Active",
+  "环比": "vs prev",
     "metric.work": "AI time",
     "compare.flat": "Flat",
 
@@ -195,6 +213,21 @@ const I18N = {
     "toast.copyFailed": "Copy failed: {0}",
     "toast.saved": "Saved {0}",
     "toast.saveFailed": "Save failed: {0}",
+    "toast.cardFallback": "Card rendering isn't available here, used the panel screenshot",
+    "toast.cardSaved": "Share card saved to {0}",
+
+    "alert.title": "Vibe Usage alert",
+    "alert.cost.title": "Today's cost is over the limit",
+    "alert.cost.body": "Spent {0} today, alert above {1}",
+    "alert.tokens.title": "Today's tokens are over the limit",
+    "alert.tokens.body": "Used {0} today, alert above {1}",
+    "alert.sync.title": "Sync keeps failing",
+    "alert.sync.body": "Failed {0} times in a row: {1}",
+
+    "footer.openSettings": "Open settings",
+
+    "card.title": "Vibe Usage",
+    "card.period": "Period",
 
     "widget.today": "Today",
     "widget.noModels": "No model data",
@@ -203,6 +236,7 @@ const I18N = {
 
     "tray.copyImage": "Copy panel image",
     "tray.saveImage": "Save panel image",
+    "tray.saveCard": "Save share card",
     "tray.openWeb": "Open web",
     "tray.openRank": "Open leaderboard",
   },

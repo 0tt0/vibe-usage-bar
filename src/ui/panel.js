@@ -3,8 +3,9 @@
 // 头部在 header.js，底部在 footer.js，左列在 big-number.js，这里只做卡片组合与根布局。
 
 import { t } from "../i18n.js";
-import { RANGES, clearCustomRange, setRange, state, toggleFilterMenu, view } from "../store.js";
+import { RANGES, clearCustomRange, reload, setRange, state, toggleFilterMenu, view } from "../store.js";
 import { C, Card, CardTitle, Chip, Hairline, ICO, L, TX, h } from "./theme.js";
+import { CARD_HEIGHT, CARD_WIDTH } from "./card.js";
 import { DETAILS_HEIGHT, Details } from "./details.js";
 import { FilterMenu } from "./filters.js";
 import { HEATMAP_HEIGHT, Heatmap } from "./heatmap.js";
@@ -74,6 +75,20 @@ function RecentUsageCard(v) {
 /* ---------------- 入口 ---------------- */
 
 export function panel(env) {
+  // 保存分享卡时的临时视图：整块卡图，不带头部/底部，panel.screenshot 截到的就是卡本身
+  if (state.card && state.card.src) {
+    return {
+      type: "Column",
+      props: {
+        preferredWidth: CARD_WIDTH,
+        preferredHeight: CARD_HEIGHT,
+        background: C.panel,
+        gap: 0,
+        fill: true,
+      },
+      children: [{ type: "Image", props: { src: state.card.src, width: CARD_WIDTH, height: CARD_HEIGHT } }],
+    };
+  }
   const v = view();
   const expanded = !!state.expanded;
   return {
@@ -86,6 +101,8 @@ export function panel(env) {
       gap: 0,
       fill: true, // 背景铺满内容区，避免边角露出宿主底色
       tw: "relative", // 覆盖层（筛选菜单）锚点用，不影响布局
+      // 与另三个仓一致：面板里 Cmd/Ctrl+R 手动刷新
+      shortcuts: { "CmdOrCtrl+R": () => reload(env) },
     },
     children: [
       Header(),

@@ -1,7 +1,7 @@
 <bar protocol-version="0"
      id="vibe-usage"
      title="Vibe Usage"
-     version="0.1.0"
+     version="0.2.0"
      license="MIT"
      category="ai"
      refresh="2m"
@@ -9,6 +9,7 @@
      open-mode="flyout"
      material="solid"
      widget="true"
+     notch="true"
      description="Your AI token spend and activity, in the menu bar."
      homepage="https://github.com/0tt0/vibe-usage-bar"
      icon="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20600%22%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23fff%22%2F%3E%3Cg%20fill%3D%22%23000%22%3E%3Crect%20x%3D%2260%22%20y%3D%22540%22%20width%3D%22480%22%20height%3D%2260%22%2F%3E%3Crect%20x%3D%2260%22%20width%3D%22420%22%20height%3D%2260%22%2F%3E%3Crect%20x%3D%22540%22%20y%3D%22120%22%20width%3D%2260%22%20height%3D%22480%22%2F%3E%3Crect%20width%3D%2260%22%20height%3D%22540%22%2F%3E%3Crect%20x%3D%22480%22%20y%3D%2260%22%20width%3D%2260%22%20height%3D%2260%22%2F%3E%3Cpath%20d%3D%22M231.612%20186.854H221.856V177.098H231.612V186.854ZM231.612%20196.61H221.856V186.854H231.612V196.61ZM231.612%20206.366H221.856V196.61H231.612V206.366ZM231.612%20216.122H221.856V206.366H231.612V216.122ZM231.612%20225.878H221.856V216.122H231.612V225.878ZM231.612%20235.634H221.856V225.878H231.612V235.634ZM231.612%20245.39H221.856V235.634H231.612V245.39ZM231.612%20255.146H221.856V245.39H231.612V255.146ZM231.612%20264.902H221.856V255.146H231.612V264.902ZM231.612%20274.659H221.856V264.902H231.612V274.659ZM231.612%20284.415H221.856V274.659H231.612V284.415ZM231.612%20294.171H221.856V284.415H231.612V294.171ZM231.612%20303.927H221.856V294.171H231.612V303.927ZM231.612%20313.683H221.856V303.927H231.612V313.683ZM231.612%20323.439H221.856V313.683H231.612V323.439ZM241.368%20323.439H231.612V313.683H241.368V323.439ZM241.368%20313.683H231.612V303.927H241.368V313.683ZM241.368%20303.927H231.612V294.171H241.368V303.927ZM241.368%20294.171H231.612V284.415H241.368V294.171ZM241.368%20284.415H231.612V274.659H241.368V284.415ZM241.368%20274.659H231.612V264.902H241.368V274.659ZM241.368%20264.902H231.612V255.146H241.368V264.902ZM251.124%20255.146H241.368V245.39H251.124V255.146ZM251.124%20245.39H241.368V235.634H251.124V245.39ZM251.124%20235.634H241.368V225.878H251.124V235.634ZM251.124%20225.878H241.368V216.122H251.124V225.878ZM251.124%20216.122H241.368V206.366H251.124V216.122ZM251.124%20206.366H241.368V196.61H251.124V206.366ZM251.124%20196.61H241.368V186.854H251.124V196.61ZM251.124%20186.854H241.368V177.098H251.124V186.854ZM260.88%20186.854H251.124V177.098H260.88V186.854ZM270.636%20186.854H260.88V177.098H270.636V186.854ZM270.636%20196.61H260.88V186.854H270.636V196.61ZM270.636%20206.366H260.88V196.61H270.636V206.366ZM270.636%20216.122H260.88V206.366H270.636V216.122ZM270.636%20225.878H260.88V216.122H270.636V225.878ZM270.636%20235.634H260.88V225.878H270.636V235.634ZM270.636%20245.39H260.88V235.634H270.636V245.39ZM270.636%20255.146H260.88V245.39H270.636V255.146ZM260.88%20255.146H251.124V245.39H260.88V255.146ZM260.88%20264.902H251.124V255.146H260.88V264.902ZM260.88%20245.39H251.124V235.634H260.88V245.39ZM260.88%20235.634H251.124V225.878H260.88V235.634ZM260.88%20225.878H251.124V216.122H260.88V225.878ZM260.88%20216.122H251.124V206.366H260.88V216.122ZM260.88%20206.366H251.124V196.61H260.88V206.366ZM260.88%20196.61H251.124V186.854H260.88V196.61ZM241.368%20186.854H231.612V177.098H241.368V186.854ZM241.368%20196.61H231.612V186.854H241.368V196.61ZM241.368%20206.366H231.612V196.61H241.368V206.366ZM241.368%20216.122H231.612V206.366H241.368V216.122ZM241.368%20225.878H231.612V216.122H241.368V225.878ZM241.368%20235.634H231.612V225.878H241.368V235.634ZM241.368%20245.39H231.612V235.634H241.368V245.39ZM241.368%20255.146H231.612V245.39H241.368V255.146ZM231.612%20352.707H221.856V342.951H231.612V352.707ZM231.612%20342.951H221.856V333.195H231.612V342.951ZM231.612%20333.195H221.856V323.439H231.612V333.195ZM260.88%20372.22H251.124V362.463H260.88V372.22ZM260.88%20352.707H251.124V342.951H260.88V352.707ZM260.88%20342.951H251.124V333.195H260.88V342.951ZM260.88%20333.195H251.124V323.439H260.88V333.195ZM260.88%20323.439H251.124V313.683H260.88V323.439ZM260.88%20313.683H251.124V303.927H260.88V313.683ZM260.88%20303.927H251.124V294.171H260.88V303.927ZM260.88%20294.171H251.124V284.415H260.88V294.171ZM270.636%20284.415H260.88V274.659H270.636V284.415ZM270.636%20274.659H260.88V264.902H270.636V274.659ZM270.636%20264.902H260.88V255.146H270.636V264.902ZM270.636%20294.171H260.88V284.415H270.636V294.171ZM270.636%20303.927H260.88V294.171H270.636V303.927ZM270.636%20313.683H260.88V303.927H270.636V313.683ZM270.636%20323.439H260.88V313.683H270.636V323.439ZM270.636%20333.195H260.88V323.439H270.636V333.195ZM270.636%20342.951H260.88V333.195H270.636V342.951ZM270.636%20352.707H260.88V342.951H270.636V352.707ZM270.636%20362.463H260.88V352.707H270.636V362.463ZM270.636%20372.22H260.88V362.463H270.636V372.22ZM270.636%20381.976H260.88V372.22H270.636V381.976ZM260.88%20362.463H251.124V352.707H260.88V362.463ZM270.636%20391.732H260.88V381.976H270.636V391.732ZM270.636%20401.488H260.88V391.732H270.636V401.488ZM251.124%20372.22H241.368V362.463H251.124V372.22ZM251.124%20362.463H241.368V352.707H251.124V362.463ZM251.124%20352.707H241.368V342.951H251.124V352.707ZM241.368%20342.951H231.612V333.195H241.368V342.951ZM241.368%20333.195H231.612V323.439H241.368V333.195ZM241.368%20352.707H231.612V342.951H241.368V352.707ZM241.368%20362.463H231.612V352.707H241.368V362.463ZM251.124%20342.951H241.368V333.195H251.124V342.951ZM251.124%20333.195H241.368V323.439H251.124V333.195ZM251.124%20323.439H241.368V313.683H251.124V323.439ZM251.124%20313.683H241.368V303.927H251.124V313.683ZM251.124%20303.927H241.368V294.171H251.124V303.927ZM251.124%20294.171H241.368V284.415H251.124V294.171ZM251.124%20284.415H241.368V274.659H251.124V284.415ZM251.124%20274.659H241.368V264.902H251.124V274.659ZM251.124%20264.902H241.368V255.146H251.124V264.902ZM260.88%20274.659H251.124V264.902H260.88V274.659ZM260.88%20284.415H251.124V274.659H260.88V284.415ZM338.929%20186.854H329.173V177.098H338.929V186.854ZM338.929%20196.61H329.173V186.854H338.929V196.61ZM338.929%20206.366H329.173V196.61H338.929V206.366ZM338.929%20216.122H329.173V206.366H338.929V216.122ZM338.929%20225.878H329.173V216.122H338.929V225.878ZM338.929%20235.634H329.173V225.878H338.929V235.634ZM338.929%20245.39H329.173V235.634H338.929V245.39ZM338.929%20255.146H329.173V245.39H338.929V255.146ZM338.929%20264.902H329.173V255.146H338.929V264.902ZM338.929%20274.659H329.173V264.902H338.929V274.659ZM338.929%20284.415H329.173V274.659H338.929V284.415ZM338.929%20294.171H329.173V284.415H338.929V294.171ZM338.929%20303.927H329.173V294.171H338.929V303.927ZM338.929%20313.683H329.173V303.927H338.929V313.683ZM338.929%20323.439H329.173V313.683H338.929V323.439ZM348.685%20323.439H338.929V313.683H348.685V323.439ZM348.685%20313.683H338.929V303.927H348.685V313.683ZM348.685%20303.927H338.929V294.171H348.685V303.927ZM348.685%20294.171H338.929V284.415H348.685V294.171ZM348.685%20284.415H338.929V274.659H348.685V284.415ZM348.685%20274.659H338.929V264.902H348.685V274.659ZM348.685%20264.902H338.929V255.146H348.685V264.902ZM358.441%20255.146H348.685V245.39H358.441V255.146ZM358.441%20245.39H348.685V235.634H358.441V245.39ZM358.441%20235.634H348.685V225.878H358.441V235.634ZM358.441%20225.878H348.685V216.122H358.441V225.878ZM358.441%20216.122H348.685V206.366H358.441V216.122ZM358.441%20206.366H348.685V196.61H358.441V206.366ZM358.441%20196.61H348.685V186.854H358.441V196.61ZM358.441%20186.854H348.685V177.098H358.441V186.854ZM368.197%20186.854H358.441V177.098H368.197V186.854ZM377.954%20186.854H368.197V177.098H377.954V186.854ZM377.954%20196.61H368.197V186.854H377.954V196.61ZM377.954%20206.366H368.197V196.61H377.954V206.366ZM377.954%20216.122H368.197V206.366H377.954V216.122ZM377.954%20225.878H368.197V216.122H377.954V225.878ZM377.954%20235.634H368.197V225.878H377.954V235.634ZM377.954%20245.39H368.197V235.634H377.954V245.39ZM377.954%20255.146H368.197V245.39H377.954V255.146ZM368.197%20255.146H358.441V245.39H368.197V255.146ZM368.197%20264.902H358.441V255.146H368.197V264.902ZM368.197%20245.39H358.441V235.634H368.197V245.39ZM368.197%20235.634H358.441V225.878H368.197V235.634ZM368.197%20225.878H358.441V216.122H368.197V225.878ZM368.197%20216.122H358.441V206.366H368.197V216.122ZM368.197%20206.366H358.441V196.61H368.197V206.366ZM368.197%20196.61H358.441V186.854H368.197V196.61ZM348.685%20186.854H338.929V177.098H348.685V186.854ZM348.685%20196.61H338.929V186.854H348.685V196.61ZM348.685%20206.366H338.929V196.61H348.685V206.366ZM348.685%20216.122H338.929V206.366H348.685V216.122ZM348.685%20225.878H338.929V216.122H348.685V225.878ZM348.685%20235.634H338.929V225.878H348.685V235.634ZM348.685%20245.39H338.929V235.634H348.685V245.39ZM348.685%20255.146H338.929V245.39H348.685V255.146ZM338.929%20401.488H329.173V391.732H338.929V401.488ZM338.929%20391.732H329.173V381.976H338.929V391.732ZM338.929%20381.976H329.173V372.22H338.929V381.976ZM338.929%20372.22H329.173V362.463H338.929V372.22ZM338.929%20362.463H329.173V352.707H338.929V362.463ZM338.929%20352.707H329.173V342.951H338.929V352.707ZM338.929%20342.951H329.173V333.195H338.929V342.951ZM338.929%20333.195H329.173V323.439H338.929V333.195ZM368.197%20372.22H358.441V362.463H368.197V372.22ZM368.197%20352.707H358.441V342.951H368.197V352.707ZM368.197%20342.951H358.441V333.195H368.197V342.951ZM368.197%20333.195H358.441V323.439H368.197V333.195ZM368.197%20323.439H358.441V313.683H368.197V323.439ZM368.197%20313.683H358.441V303.927H368.197V313.683ZM368.197%20303.927H358.441V294.171H368.197V303.927ZM368.197%20294.171H358.441V284.415H368.197V294.171ZM377.954%20284.415H368.197V274.659H377.954V284.415ZM377.954%20274.659H368.197V264.902H377.954V274.659ZM377.954%20264.902H368.197V255.146H377.954V264.902ZM377.954%20294.171H368.197V284.415H377.954V294.171ZM377.954%20303.927H368.197V294.171H377.954V303.927ZM377.954%20313.683H368.197V303.927H377.954V313.683ZM377.954%20323.439H368.197V313.683H377.954V323.439ZM377.954%20333.195H368.197V323.439H377.954V333.195ZM377.954%20342.951H368.197V333.195H377.954V342.951ZM377.954%20352.707H368.197V342.951H377.954V352.707ZM377.954%20362.463H368.197V352.707H377.954V362.463ZM368.197%20362.463H358.441V352.707H368.197V362.463ZM358.441%20381.976H348.685V372.22H358.441V381.976ZM358.441%20372.22H348.685V362.463H358.441V372.22ZM358.441%20362.463H348.685V352.707H358.441V362.463ZM358.441%20352.707H348.685V342.951H358.441V352.707ZM348.685%20342.951H338.929V333.195H348.685V342.951ZM348.685%20333.195H338.929V323.439H348.685V333.195ZM348.685%20352.707H338.929V342.951H348.685V352.707ZM348.685%20362.463H338.929V352.707H348.685V362.463ZM348.685%20372.22H338.929V362.463H348.685V372.22ZM348.685%20381.976H338.929V372.22H348.685V381.976ZM348.685%20391.732H338.929V381.976H348.685V391.732ZM358.441%20342.951H348.685V333.195H358.441V342.951ZM358.441%20333.195H348.685V323.439H358.441V333.195ZM358.441%20323.439H348.685V313.683H358.441V323.439ZM358.441%20313.683H348.685V303.927H358.441V313.683ZM358.441%20303.927H348.685V294.171H358.441V303.927ZM358.441%20294.171H348.685V284.415H358.441V294.171ZM358.441%20284.415H348.685V274.659H358.441V284.415ZM358.441%20274.659H348.685V264.902H358.441V274.659ZM358.441%20264.902H348.685V255.146H358.441V264.902ZM368.197%20274.659H358.441V264.902H368.197V274.659ZM368.197%20284.415H358.441V274.659H368.197V284.415ZM290.149%20421H280.393V411.244H290.149V421ZM299.905%20421H290.149V411.244H299.905V421ZM309.661%20421H299.905V411.244H309.661V421ZM319.417%20421H309.661V411.244H319.417V421ZM329.173%20411.244H319.417V401.488H329.173V411.244ZM319.417%20411.244H309.661V401.488H319.417V411.244ZM309.661%20411.244H299.905V401.488H309.661V411.244ZM299.905%20411.244H290.149V401.488H299.905V411.244ZM290.149%20411.244H280.393V401.488H290.149V411.244ZM280.393%20411.244H270.636V401.488H280.393V411.244ZM280.393%20401.488H270.636V391.732H280.393V401.488ZM280.393%20391.732H270.636V381.976H280.393V391.732ZM290.149%20401.488H280.393V391.732H290.149V401.488ZM299.905%20401.488H290.149V391.732H299.905V401.488ZM309.661%20401.488H299.905V391.732H309.661V401.488ZM319.417%20401.488H309.661V391.732H319.417V401.488ZM329.173%20401.488H319.417V391.732H329.173V401.488ZM329.173%20391.732H319.417V381.976H329.173V391.732ZM319.417%20391.732H309.661V381.976H319.417V391.732ZM309.661%20391.732H299.905V381.976H309.661V391.732ZM299.905%20391.732H290.149V381.976H299.905V391.732ZM290.149%20391.732H280.393V381.976H290.149V391.732ZM280.393%20381.976H270.636V372.22H280.393V381.976ZM290.149%20381.976H280.393V372.22H290.149V381.976ZM329.173%20381.976H319.417V372.22H329.173V381.976ZM319.417%20381.976H309.661V372.22H319.417V381.976ZM329.173%20372.22H319.417V362.463H329.173V372.22ZM280.393%20372.22H270.636V362.463H280.393V372.22ZM260.88%20391.732H251.124V381.976H260.88V391.732ZM260.88%20381.976H251.124V372.22H260.88V381.976ZM251.124%20381.976H241.368V372.22H251.124V381.976ZM241.368%20372.22H231.612V362.463H241.368V372.22ZM231.612%20362.463H221.856V352.707H231.612V362.463ZM280.393%20362.463H270.636V352.707H280.393V362.463ZM290.149%20372.22H280.393V362.463H290.149V372.22ZM299.905%20381.976H290.149V372.22H299.905V381.976ZM309.661%20381.976H299.905V372.22H309.661V381.976ZM319.417%20372.22H309.661V362.463H319.417V372.22ZM329.173%20362.463H319.417V352.707H329.173V362.463ZM299.905%20372.22H290.149V362.463H299.905V372.22ZM309.661%20372.22H299.905V362.463H309.661V372.22ZM290.149%20362.463H280.393V352.707H290.149V362.463ZM280.393%20352.707H270.636V342.951H280.393V352.707ZM319.417%20362.463H309.661V352.707H319.417V362.463ZM329.173%20352.707H319.417V342.951H329.173V352.707Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
@@ -33,6 +34,18 @@
       <option value="tokens" label="Tokens only"><locale lang="zh-Hans" label="仅 Token" /></option>
       <option value="icon" label="Icon only"><locale lang="zh-Hans" label="仅图标" /></option>
     </input>
+    <input name="costAlert"
+           type="number"
+           label="Cost alert (today)"
+           help="Notify once when today's cost reaches this amount. Leave empty to turn alerts off.">
+      <locale lang="zh-Hans" label="今日花费提醒" help="今日花费达到这个金额时提醒一次；留空则不提醒。" />
+    </input>
+    <input name="tokenAlert"
+           type="number"
+           label="Token alert (today)"
+           help="Notify once when today's tokens reach this count. Leave empty to turn alerts off.">
+      <locale lang="zh-Hans" label="今日 Token 提醒" help="今日 Token 达到这个数量时提醒一次；留空则不提醒。" />
+    </input>
     <input name="apiKey"
            type="secret"
            label="API key"
@@ -43,230 +56,7 @@
 
   <docs><![CDATA[Reads your usage from vibefriends.com with the API key of the vibe-usage CLI: leave the key empty to use ~/.vibe-usage/config.json, or paste one in settings. Costs, tokens, active time and the trend curve follow the selected period (today, 24H, 7D, 30D, 90D). The panel language follows Metrix.Bar's display language.]]><locale lang="zh-Hans"><![CDATA[数据来自 vibefriends.com，用 vibe-usage CLI 的 API Key 读取：留空即读本机 ~/.vibe-usage/config.json，也可在设置里粘贴。费用、Token、活跃时长与趋势曲线跟随所选周期（今天 / 24H / 7D / 30D / 90D）。界面语言跟随 Metrix.Bar 显示语言。]]></locale></docs>
 
-  <script apis="intl clipboard screenshot dialog shell"><![CDATA[
-// src/host.js
-function timeZone() {
-  if (typeof $metrix !== "undefined" && $metrix && typeof $metrix.timeZone === "string" && $metrix.timeZone) {
-    return $metrix.timeZone;
-  }
-  try {
-    return new Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-  } catch {
-    return "UTC";
-  }
-}
-async function appLocale() {
-  if (typeof $metrix === "undefined" || !$metrix || typeof $metrix.system !== "function") return null;
-  try {
-    const locale = await $metrix.system("app.locale");
-    return locale ? String(locale) : null;
-  } catch {
-    return null;
-  }
-}
-function invalidate() {
-  if (typeof $metrix !== "undefined" && $metrix && typeof $metrix.invalidate === "function") $metrix.invalidate();
-}
-function secretValue(name) {
-  if (typeof $metrix === "undefined" || !$metrix) return null;
-  try {
-    const value = $metrix.secret(name);
-    return value ? String(value).trim() || null : null;
-  } catch {
-    return null;
-  }
-}
-async function readFileText(path) {
-  if (typeof $metrix === "undefined" || !$metrix || typeof $metrix.readFile !== "function") return null;
-  try {
-    return await $metrix.readFile(path);
-  } catch {
-    return null;
-  }
-}
-
-// src/i18n.js
-var lang = "en";
-try {
-  if (typeof navigator !== "undefined" && String(navigator.language || "").toLowerCase().startsWith("zh")) lang = "zh";
-} catch {
-}
-function setLang(locale) {
-  const tag = String(locale || "").toLowerCase();
-  if (tag.startsWith("zh")) lang = "zh";
-  else if (/^[a-z]{2}(-|$)/.test(tag)) lang = "en";
-}
-var I18N = {
-  zh: {
-    "panel.title": "\u8FD1\u671F\u6D88\u8017",
-    "header.web": "\u7F51\u9875\u7248",
-    "header.rank": "\u6392\u884C\u699C",
-    "footer.expand": "\u5C55\u5F00\u8BE6\u60C5",
-    "footer.collapse": "\u6536\u8D77\u8BE6\u60C5",
-    "footer.retry": "\u91CD\u8BD5",
-    "footer.syncTooltip": "\u540C\u6B65\u7528\u91CF",
-    "metric.cost": "\u9884\u4F30\u8D39\u7528",
-    "metric.tokens": "\u603B Token",
-    "metric.active": "\u6D3B\u8DC3\u65F6\u957F",
-    "metric.short.cost": "\u8D39\u7528",
-    "metric.short.tokens": "Token",
-    "metric.short.active": "\u6D3B\u8DC3",
-    "metric.work": "AI \u5DE5\u65F6",
-    "compare.flat": "\u6301\u5E73",
-    "range.today": "\u4ECA\u5929",
-    "range.24h": "24H",
-    "range.7d": "7D",
-    "range.30d": "30D",
-    "range.90d": "90D",
-    "dist.models": "\u6A21\u578B\u5206\u5E03",
-    "dist.composition": "Token \u6784\u6210",
-    "dist.hostnames": "\u7EC8\u7AEF\u5206\u5E03",
-    "dist.sources": "\u5DE5\u5177\u5206\u5E03",
-    "dist.cost": "\u8D39\u7528",
-    "dist.cache": "\u7F13\u5B58",
-    "dist.input": "\u8F93\u5165",
-    "dist.output": "\u8F93\u51FA",
-    "dist.restPrefix": "\u5176\u4F59",
-    "dist.restSuffix": "\u4E2A",
-    "heat.title": "\u6D3B\u8DC3\u70ED\u529B\u56FE",
-    "heat.subtitle": "\u6700\u8FD1 13 \u5468 \xB7 Token",
-    "common.noData": "\u6682\u65E0\u6570\u636E",
-    "common.loading": "\u52A0\u8F7D\u4E2D",
-    "common.noOptions": "\u6682\u65E0\u9009\u9879",
-    "axis.now": "\u73B0\u5728",
-    "chart.invalidKey": "API Key \u65E0\u6548",
-    "chart.timeout": "\u8BFB\u53D6\u8D85\u65F6",
-    "chart.loadFailed": "\u8BFB\u53D6\u5931\u8D25",
-    "sync.justNow": "\u521A\u521A\u540C\u6B65",
-    "sync.syncing": "\u540C\u6B65\u4E2D",
-    "sync.failed": "\u540C\u6B65\u51FA\u9519",
-    "sync.never": "\u8FD8\u6CA1\u540C\u6B65\u8FC7",
-    "sync.prefix": "",
-    "sync.minutesAgo": "\u5206\u949F\u524D\u540C\u6B65",
-    "sync.hoursAgo": "\u5C0F\u65F6\u524D\u540C\u6B65",
-    "sync.daysAgo": "\u5929\u524D\u540C\u6B65",
-    "filter.sources": "\u5DE5\u5177",
-    "filter.models": "\u6A21\u578B",
-    "filter.projects": "\u9879\u76EE",
-    "filter.hostnames": "\u7EC8\u7AEF",
-    "filter.back": "\u2039 \u8FD4\u56DE",
-    "filter.from": "\u4ECE",
-    "filter.to": "\u5230",
-    "filter.apply": "\u5E94\u7528",
-    "filter.clear": "\u6E05\u9664\u7B5B\u9009",
-    "filter.clearCustom": "\u6E05\u9664\u81EA\u5B9A\u4E49\u65E5\u671F",
-    "error.noKey": "\u672A\u627E\u5230 API Key\uFF1A\u8BF7\u5728\u8BBE\u7F6E\u91CC\u586B\u5199\uFF0C\u6216\u5148\u5728\u672C\u673A\u8FD0\u884C vibe-usage \u767B\u5F55",
-    "error.keyInvalid": "API Key \u65E0\u6548\u6216\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u5728\u8BBE\u7F6E\u91CC\u91CD\u65B0\u586B\u5199",
-    "error.httpFailed": "\u8BFB\u53D6\u7528\u91CF\u5931\u8D25\uFF08HTTP {0}\uFF09",
-    "error.timeout": "\u8BFB\u53D6\u7528\u91CF\u8D85\u65F6\uFF0830 \u79D2\uFF09\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5",
-    "error.unknown": "\u672A\u77E5\u9519\u8BEF",
-    "toast.noScreenshot": "\u5F53\u524D\u73AF\u5883\u4E0D\u652F\u6301\u622A\u56FE",
-    "toast.noClipboard": "\u5F53\u524D\u73AF\u5883\u4E0D\u652F\u6301\u5199\u526A\u8D34\u677F",
-    "toast.noSaveDialog": "\u5F53\u524D\u73AF\u5883\u4E0D\u652F\u6301\u53E6\u5B58\u4E3A\u6587\u4EF6",
-    "toast.captureFailed": "\u622A\u56FE\u5931\u8D25",
-    "toast.copied": "\u5DF2\u590D\u5236\u9762\u677F\u56FE",
-    "toast.copyFailed": "\u590D\u5236\u5931\u8D25\uFF1A{0}",
-    "toast.saved": "\u5DF2\u4FDD\u5B58 {0}",
-    "toast.saveFailed": "\u4FDD\u5B58\u5931\u8D25\uFF1A{0}",
-    "widget.today": "\u4ECA\u65E5",
-    "widget.noModels": "\u6682\u65E0\u6A21\u578B\u6570\u636E",
-    "widget.topModels": "Top 3 \u6A21\u578B",
-    "widget.last7d": "\u8FD1 7 \u5929",
-    "tray.copyImage": "\u590D\u5236\u9762\u677F\u56FE",
-    "tray.saveImage": "\u4FDD\u5B58\u9762\u677F\u56FE",
-    "tray.openWeb": "\u6253\u5F00\u7F51\u9875\u7248",
-    "tray.openRank": "\u6253\u5F00\u6392\u884C\u699C"
-  },
-  en: {
-    "panel.title": "Recent usage",
-    "header.web": "Web",
-    "header.rank": "Leaderboard",
-    "footer.expand": "Details",
-    "footer.collapse": "Hide details",
-    "footer.retry": "Retry",
-    "footer.syncTooltip": "Sync usage",
-    "metric.cost": "Est. cost",
-    "metric.tokens": "Total tokens",
-    "metric.active": "Active time",
-    "metric.short.cost": "Cost",
-    "metric.short.tokens": "Token",
-    "metric.short.active": "Active",
-    "metric.work": "AI time",
-    "compare.flat": "Flat",
-    "range.today": "Today",
-    "range.24h": "24H",
-    "range.7d": "7D",
-    "range.30d": "30D",
-    "range.90d": "90D",
-    "dist.models": "Models",
-    "dist.composition": "Token mix",
-    "dist.hostnames": "Devices",
-    "dist.sources": "Tools",
-    "dist.cost": "Cost",
-    "dist.cache": "Cache",
-    "dist.input": "Input",
-    "dist.output": "Output",
-    "dist.restPrefix": "",
-    "dist.restSuffix": " more",
-    "heat.title": "Activity heatmap",
-    "heat.subtitle": "Last 13 weeks \xB7 Token",
-    "common.noData": "No data",
-    "common.loading": "Loading",
-    "common.noOptions": "No options",
-    "axis.now": "Now",
-    "chart.invalidKey": "Invalid API key",
-    "chart.timeout": "Read timed out",
-    "chart.loadFailed": "Couldn't load",
-    "sync.justNow": "Synced just now",
-    "sync.syncing": "Syncing",
-    "sync.failed": "Sync failed",
-    "sync.never": "Never synced",
-    "sync.prefix": "Synced ",
-    "sync.minutesAgo": "m ago",
-    "sync.hoursAgo": "h ago",
-    "sync.daysAgo": "d ago",
-    "filter.sources": "Tools",
-    "filter.models": "Models",
-    "filter.projects": "Projects",
-    "filter.hostnames": "Devices",
-    "filter.back": "\u2039 Back",
-    "filter.from": "From",
-    "filter.to": "To",
-    "filter.apply": "Apply",
-    "filter.clear": "Clear filters",
-    "filter.clearCustom": "Clear dates",
-    "error.noKey": "No API key found: set it in Settings, or run vibe-usage login on this machine first",
-    "error.keyInvalid": "API key is invalid or expired, please re-enter it in Settings",
-    "error.httpFailed": "Couldn't load usage (HTTP {0})",
-    "error.timeout": "Loading usage timed out (30s), please try again later",
-    "error.unknown": "Unknown error",
-    "toast.noScreenshot": "Screenshots aren't supported here",
-    "toast.noClipboard": "Writing to the clipboard isn't supported here",
-    "toast.noSaveDialog": "Saving to a file isn't supported here",
-    "toast.captureFailed": "Screenshot failed",
-    "toast.copied": "Panel image copied",
-    "toast.copyFailed": "Copy failed: {0}",
-    "toast.saved": "Saved {0}",
-    "toast.saveFailed": "Save failed: {0}",
-    "widget.today": "Today",
-    "widget.noModels": "No model data",
-    "widget.topModels": "Top 3 models",
-    "widget.last7d": "Last 7 days",
-    "tray.copyImage": "Copy panel image",
-    "tray.saveImage": "Save panel image",
-    "tray.openWeb": "Open web",
-    "tray.openRank": "Open leaderboard"
-  }
-};
-var t = (key, ...args) => {
-  const text2 = I18N[lang][key] ?? I18N.en[key] ?? key;
-  if (!args.length) return text2;
-  return text2.replace(/\{(\d+)\}/g, (whole, index) => {
-    const value = args[Number(index)];
-    return value === void 0 || value === null ? whole : String(value);
-  });
-};
-
+  <script apis="intl clipboard screenshot dialog shell notification html localStorage"><![CDATA[
 // src/tz.js
 var formatters = /* @__PURE__ */ new Map();
 function formatter(key, tz, options) {
@@ -370,6 +160,36 @@ function significant(v) {
   const fixed = v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2);
   return fixed.includes(".") ? fixed.replace(/\.?0+$/, "") : fixed;
 }
+var ABBREV_UNITS = [
+  [1e3, "k"],
+  [1e6, "M"],
+  [1e9, "B"],
+  [1e12, "T"]
+];
+function abbrevDigits(value) {
+  if (value >= 100) return String(Math.round(value));
+  if (value >= 10) return String(Math.round(value));
+  return String(Math.round(value * 10) / 10);
+}
+function abbrev(abs) {
+  for (const [size, suffix] of ABBREV_UNITS) {
+    if (abs / size < 999.5) return `${abbrevDigits(abs / size)}${suffix}`;
+  }
+  return `${abbrevDigits(abs / 1e12)}T`;
+}
+function compactMoney(n) {
+  if (!isNum(n)) return "\u2014";
+  const abs = Math.abs(n);
+  if (abs < 1e3) return `$${Math.round(abs)}`;
+  const body = abbrev(abs);
+  return body.length <= 3 ? `$${body}` : body;
+}
+function compactTokens(n) {
+  if (!isNum(n)) return "\u2014";
+  const abs = Math.abs(n);
+  if (abs < 1e3) return String(Math.round(abs));
+  return abbrev(abs);
+}
 function duration(sec) {
   if (!isNum(sec)) return "\u2014";
   const total = Math.round(sec);
@@ -408,6 +228,307 @@ function dayLabel(date, tz) {
   const p = parts(date, formatter("day", tz, { month: "numeric", day: "2-digit" }));
   return `${Number(p.month)}/${Number(p.day)}`;
 }
+
+// src/host.js
+var host = () => typeof $metrix !== "undefined" && $metrix ? $metrix : null;
+function timeZone() {
+  const metrix = host();
+  if (metrix && typeof metrix.timeZone === "string" && metrix.timeZone) return metrix.timeZone;
+  try {
+    return new Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  } catch {
+    return "UTC";
+  }
+}
+async function appLocale() {
+  const metrix = host();
+  if (!metrix || typeof metrix.system !== "function") return null;
+  try {
+    const locale = await metrix.system("app.locale");
+    return locale ? String(locale) : null;
+  } catch {
+    return null;
+  }
+}
+function invalidate() {
+  const metrix = host();
+  if (metrix && typeof metrix.invalidate === "function") metrix.invalidate();
+}
+async function canIUse(name) {
+  const metrix = host();
+  if (!metrix || typeof metrix.caniuse !== "function") return false;
+  try {
+    return !!await metrix.caniuse(name);
+  } catch {
+    return false;
+  }
+}
+function toast(message) {
+  const metrix = host();
+  if (!metrix || typeof metrix.toast !== "function") return;
+  try {
+    metrix.toast(message);
+  } catch {
+  }
+}
+function openPanel() {
+  const metrix = host();
+  if (!metrix) return;
+  try {
+    if (metrix.panel && typeof metrix.panel.open === "function") {
+      void Promise.resolve(metrix.panel.open()).catch(() => {
+      });
+    } else if (typeof metrix.togglePanel === "function") {
+      metrix.togglePanel();
+    }
+  } catch {
+  }
+}
+var settingsOpen = false;
+async function detectSettingsOpen() {
+  settingsOpen = await canIUse("settings.open");
+  return settingsOpen;
+}
+function openInputsSettings() {
+  const metrix = host();
+  if (!settingsOpen || !metrix || !metrix.settings || typeof metrix.settings.open !== "function") return false;
+  try {
+    void Promise.resolve(metrix.settings.open({ section: "inputs" })).catch(() => {
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+function secretValue(name) {
+  const metrix = host();
+  if (!metrix) return null;
+  try {
+    const value = metrix.secret(name);
+    return value ? String(value).trim() || null : null;
+  } catch {
+    return null;
+  }
+}
+async function readFileText(path) {
+  const metrix = host();
+  if (!metrix || typeof metrix.readFile !== "function") return null;
+  try {
+    return await metrix.readFile(path);
+  } catch {
+    return null;
+  }
+}
+
+// src/i18n.js
+var lang = "en";
+try {
+  if (typeof navigator !== "undefined" && String(navigator.language || "").toLowerCase().startsWith("zh")) lang = "zh";
+} catch {
+}
+function setLang(locale) {
+  const tag = String(locale || "").toLowerCase();
+  if (tag.startsWith("zh")) lang = "zh";
+  else if (/^[a-z]{2}(-|$)/.test(tag)) lang = "en";
+}
+var I18N = {
+  zh: {
+    "panel.title": "\u8FD1\u671F\u6D88\u8017",
+    "header.web": "\u7F51\u9875\u7248",
+    "header.rank": "\u6392\u884C\u699C",
+    "footer.expand": "\u5C55\u5F00\u8BE6\u60C5",
+    "footer.collapse": "\u6536\u8D77\u8BE6\u60C5",
+    "footer.retry": "\u91CD\u8BD5",
+    "footer.syncTooltip": "\u540C\u6B65\u7528\u91CF",
+    "metric.cost": "\u9884\u4F30\u8D39\u7528",
+    "metric.tokens": "\u603B Token",
+    "metric.active": "\u6D3B\u8DC3\u65F6\u957F",
+    "metric.short.cost": "\u8D39\u7528",
+    "metric.short.tokens": "Token",
+    "metric.short.active": "\u6D3B\u8DC3",
+    "\u73AF\u6BD4": "\u73AF\u6BD4",
+    "metric.work": "AI \u5DE5\u65F6",
+    "compare.flat": "\u6301\u5E73",
+    "range.today": "\u4ECA\u5929",
+    "range.24h": "24H",
+    "range.7d": "7D",
+    "range.30d": "30D",
+    "range.90d": "90D",
+    "dist.models": "\u6A21\u578B\u5206\u5E03",
+    "dist.composition": "Token \u6784\u6210",
+    "dist.hostnames": "\u7EC8\u7AEF\u5206\u5E03",
+    "dist.sources": "\u5DE5\u5177\u5206\u5E03",
+    "dist.cost": "\u8D39\u7528",
+    "dist.cache": "\u7F13\u5B58",
+    "dist.input": "\u8F93\u5165",
+    "dist.output": "\u8F93\u51FA",
+    "dist.restPrefix": "\u5176\u4F59",
+    "dist.restSuffix": "\u4E2A",
+    "heat.title": "\u6D3B\u8DC3\u70ED\u529B\u56FE",
+    "heat.subtitle": "\u6700\u8FD1 13 \u5468 \xB7 Token",
+    "common.noData": "\u6682\u65E0\u6570\u636E",
+    "common.loading": "\u52A0\u8F7D\u4E2D",
+    "common.noOptions": "\u6682\u65E0\u9009\u9879",
+    "axis.now": "\u73B0\u5728",
+    "chart.invalidKey": "API Key \u65E0\u6548",
+    "chart.timeout": "\u8BFB\u53D6\u8D85\u65F6",
+    "chart.loadFailed": "\u8BFB\u53D6\u5931\u8D25",
+    "sync.justNow": "\u521A\u521A\u540C\u6B65",
+    "sync.syncing": "\u540C\u6B65\u4E2D",
+    "sync.failed": "\u540C\u6B65\u51FA\u9519",
+    "sync.never": "\u8FD8\u6CA1\u540C\u6B65\u8FC7",
+    "sync.prefix": "",
+    "sync.minutesAgo": "\u5206\u949F\u524D\u540C\u6B65",
+    "sync.hoursAgo": "\u5C0F\u65F6\u524D\u540C\u6B65",
+    "sync.daysAgo": "\u5929\u524D\u540C\u6B65",
+    "filter.sources": "\u5DE5\u5177",
+    "filter.models": "\u6A21\u578B",
+    "filter.projects": "\u9879\u76EE",
+    "filter.hostnames": "\u7EC8\u7AEF",
+    "filter.back": "\u2039 \u8FD4\u56DE",
+    "filter.from": "\u4ECE",
+    "filter.to": "\u5230",
+    "filter.apply": "\u5E94\u7528",
+    "filter.clear": "\u6E05\u9664\u7B5B\u9009",
+    "filter.clearCustom": "\u6E05\u9664\u81EA\u5B9A\u4E49\u65E5\u671F",
+    "error.noKey": "\u672A\u627E\u5230 API Key\uFF1A\u8BF7\u5728\u8BBE\u7F6E\u91CC\u586B\u5199\uFF0C\u6216\u5148\u5728\u672C\u673A\u8FD0\u884C vibe-usage \u767B\u5F55",
+    "error.keyInvalid": "API Key \u65E0\u6548\u6216\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u5728\u8BBE\u7F6E\u91CC\u91CD\u65B0\u586B\u5199",
+    "error.httpFailed": "\u8BFB\u53D6\u7528\u91CF\u5931\u8D25\uFF08HTTP {0}\uFF09",
+    "error.timeout": "\u8BFB\u53D6\u7528\u91CF\u8D85\u65F6\uFF0830 \u79D2\uFF09\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5",
+    "error.unknown": "\u672A\u77E5\u9519\u8BEF",
+    "toast.noScreenshot": "\u5F53\u524D\u73AF\u5883\u4E0D\u652F\u6301\u622A\u56FE",
+    "toast.noClipboard": "\u5F53\u524D\u73AF\u5883\u4E0D\u652F\u6301\u5199\u526A\u8D34\u677F",
+    "toast.noSaveDialog": "\u5F53\u524D\u73AF\u5883\u4E0D\u652F\u6301\u53E6\u5B58\u4E3A\u6587\u4EF6",
+    "toast.captureFailed": "\u622A\u56FE\u5931\u8D25",
+    "toast.copied": "\u5DF2\u590D\u5236\u9762\u677F\u56FE",
+    "toast.copyFailed": "\u590D\u5236\u5931\u8D25\uFF1A{0}",
+    "toast.saved": "\u5DF2\u4FDD\u5B58 {0}",
+    "toast.saveFailed": "\u4FDD\u5B58\u5931\u8D25\uFF1A{0}",
+    "toast.cardFallback": "\u5206\u4EAB\u5361\u6E32\u67D3\u4E0D\u53EF\u7528\uFF0C\u5DF2\u6539\u7528\u9762\u677F\u622A\u56FE",
+    "toast.cardSaved": "\u5DF2\u751F\u6210\u5206\u4EAB\u5361 {0}",
+    "alert.title": "Vibe \u7528\u91CF\u63D0\u9192",
+    "alert.cost.title": "\u4ECA\u65E5\u82B1\u8D39\u8D85\u8FC7\u9608\u503C",
+    "alert.cost.body": "\u4ECA\u65E5\u5DF2\u82B1 {0}\uFF0C\u63D0\u9192\u9608\u503C {1}",
+    "alert.tokens.title": "\u4ECA\u65E5 Token \u8D85\u8FC7\u9608\u503C",
+    "alert.tokens.body": "\u4ECA\u65E5\u5DF2\u7528 {0}\uFF0C\u63D0\u9192\u9608\u503C {1}",
+    "alert.sync.title": "\u540C\u6B65\u8FDE\u7EED\u5931\u8D25",
+    "alert.sync.body": "\u5DF2\u8FDE\u7EED {0} \u6B21\u8BFB\u53D6\u5931\u8D25\uFF1A{1}",
+    "footer.openSettings": "\u6253\u5F00\u8BBE\u7F6E",
+    "card.title": "Vibe Usage",
+    "card.period": "\u533A\u95F4",
+    "widget.today": "\u4ECA\u65E5",
+    "widget.noModels": "\u6682\u65E0\u6A21\u578B\u6570\u636E",
+    "widget.topModels": "Top 3 \u6A21\u578B",
+    "widget.last7d": "\u8FD1 7 \u5929",
+    "tray.copyImage": "\u590D\u5236\u9762\u677F\u56FE",
+    "tray.saveImage": "\u4FDD\u5B58\u9762\u677F\u56FE",
+    "tray.saveCard": "\u4FDD\u5B58\u5206\u4EAB\u5361",
+    "tray.openWeb": "\u6253\u5F00\u7F51\u9875\u7248",
+    "tray.openRank": "\u6253\u5F00\u6392\u884C\u699C"
+  },
+  en: {
+    "panel.title": "Recent usage",
+    "header.web": "Web",
+    "header.rank": "Leaderboard",
+    "footer.expand": "Details",
+    "footer.collapse": "Hide details",
+    "footer.retry": "Retry",
+    "footer.syncTooltip": "Sync usage",
+    "metric.cost": "Est. cost",
+    "metric.tokens": "Total tokens",
+    "metric.active": "Active time",
+    "metric.short.cost": "Cost",
+    "metric.short.tokens": "Token",
+    "metric.short.active": "Active",
+    "\u73AF\u6BD4": "vs prev",
+    "metric.work": "AI time",
+    "compare.flat": "Flat",
+    "range.today": "Today",
+    "range.24h": "24H",
+    "range.7d": "7D",
+    "range.30d": "30D",
+    "range.90d": "90D",
+    "dist.models": "Models",
+    "dist.composition": "Token mix",
+    "dist.hostnames": "Devices",
+    "dist.sources": "Tools",
+    "dist.cost": "Cost",
+    "dist.cache": "Cache",
+    "dist.input": "Input",
+    "dist.output": "Output",
+    "dist.restPrefix": "",
+    "dist.restSuffix": " more",
+    "heat.title": "Activity heatmap",
+    "heat.subtitle": "Last 13 weeks \xB7 Token",
+    "common.noData": "No data",
+    "common.loading": "Loading",
+    "common.noOptions": "No options",
+    "axis.now": "Now",
+    "chart.invalidKey": "Invalid API key",
+    "chart.timeout": "Read timed out",
+    "chart.loadFailed": "Couldn't load",
+    "sync.justNow": "Synced just now",
+    "sync.syncing": "Syncing",
+    "sync.failed": "Sync failed",
+    "sync.never": "Never synced",
+    "sync.prefix": "Synced ",
+    "sync.minutesAgo": "m ago",
+    "sync.hoursAgo": "h ago",
+    "sync.daysAgo": "d ago",
+    "filter.sources": "Tools",
+    "filter.models": "Models",
+    "filter.projects": "Projects",
+    "filter.hostnames": "Devices",
+    "filter.back": "\u2039 Back",
+    "filter.from": "From",
+    "filter.to": "To",
+    "filter.apply": "Apply",
+    "filter.clear": "Clear filters",
+    "filter.clearCustom": "Clear dates",
+    "error.noKey": "No API key found: set it in Settings, or run vibe-usage login on this machine first",
+    "error.keyInvalid": "API key is invalid or expired, please re-enter it in Settings",
+    "error.httpFailed": "Couldn't load usage (HTTP {0})",
+    "error.timeout": "Loading usage timed out (30s), please try again later",
+    "error.unknown": "Unknown error",
+    "toast.noScreenshot": "Screenshots aren't supported here",
+    "toast.noClipboard": "Writing to the clipboard isn't supported here",
+    "toast.noSaveDialog": "Saving to a file isn't supported here",
+    "toast.captureFailed": "Screenshot failed",
+    "toast.copied": "Panel image copied",
+    "toast.copyFailed": "Copy failed: {0}",
+    "toast.saved": "Saved {0}",
+    "toast.saveFailed": "Save failed: {0}",
+    "toast.cardFallback": "Card rendering isn't available here, used the panel screenshot",
+    "toast.cardSaved": "Share card saved to {0}",
+    "alert.title": "Vibe Usage alert",
+    "alert.cost.title": "Today's cost is over the limit",
+    "alert.cost.body": "Spent {0} today, alert above {1}",
+    "alert.tokens.title": "Today's tokens are over the limit",
+    "alert.tokens.body": "Used {0} today, alert above {1}",
+    "alert.sync.title": "Sync keeps failing",
+    "alert.sync.body": "Failed {0} times in a row: {1}",
+    "footer.openSettings": "Open settings",
+    "card.title": "Vibe Usage",
+    "card.period": "Period",
+    "widget.today": "Today",
+    "widget.noModels": "No model data",
+    "widget.topModels": "Top 3 models",
+    "widget.last7d": "Last 7 days",
+    "tray.copyImage": "Copy panel image",
+    "tray.saveImage": "Save panel image",
+    "tray.saveCard": "Save share card",
+    "tray.openWeb": "Open web",
+    "tray.openRank": "Open leaderboard"
+  }
+};
+var t = (key, ...args) => {
+  const text3 = I18N[lang][key] ?? I18N.en[key] ?? key;
+  if (!args.length) return text3;
+  return text3.replace(/\{(\d+)\}/g, (whole, index) => {
+    const value = args[Number(index)];
+    return value === void 0 || value === null ? whole : String(value);
+  });
+};
 
 // src/grid.js
 var HOUR = 36e5;
@@ -666,6 +787,8 @@ var CONFIG_PATH = "~/.vibe-usage/config.json";
 var KEY_TTL = 5 * 6e4;
 var TIMEOUT = 3e4;
 var DAY2 = 864e5;
+var MissingKeyError = class extends Error {
+};
 var keyCache = { value: null, at: 0 };
 async function resolveKey(env) {
   const now = Date.now();
@@ -711,7 +834,7 @@ async function fetchActivity(env, range, tz, granularity, custom) {
 }
 async function requireKey(env) {
   const key = await resolveKey(env);
-  if (!key) throw new Error(t("error.noKey"));
+  if (!key) throw new MissingKeyError(t("error.noKey"));
   return key;
 }
 function rangeQuery(range, tz, custom) {
@@ -803,11 +926,11 @@ function readExpanded() {
     return false;
   }
 }
-function writeExpanded(expanded) {
+function writeExpanded(expanded2) {
   const store = storage();
   if (!store) return;
   try {
-    store.setItem(EXPANDED_KEY, expanded ? "1" : "0");
+    store.setItem(EXPANDED_KEY, expanded2 ? "1" : "0");
   } catch {
   }
 }
@@ -829,6 +952,16 @@ var state = {
   usage: null,
   activity: null,
   lastLoadedAt: 0,
+  // 连续失败次数：告警机只看 >= 阈值那一次（成功即清零）
+  failStreak: 0,
+  // 最近一次失败是不是「没配置 Key」，底栏据此把「重试」换成「打开设置」
+  keyMissing: false,
+  // 宿主设置快照（env.inputs）：阈值告警与刘海都从这里取值，render / scheduled 各写一次
+  inputs: null,
+  // 阈值告警的刘海 activity：{ id, expiresAt }，由 alerts.js 在越过阈值时设置
+  alertActivity: null,
+  // 分享卡保存中的临时视图：{ src:"metrix-image://…" }。render() 据此把面板整块换成卡图
+  card: null,
   // 展开态：只在模块初始化读一次存储，之后 setter 只写
   expanded: readExpanded(),
   bigMetric: "cost",
@@ -921,7 +1054,7 @@ function buildView() {
   const hasData = totals.cost > 0 || totals.tokens > 0 || totals.active > 0 || (totals.work || 0) > 0;
   const status = STATUS[state.phase] || "idle";
   const shown = (value, format) => hasData ? format(value) : "\u2014";
-  const text2 = {
+  const text3 = {
     cost: shown(totals.cost, money),
     tokens: shown(totals.tokens, tokens),
     active: totals.active === null ? "\u2014" : shown(totals.active, duration)
@@ -937,7 +1070,7 @@ function buildView() {
   const rows = BIG_METRICS.filter((key) => key !== state.bigMetric).map((key) => ({
     key,
     label: t(METRIC_LABELS[key]),
-    value: text2[key]
+    value: text3[key]
   }));
   rows.push({ key: "work", label: t("metric.work"), value: workText });
   const todayUsage = state.todayUsage || (state.range === "today" ? state.usage : null);
@@ -947,10 +1080,12 @@ function buildView() {
     faded: status === "loading" && hasData,
     hasData,
     error: state.error,
+    // 缺配置（不是网络失败）：底栏把「重试」换成「打开设置」
+    keyMissing: state.keyMissing,
     range: state.range,
-    cost: { text: text2.cost, big: hasData ? bigMoney(totals.cost) : null },
-    tokens: { text: text2.tokens, big: hasData ? splitBig(text2.tokens) : null },
-    active: { text: text2.active, big: hasData ? splitBig(text2.active) : null },
+    cost: { text: text3.cost, big: hasData ? bigMoney(totals.cost) : null },
+    tokens: { text: text3.tokens, big: hasData ? splitBig(text3.tokens) : null },
+    active: { text: text3.active, big: hasData ? splitBig(text3.active) : null },
     work: { text: workText },
     rows,
     series,
@@ -969,8 +1104,8 @@ function buildView() {
     sync: syncState(status)
   };
 }
-function splitBig(text2) {
-  const m = /^([\d.,]+)(.*)$/.exec(text2);
+function splitBig(text3) {
+  const m = /^([\d.,]+)(.*)$/.exec(text3);
   return m ? { symbol: "", int: m[1], frac: m[2] } : null;
 }
 function syncState(status) {
@@ -1055,12 +1190,16 @@ async function fetchAll(env, range) {
     if (prevUsage) state.prevUsage = prevUsage;
     state.phase = usage.buckets.length || activity.series.length || activity.activeSeconds > 0 ? "ready" : "empty";
     state.lastLoadedAt = Date.now();
+    state.failStreak = 0;
+    state.keyMissing = false;
     writeCache(range, usage, activity, state.lastLoadedAt);
     if (state.expanded) await loadHeat(env);
   } catch (err) {
     if (state.range !== range) return;
     state.phase = "error";
     state.error = err?.message ?? t("chart.loadFailed");
+    state.failStreak += 1;
+    state.keyMissing = err instanceof MissingKeyError;
   } finally {
     if (state.range === range) {
       rebuild();
@@ -1109,6 +1248,202 @@ if (cached) {
 }
 rebuild();
 
+// src/alerts.js
+var GROUP = "vibe-usage";
+var SYNC_FAIL_LIMIT = 3;
+var ACTIVITY_MS = 30 * 6e4;
+var TAGS = { cost: "cost-alert", tokens: "token-alert", sync: "sync-failed" };
+var over = { cost: false, tokens: false, sync: false };
+var supported = false;
+async function detectNotification() {
+  supported = typeof Notification === "function" && await canIUse("notification");
+  return supported;
+}
+function threshold(name) {
+  const raw = state.inputs ? state.inputs[name] : null;
+  const value = Number(raw);
+  return Number.isFinite(value) && value > 0 ? value : 0;
+}
+function crossing(key, limit, value) {
+  const on = limit > 0 && value >= limit;
+  const changed = on && !over[key];
+  over[key] = on;
+  return changed;
+}
+function notify(tag, subtitle, body, { range = null, activity = false } = {}) {
+  if (supported) {
+    try {
+      const note = new Notification(t("alert.title"), { subtitle, body, tag, group: GROUP });
+      note.onclick = () => openAlert({ range });
+    } catch {
+    }
+  }
+  if (activity) state.alertActivity = { id: `${tag}:${Date.now()}`, expiresAt: Date.now() + ACTIVITY_MS };
+  invalidate();
+}
+function openAlert({ range }) {
+  if (range) setRange(range);
+  openPanel();
+  invalidate();
+}
+function syncAlerts() {
+  const today = view().today;
+  const costLimit = threshold("costAlert");
+  const tokenLimit = threshold("tokenAlert");
+  if (crossing("cost", costLimit, today.costValue)) {
+    notify(TAGS.cost, t("alert.cost.title"), t("alert.cost.body", money(today.costValue), money(costLimit)), {
+      range: "today",
+      activity: true
+    });
+  }
+  if (crossing("tokens", tokenLimit, today.tokenValue)) {
+    notify(TAGS.tokens, t("alert.tokens.title"), t("alert.tokens.body", tokens(today.tokenValue), tokens(tokenLimit)), {
+      range: "today",
+      activity: true
+    });
+  }
+  if (crossing("sync", SYNC_FAIL_LIMIT, state.failStreak)) {
+    const detail = state.error || t("chart.loadFailed");
+    notify(TAGS.sync, t("alert.sync.title"), t("alert.sync.body", String(state.failStreak), detail), { range: null });
+  }
+}
+function handleNotificationClick(tag) {
+  const alert = Object.keys(TAGS).find((key) => TAGS[key] === tag);
+  if (!alert) return false;
+  openAlert({ range: alert === "sync" ? null : "today" });
+  return true;
+}
+
+// src/brand-mark.js
+var U_PATH = "M231.612 186.854H221.856V177.098H231.612V186.854ZM231.612 196.61H221.856V186.854H231.612V196.61ZM231.612 206.366H221.856V196.61H231.612V206.366ZM231.612 216.122H221.856V206.366H231.612V216.122ZM231.612 225.878H221.856V216.122H231.612V225.878ZM231.612 235.634H221.856V225.878H231.612V235.634ZM231.612 245.39H221.856V235.634H231.612V245.39ZM231.612 255.146H221.856V245.39H231.612V255.146ZM231.612 264.902H221.856V255.146H231.612V264.902ZM231.612 274.659H221.856V264.902H231.612V274.659ZM231.612 284.415H221.856V274.659H231.612V284.415ZM231.612 294.171H221.856V284.415H231.612V294.171ZM231.612 303.927H221.856V294.171H231.612V303.927ZM231.612 313.683H221.856V303.927H231.612V313.683ZM231.612 323.439H221.856V313.683H231.612V323.439ZM241.368 323.439H231.612V313.683H241.368V323.439ZM241.368 313.683H231.612V303.927H241.368V313.683ZM241.368 303.927H231.612V294.171H241.368V303.927ZM241.368 294.171H231.612V284.415H241.368V294.171ZM241.368 284.415H231.612V274.659H241.368V284.415ZM241.368 274.659H231.612V264.902H241.368V274.659ZM241.368 264.902H231.612V255.146H241.368V264.902ZM251.124 255.146H241.368V245.39H251.124V255.146ZM251.124 245.39H241.368V235.634H251.124V245.39ZM251.124 235.634H241.368V225.878H251.124V235.634ZM251.124 225.878H241.368V216.122H251.124V225.878ZM251.124 216.122H241.368V206.366H251.124V216.122ZM251.124 206.366H241.368V196.61H251.124V206.366ZM251.124 196.61H241.368V186.854H251.124V196.61ZM251.124 186.854H241.368V177.098H251.124V186.854ZM260.88 186.854H251.124V177.098H260.88V186.854ZM270.636 186.854H260.88V177.098H270.636V186.854ZM270.636 196.61H260.88V186.854H270.636V196.61ZM270.636 206.366H260.88V196.61H270.636V206.366ZM270.636 216.122H260.88V206.366H270.636V216.122ZM270.636 225.878H260.88V216.122H270.636V225.878ZM270.636 235.634H260.88V225.878H270.636V235.634ZM270.636 245.39H260.88V235.634H270.636V245.39ZM270.636 255.146H260.88V245.39H270.636V255.146ZM260.88 255.146H251.124V245.39H260.88V255.146ZM260.88 264.902H251.124V255.146H260.88V264.902ZM260.88 245.39H251.124V235.634H260.88V245.39ZM260.88 235.634H251.124V225.878H260.88V235.634ZM260.88 225.878H251.124V216.122H260.88V225.878ZM260.88 216.122H251.124V206.366H260.88V216.122ZM260.88 206.366H251.124V196.61H260.88V206.366ZM260.88 196.61H251.124V186.854H260.88V196.61ZM241.368 186.854H231.612V177.098H241.368V186.854ZM241.368 196.61H231.612V186.854H241.368V196.61ZM241.368 206.366H231.612V196.61H241.368V206.366ZM241.368 216.122H231.612V206.366H241.368V216.122ZM241.368 225.878H231.612V216.122H241.368V225.878ZM241.368 235.634H231.612V225.878H241.368V235.634ZM241.368 245.39H231.612V235.634H241.368V245.39ZM241.368 255.146H231.612V245.39H241.368V255.146ZM231.612 352.707H221.856V342.951H231.612V352.707ZM231.612 342.951H221.856V333.195H231.612V342.951ZM231.612 333.195H221.856V323.439H231.612V333.195ZM260.88 372.22H251.124V362.463H260.88V372.22ZM260.88 352.707H251.124V342.951H260.88V352.707ZM260.88 342.951H251.124V333.195H260.88V342.951ZM260.88 333.195H251.124V323.439H260.88V333.195ZM260.88 323.439H251.124V313.683H260.88V323.439ZM260.88 313.683H251.124V303.927H260.88V313.683ZM260.88 303.927H251.124V294.171H260.88V303.927ZM260.88 294.171H251.124V284.415H260.88V294.171ZM270.636 284.415H260.88V274.659H270.636V284.415ZM270.636 274.659H260.88V264.902H270.636V274.659ZM270.636 264.902H260.88V255.146H270.636V264.902ZM270.636 294.171H260.88V284.415H270.636V294.171ZM270.636 303.927H260.88V294.171H270.636V303.927ZM270.636 313.683H260.88V303.927H270.636V313.683ZM270.636 323.439H260.88V313.683H270.636V323.439ZM270.636 333.195H260.88V323.439H270.636V333.195ZM270.636 342.951H260.88V333.195H270.636V342.951ZM270.636 352.707H260.88V342.951H270.636V352.707ZM270.636 362.463H260.88V352.707H270.636V362.463ZM270.636 372.22H260.88V362.463H270.636V372.22ZM270.636 381.976H260.88V372.22H270.636V381.976ZM260.88 362.463H251.124V352.707H260.88V362.463ZM270.636 391.732H260.88V381.976H270.636V391.732ZM270.636 401.488H260.88V391.732H270.636V401.488ZM251.124 372.22H241.368V362.463H251.124V372.22ZM251.124 362.463H241.368V352.707H251.124V362.463ZM251.124 352.707H241.368V342.951H251.124V352.707ZM241.368 342.951H231.612V333.195H241.368V342.951ZM241.368 333.195H231.612V323.439H241.368V333.195ZM241.368 352.707H231.612V342.951H241.368V352.707ZM241.368 362.463H231.612V352.707H241.368V362.463ZM251.124 342.951H241.368V333.195H251.124V342.951ZM251.124 333.195H241.368V323.439H251.124V333.195ZM251.124 323.439H241.368V313.683H251.124V323.439ZM251.124 313.683H241.368V303.927H251.124V313.683ZM251.124 303.927H241.368V294.171H251.124V303.927ZM251.124 294.171H241.368V284.415H251.124V294.171ZM251.124 284.415H241.368V274.659H251.124V284.415ZM251.124 274.659H241.368V264.902H251.124V274.659ZM251.124 264.902H241.368V255.146H251.124V264.902ZM260.88 274.659H251.124V264.902H260.88V274.659ZM260.88 284.415H251.124V274.659H260.88V284.415ZM338.929 186.854H329.173V177.098H338.929V186.854ZM338.929 196.61H329.173V186.854H338.929V196.61ZM338.929 206.366H329.173V196.61H338.929V206.366ZM338.929 216.122H329.173V206.366H338.929V216.122ZM338.929 225.878H329.173V216.122H338.929V225.878ZM338.929 235.634H329.173V225.878H338.929V235.634ZM338.929 245.39H329.173V235.634H338.929V245.39ZM338.929 255.146H329.173V245.39H338.929V255.146ZM338.929 264.902H329.173V255.146H338.929V264.902ZM338.929 274.659H329.173V264.902H338.929V274.659ZM338.929 284.415H329.173V274.659H338.929V284.415ZM338.929 294.171H329.173V284.415H338.929V294.171ZM338.929 303.927H329.173V294.171H338.929V303.927ZM338.929 313.683H329.173V303.927H338.929V313.683ZM338.929 323.439H329.173V313.683H338.929V323.439ZM348.685 323.439H338.929V313.683H348.685V323.439ZM348.685 313.683H338.929V303.927H348.685V313.683ZM348.685 303.927H338.929V294.171H348.685V303.927ZM348.685 294.171H338.929V284.415H348.685V294.171ZM348.685 284.415H338.929V274.659H348.685V284.415ZM348.685 274.659H338.929V264.902H348.685V274.659ZM348.685 264.902H338.929V255.146H348.685V264.902ZM358.441 255.146H348.685V245.39H358.441V255.146ZM358.441 245.39H348.685V235.634H358.441V245.39ZM358.441 235.634H348.685V225.878H358.441V235.634ZM358.441 225.878H348.685V216.122H358.441V225.878ZM358.441 216.122H348.685V206.366H358.441V216.122ZM358.441 206.366H348.685V196.61H358.441V206.366ZM358.441 196.61H348.685V186.854H358.441V196.61ZM358.441 186.854H348.685V177.098H358.441V186.854ZM368.197 186.854H358.441V177.098H368.197V186.854ZM377.954 186.854H368.197V177.098H377.954V186.854ZM377.954 196.61H368.197V186.854H377.954V196.61ZM377.954 206.366H368.197V196.61H377.954V206.366ZM377.954 216.122H368.197V206.366H377.954V216.122ZM377.954 225.878H368.197V216.122H377.954V225.878ZM377.954 235.634H368.197V225.878H377.954V235.634ZM377.954 245.39H368.197V235.634H377.954V245.39ZM377.954 255.146H368.197V245.39H377.954V255.146ZM368.197 255.146H358.441V245.39H368.197V255.146ZM368.197 264.902H358.441V255.146H368.197V264.902ZM368.197 245.39H358.441V235.634H368.197V245.39ZM368.197 235.634H358.441V225.878H368.197V235.634ZM368.197 225.878H358.441V216.122H368.197V225.878ZM368.197 216.122H358.441V206.366H368.197V216.122ZM368.197 206.366H358.441V196.61H368.197V206.366ZM368.197 196.61H358.441V186.854H368.197V196.61ZM348.685 186.854H338.929V177.098H348.685V186.854ZM348.685 196.61H338.929V186.854H348.685V196.61ZM348.685 206.366H338.929V196.61H348.685V206.366ZM348.685 216.122H338.929V206.366H348.685V216.122ZM348.685 225.878H338.929V216.122H348.685V225.878ZM348.685 235.634H338.929V225.878H348.685V235.634ZM348.685 245.39H338.929V235.634H348.685V245.39ZM348.685 255.146H338.929V245.39H348.685V255.146ZM338.929 401.488H329.173V391.732H338.929V401.488ZM338.929 391.732H329.173V381.976H338.929V391.732ZM338.929 381.976H329.173V372.22H338.929V381.976ZM338.929 372.22H329.173V362.463H338.929V372.22ZM338.929 362.463H329.173V352.707H338.929V362.463ZM338.929 352.707H329.173V342.951H338.929V352.707ZM338.929 342.951H329.173V333.195H338.929V342.951ZM338.929 333.195H329.173V323.439H338.929V333.195ZM368.197 372.22H358.441V362.463H368.197V372.22ZM368.197 352.707H358.441V342.951H368.197V352.707ZM368.197 342.951H358.441V333.195H368.197V342.951ZM368.197 333.195H358.441V323.439H368.197V333.195ZM368.197 323.439H358.441V313.683H368.197V323.439ZM368.197 313.683H358.441V303.927H368.197V313.683ZM368.197 303.927H358.441V294.171H368.197V303.927ZM368.197 294.171H358.441V284.415H368.197V294.171ZM377.954 284.415H368.197V274.659H377.954V284.415ZM377.954 274.659H368.197V264.902H377.954V274.659ZM377.954 264.902H368.197V255.146H377.954V264.902ZM377.954 294.171H368.197V284.415H377.954V294.171ZM377.954 303.927H368.197V294.171H377.954V303.927ZM377.954 313.683H368.197V303.927H377.954V313.683ZM377.954 323.439H368.197V313.683H377.954V323.439ZM377.954 333.195H368.197V323.439H377.954V333.195ZM377.954 342.951H368.197V333.195H377.954V342.951ZM377.954 352.707H368.197V342.951H377.954V352.707ZM377.954 362.463H368.197V352.707H377.954V362.463ZM368.197 362.463H358.441V352.707H368.197V362.463ZM358.441 381.976H348.685V372.22H358.441V381.976ZM358.441 372.22H348.685V362.463H358.441V372.22ZM358.441 362.463H348.685V352.707H358.441V362.463ZM358.441 352.707H348.685V342.951H358.441V352.707ZM348.685 342.951H338.929V333.195H348.685V342.951ZM348.685 333.195H338.929V323.439H348.685V333.195ZM348.685 352.707H338.929V342.951H348.685V352.707ZM348.685 362.463H338.929V352.707H348.685V362.463ZM348.685 372.22H338.929V362.463H348.685V372.22ZM348.685 381.976H338.929V372.22H348.685V381.976ZM348.685 391.732H338.929V381.976H348.685V391.732ZM358.441 342.951H348.685V333.195H358.441V342.951ZM358.441 333.195H348.685V323.439H358.441V333.195ZM358.441 323.439H348.685V313.683H358.441V323.439ZM358.441 313.683H348.685V303.927H358.441V313.683ZM358.441 303.927H348.685V294.171H358.441V303.927ZM358.441 294.171H348.685V284.415H358.441V294.171ZM358.441 284.415H348.685V274.659H358.441V284.415ZM358.441 274.659H348.685V264.902H358.441V274.659ZM358.441 264.902H348.685V255.146H358.441V264.902ZM368.197 274.659H358.441V264.902H368.197V274.659ZM368.197 284.415H358.441V274.659H368.197V284.415ZM290.149 421H280.393V411.244H290.149V421ZM299.905 421H290.149V411.244H299.905V421ZM309.661 421H299.905V411.244H309.661V421ZM319.417 421H309.661V411.244H319.417V421ZM329.173 411.244H319.417V401.488H329.173V411.244ZM319.417 411.244H309.661V401.488H319.417V411.244ZM309.661 411.244H299.905V401.488H309.661V411.244ZM299.905 411.244H290.149V401.488H299.905V411.244ZM290.149 411.244H280.393V401.488H290.149V411.244ZM280.393 411.244H270.636V401.488H280.393V411.244ZM280.393 401.488H270.636V391.732H280.393V401.488ZM280.393 391.732H270.636V381.976H280.393V391.732ZM290.149 401.488H280.393V391.732H290.149V401.488ZM299.905 401.488H290.149V391.732H299.905V401.488ZM309.661 401.488H299.905V391.732H309.661V401.488ZM319.417 401.488H309.661V391.732H319.417V401.488ZM329.173 401.488H319.417V391.732H329.173V401.488ZM329.173 391.732H319.417V381.976H329.173V391.732ZM319.417 391.732H309.661V381.976H319.417V391.732ZM309.661 391.732H299.905V381.976H309.661V391.732ZM299.905 391.732H290.149V381.976H299.905V391.732ZM290.149 391.732H280.393V381.976H290.149V391.732ZM280.393 381.976H270.636V372.22H280.393V381.976ZM290.149 381.976H280.393V372.22H290.149V381.976ZM329.173 381.976H319.417V372.22H329.173V381.976ZM319.417 381.976H309.661V372.22H319.417V381.976ZM329.173 372.22H319.417V362.463H329.173V372.22ZM280.393 372.22H270.636V362.463H280.393V372.22ZM260.88 391.732H251.124V381.976H260.88V391.732ZM260.88 381.976H251.124V372.22H260.88V381.976ZM251.124 381.976H241.368V372.22H251.124V381.976ZM241.368 372.22H231.612V362.463H241.368V372.22ZM231.612 362.463H221.856V352.707H231.612V362.463ZM280.393 362.463H270.636V352.707H280.393V362.463ZM290.149 372.22H280.393V362.463H290.149V372.22ZM299.905 381.976H290.149V372.22H299.905V381.976ZM309.661 381.976H299.905V372.22H309.661V381.976ZM319.417 372.22H309.661V362.463H319.417V372.22ZM329.173 362.463H319.417V352.707H329.173V362.463ZM299.905 372.22H290.149V362.463H299.905V372.22ZM309.661 372.22H299.905V362.463H309.661V372.22ZM290.149 362.463H280.393V352.707H290.149V362.463ZM280.393 352.707H270.636V342.951H280.393V352.707ZM319.417 362.463H309.661V352.707H319.417V362.463ZM329.173 352.707H319.417V342.951H329.173V352.707Z";
+
+// src/brand.js
+var U = U_PATH;
+var FRAME = '<rect x="60" y="540" width="480" height="60"/><rect x="60" width="420" height="60"/><rect x="540" y="120" width="60" height="480"/><rect width="60" height="540"/><rect x="480" y="60" width="60" height="60"/>';
+var ICON = "data:image/svg+xml," + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect width="600" height="600" fill="#fff"/><g fill="#000">${FRAME}<path d="${U}"/></g></svg>`
+);
+var U_SMALL = "M222 177V323A78 98 0 0 0 378 323V177H358.5V323A58.5 78.5 0 0 1 241.5 323V177Z";
+var MARK_SMALL = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="currentColor">${FRAME}<path d="${U_SMALL}"/></svg>`;
+var MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="currentColor">${FRAME}<path d="${U}"/></svg>`;
+
+// src/ui/labels.js
+var LINKS = {
+  web: "https://vibefriends.com/usage",
+  rank: "https://vibefriends.com/usage/rank"
+};
+var METRICS = {
+  cost: "metric.cost",
+  tokens: "metric.tokens",
+  active: "metric.active"
+};
+var metricId = () => METRICS[state.bigMetric] ? state.bigMetric : "cost";
+var rangeLabel = (id) => t(`range.${id}`);
+function customLabel(custom) {
+  const mmdd = (date) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(date || ""));
+    return m ? `${Number(m[2])}/${Number(m[3])}` : "";
+  };
+  const from = mmdd(custom && custom.from);
+  const to = mmdd(custom && custom.to);
+  return from && to ? `${from}\u2013${to}` : "";
+}
+function filterCount(v) {
+  const filters = v.filters || {};
+  return ["sources", "models", "projects", "hostnames"].reduce(
+    (sum, key) => sum + (Array.isArray(filters[key]) ? filters[key].length : 0),
+    0
+  );
+}
+var AGO_KEY = { minute: "sync.minutesAgo", hour: "sync.hoursAgo", day: "sync.daysAgo" };
+function syncLabel(sync) {
+  const kind = sync && sync.kind || "never";
+  if (kind === "syncing") return { kind, prefix: "", num: "", suffix: t("sync.syncing"), detail: "" };
+  if (kind === "error") {
+    return { kind, prefix: "", num: "", suffix: t("sync.failed"), detail: sync && sync.detail || "" };
+  }
+  if (kind !== "ok") return { kind: "never", prefix: "", num: "", suffix: t("sync.never"), detail: "" };
+  if (!sync.num) return { kind, prefix: "", num: "", suffix: t("sync.justNow"), detail: "" };
+  return { kind, prefix: t("sync.prefix"), num: sync.num, suffix: t(AGO_KEY[sync.unit] || "sync.minutesAgo"), detail: "" };
+}
+
+// src/ui/notch.js
+var INK = "#E7EBEE";
+var MUTED = "#E7EBEEC4";
+var RED = "#E8796C";
+var node = (type, props, children) => {
+  const out = { type, props: { ...props || {} } };
+  const kids = (children || []).filter(Boolean);
+  if (kids.length) out.children = kids;
+  return out;
+};
+var text = (value, { size = 12, weight, color = INK } = {}) => {
+  const props = { text: value == null ? "" : String(value), fontSize: size, textColor: color, singleLine: true };
+  if (weight) props.fontWeight = weight;
+  return { type: "Text", props };
+};
+var spacer = () => ({ type: "Spacer", props: {} });
+var mark = (size, color) => ({ type: "Icon", props: { svg: MARK_SMALL, fontSize: size, textColor: color } });
+var stat = (label, value) => node("Column", { gap: 2, alignItems: "start" }, [
+  text(label, { size: 10, color: MUTED }),
+  text(value, { size: 13, weight: 600 })
+]);
+var supported2 = false;
+var activitySupported = false;
+var probe = null;
+function notchSupported() {
+  if (!probe) probe = probeNotch();
+  return probe;
+}
+async function probeNotch() {
+  supported2 = await canIUse("render.notch");
+  activitySupported = supported2 && await canIUse("render.notch.activity");
+  return supported2;
+}
+function trailing(v, format) {
+  const value = format === "cost" ? compactTokens(v.today.tokenValue) : compactMoney(v.today.costValue);
+  return text(value, { size: 12, weight: 600 });
+}
+function expanded(v) {
+  const compare = v.compare;
+  return node("Column", { gap: 10, padding: 14 }, [
+    node("Row", { gap: 6, alignItems: "center" }, [
+      text("Vibe Usage", { size: 12, weight: 600 }),
+      spacer(),
+      text(rangeLabel(v.range), { size: 11, color: MUTED })
+    ]),
+    node("Row", { gap: 8, alignItems: "end" }, [
+      text(v.today.cost, { size: 24, weight: 700 }),
+      text(t("widget.today"), { size: 11, color: MUTED }),
+      spacer(),
+      text(v.today.tokens, { size: 12, weight: 600 }),
+      text(t("metric.short.tokens"), { size: 11, color: MUTED })
+    ]),
+    { type: "Divider", props: { orientation: "horizontal" } },
+    node("Row", { gap: 18, alignItems: "start" }, [
+      stat(t("metric.short.cost"), v.cost.text),
+      stat(t("metric.short.tokens"), v.tokens.text),
+      stat(t("metric.short.active"), v.active.text)
+    ]),
+    compare && compare.text ? node("Row", { gap: 6, alignItems: "center" }, [
+      text(t("\u73AF\u6BD4"), { size: 10, color: MUTED }),
+      text(compare.text, { size: 11, weight: 600, color: compare.direction === "up" ? RED : INK })
+    ]) : null
+  ]);
+}
+function notchOutput(v) {
+  if (!supported2 || !v) return null;
+  const format = state.inputs && state.inputs.trayFormat;
+  const output = {
+    compact: { leading: mark(15, INK), trailing: trailing(v, format) },
+    minimal: mark(14, INK),
+    expanded: expanded(v)
+  };
+  const activity = state.alertActivity;
+  if (activitySupported && activity && activity.expiresAt > Date.now()) output.activity = activity;
+  return output;
+}
+
 // src/ui/theme.js
 import htm from "https://esm.sh/htm@3.1.1";
 var flatten = (list, out = []) => {
@@ -1124,18 +1459,18 @@ var h = (type, props, ...children) => {
   const kids = flatten(children);
   if (kids.length) p.children = kids;
   if (typeof type === "function") return type(p);
-  const node2 = { type, props: p };
+  const node3 = { type, props: p };
   if (p.children) {
-    node2.children = p.children;
+    node3.children = p.children;
     delete p.children;
   }
-  return node2;
+  return node3;
 };
 var html = htm.bind(h);
 var cls = (...parts2) => parts2.filter(Boolean).join(" ");
 var TXT = "E7EBEE";
-var INK = "EDE9E1";
-var alpha = (hex, pct) => `#${hex}${Math.round(pct / 100 * 255).toString(16).padStart(2, "0").toUpperCase()}`;
+var INK2 = "EDE9E1";
+var alpha = (hex, pct2) => `#${hex}${Math.round(pct2 / 100 * 255).toString(16).padStart(2, "0").toUpperCase()}`;
 var C = {
   panel: "#131619",
   cardTop: "#1E2227",
@@ -1171,24 +1506,24 @@ var C = {
   // 卡片顶边高光（规格 0.4）
   whiteFloating: alpha("FFFFFF", 8),
   // 浮层顶边高光（规格 4.10）
-  ink: `#${INK}`,
+  ink: `#${INK2}`,
   // 曲线墨色
-  ink92: alpha(INK, 92),
+  ink92: alpha(INK2, 92),
   // 描边
-  ink14: alpha(INK, 14),
+  ink14: alpha(INK2, 14),
   // 零线
   red: "#E8796C",
   // 同步出错
   // 分布卡排名色：按位置给（第 4 名起用 26% 灰），只用于色块与环刻度，绝不用于文字。
   rank: ["#608ECA", "#4EB397", "#9C5B88", alpha(TXT, 26)],
-  ringOff: alpha(INK, 13),
+  ringOff: alpha(INK2, 13),
   // 环的未点亮段
   menuLine: alpha(TXT, 8),
   // 菜单行 hover / 分隔线
   well: "#0D1013"
   // 选中灯的井底
 };
-var inkAlpha = (a) => alpha(INK, Math.max(0, Math.min(1, a)) * 100);
+var inkAlpha = (a) => alpha(INK2, Math.max(0, Math.min(1, a)) * 100);
 var L = {
   panelWidth: 520,
   cardInset: 12,
@@ -1313,16 +1648,16 @@ var Hairline = ({ vertical = false, length, color, dashed = false, tw = "" }) =>
   return { type: "Box", props };
 };
 var Abs = (tw, children, props = {}) => {
-  const node2 = { type: "Box", props: { ...props, tw: `absolute ${tw}`.trim() } };
+  const node3 = { type: "Box", props: { ...props, tw: `absolute ${tw}`.trim() } };
   const kids = flatten([children]);
-  if (kids.length) node2.children = kids;
-  return node2;
+  if (kids.length) node3.children = kids;
+  return node3;
 };
 var Center = (tw, children) => {
-  const node2 = { type: "Row", props: { tw: `absolute inset-0 justify-center items-center ${tw}`.trim() } };
+  const node3 = { type: "Row", props: { tw: `absolute inset-0 justify-center items-center ${tw}`.trim() } };
   const kids = flatten([children]);
-  if (kids.length) node2.children = kids;
-  return node2;
+  if (kids.length) node3.children = kids;
+  return node3;
 };
 var MONO_ADVANCE = 7.5;
 var SWATCH = 7;
@@ -1339,7 +1674,7 @@ var nameText = (label, width) => ({
     tw: `font-medium truncate text-[${C.text}]`
   }
 });
-var MetricRow = ({ label, value, pct, color, onClick, height = L.distRowHeight, inner = L.distRowInner }) => {
+var MetricRow = ({ label, value, pct: pct2, color, onClick, height = L.distRowHeight, inner = L.distRowInner }) => {
   const valueText = String(value);
   const width = nameWidth(valueText, inner);
   const props = { height, gap: 0, alignItems: "center", tw: "shrink-0" };
@@ -1349,9 +1684,88 @@ var MetricRow = ({ label, value, pct, color, onClick, height = L.distRowHeight, 
     typeof label === "function" ? label(width) : nameText(label, width),
     h("Box", { width: 8 }),
     TX({ t: valueText, size: 13, mono: true, weight: "medium", tracking: -0.26 }),
-    TX({ t: pct, size: 11, mono: true, color: C.secondary, tw: `w-[${PERCENT_W}px] text-right` })
+    TX({ t: pct2, size: 11, mono: true, color: C.secondary, tw: `w-[${PERCENT_W}px] text-right` })
   ]);
 };
+
+// src/ui/card.js
+var CARD_WIDTH = 800;
+var CARD_HEIGHT = 480;
+var esc = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+function cardPeriod(v) {
+  return v.custom && customLabel(v.custom) || rangeLabel(v.range);
+}
+var pct = (share) => `${Math.round((Number(share) || 0) * 100)}%`;
+function modelRow(model) {
+  return `<div class="model">
+      <span class="model-name">${esc(model.label)}</span>
+      <span class="model-value">${esc(tokens(model.tokens))}</span>
+      <span class="model-share">${pct(model.share)}</span>
+    </div>`;
+}
+function models(v) {
+  const list = (v.dist && Array.isArray(v.dist.models) ? v.dist.models : []).slice(0, 3);
+  if (!list.length) return `<div class="empty">${esc(t("widget.noModels"))}</div>`;
+  return `<div class="models">${list.map(modelRow).join("")}</div>`;
+}
+function cardHTML(v) {
+  const period = cardPeriod(v);
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: ${CARD_WIDTH}px; height: ${CARD_HEIGHT}px; }
+  body {
+    display: flex; flex-direction: column; padding: 44px 48px;
+    background: #131619; color: #E7EBEE;
+    font: 15px/1.45 -apple-system, "Helvetica Neue", "PingFang SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  header { display: flex; align-items: center; gap: 10px; }
+  .mark { width: 20px; height: 20px; color: #E7EBEE; }
+  .brand { font-size: 17px; font-weight: 600; letter-spacing: -0.2px; }
+  .period { margin-left: auto; font-size: 14px; color: rgba(231, 235, 238, 0.62); }
+  .hero { display: flex; align-items: flex-end; gap: 30px; margin-top: 34px; }
+  .cost { font: 300 92px/0.95 "SF Mono", ui-monospace, Menlo, monospace; letter-spacing: -3px; }
+  .stack { padding-bottom: 10px; }
+  .label { font-size: 12px; color: rgba(231, 235, 238, 0.5); }
+  .tokens { margin-top: 4px; font: 500 26px/1.2 "SF Mono", ui-monospace, Menlo, monospace; }
+  .rule { height: 1px; margin-top: 32px; background: rgba(231, 235, 238, 0.14); }
+  .section { margin-top: 26px; }
+  .models { display: flex; gap: 24px; margin-top: 12px; }
+  .model { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+  .model-name { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .model-value { font: 500 20px/1.2 "SF Mono", ui-monospace, Menlo, monospace; }
+  .model-share { font-size: 12px; color: rgba(231, 235, 238, 0.5); }
+  .empty { margin-top: 12px; font-size: 14px; color: rgba(231, 235, 238, 0.5); }
+  footer { display: flex; gap: 12px; margin-top: auto; font-size: 12px; color: rgba(231, 235, 238, 0.5); }
+</style></head>
+<body>
+  <header>
+    <svg class="mark" viewBox="0 0 600 600" fill="currentColor">${MARK_SMALL.replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg>
+    <span class="brand">${esc(t("card.title"))}</span>
+    <span class="period">${esc(t("card.period"))} \xB7 ${esc(period)}</span>
+  </header>
+  <div class="hero">
+    <div class="cost">${esc(v.cost.text)}</div>
+    <div class="stack">
+      <div class="label">${esc(t("metric.short.tokens"))}</div>
+      <div class="tokens">${esc(v.tokens.text)}</div>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <section class="section">
+    <div class="label">${esc(t("widget.topModels"))}</div>
+    ${models(v)}
+  </section>
+  <footer>
+    <span>vibefriends.com/usage</span>
+  </footer>
+</body></html>`;
+}
+function cardFileName(now = /* @__PURE__ */ new Date()) {
+  const pad = (n) => String(n).padStart(2, "0");
+  return `vibe-usage-card-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}.png`;
+}
 
 // src/ui/rows.js
 var LIST_MAX = 4;
@@ -1401,9 +1815,9 @@ function fmtCenter(total, metric) {
 }
 function fmtShare(share) {
   const safe = Math.max(0, num2(share));
-  const pct = Math.round(safe * 100);
-  if (pct === 0 && safe > 0) return "<1%";
-  return `${pct}%`;
+  const pct2 = Math.round(safe * 100);
+  if (pct2 === 0 && safe > 0) return "<1%";
+  return `${pct2}%`;
 }
 var unitLabel = (metric) => t(metric === "cost" ? "metric.short.cost" : "metric.short.tokens");
 
@@ -1877,46 +2291,6 @@ function Heatmap(v) {
   });
 }
 
-// src/ui/labels.js
-var LINKS = {
-  web: "https://vibefriends.com/usage",
-  rank: "https://vibefriends.com/usage/rank"
-};
-var METRICS = {
-  cost: "metric.cost",
-  tokens: "metric.tokens",
-  active: "metric.active"
-};
-var metricId = () => METRICS[state.bigMetric] ? state.bigMetric : "cost";
-var rangeLabel = (id) => t(`range.${id}`);
-function customLabel(custom) {
-  const mmdd = (date) => {
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(date || ""));
-    return m ? `${Number(m[2])}/${Number(m[3])}` : "";
-  };
-  const from = mmdd(custom && custom.from);
-  const to = mmdd(custom && custom.to);
-  return from && to ? `${from}\u2013${to}` : "";
-}
-function filterCount(v) {
-  const filters = v.filters || {};
-  return ["sources", "models", "projects", "hostnames"].reduce(
-    (sum, key) => sum + (Array.isArray(filters[key]) ? filters[key].length : 0),
-    0
-  );
-}
-var AGO_KEY = { minute: "sync.minutesAgo", hour: "sync.hoursAgo", day: "sync.daysAgo" };
-function syncLabel(sync) {
-  const kind = sync && sync.kind || "never";
-  if (kind === "syncing") return { kind, prefix: "", num: "", suffix: t("sync.syncing"), detail: "" };
-  if (kind === "error") {
-    return { kind, prefix: "", num: "", suffix: t("sync.failed"), detail: sync && sync.detail || "" };
-  }
-  if (kind !== "ok") return { kind: "never", prefix: "", num: "", suffix: t("sync.never"), detail: "" };
-  if (!sync.num) return { kind, prefix: "", num: "", suffix: t("sync.justNow"), detail: "" };
-  return { kind, prefix: t("sync.prefix"), num: sync.num, suffix: t(AGO_KEY[sync.unit] || "sync.minutesAgo"), detail: "" };
-}
-
 // src/ui/big-number.js
 function BigNumber(v, { loading, dim }) {
   if (loading) {
@@ -2109,19 +2483,19 @@ function curveCommands(points, topY) {
 
 // src/ui/chart.js
 function errorLabel(err) {
-  const text2 = String(err || "");
-  if (/key/i.test(text2)) return t("chart.invalidKey");
-  if (/超时|timed out|timeout/i.test(text2)) return t("chart.timeout");
+  const text3 = String(err || "");
+  if (/key/i.test(text3)) return t("chart.invalidKey");
+  if (/超时|timed out|timeout/i.test(text3)) return t("chart.timeout");
   return t("chart.loadFailed");
 }
-function busyLabel(text2) {
+function busyLabel(text3) {
   return Center("gap-1.5", [
     { type: "Spinner", props: { tw: `size-[12px] text-[${C.secondary}]` } },
-    TX({ t: text2, size: 11, color: C.secondary })
+    TX({ t: text3, size: 11, color: C.secondary })
   ]);
 }
-function messageLabel(text2, { size = 13, color = C.secondary, tw = "", tooltip } = {}) {
-  return Center("", [TX({ t: text2, size, color, tw, tooltip })]);
+function messageLabel(text3, { size = 13, color = C.secondary, tw = "", tooltip } = {}) {
+  return Center("", [TX({ t: text3, size, color, tw, tooltip })]);
 }
 function Plot(v, points, topY) {
   const faded = !!v.faded;
@@ -2226,12 +2600,15 @@ function Trend(v) {
 }
 
 // src/ui/footer.js
+function openSettings() {
+  if (!openInputsSettings()) toast(t("error.noKey"));
+}
 function expandButton() {
-  const expanded = !!state.expanded;
-  const label = expanded ? t("footer.collapse") : t("footer.expand");
+  const expanded2 = !!state.expanded;
+  const label = expanded2 ? t("footer.collapse") : t("footer.expand");
   return h("Row", { gap: 8, alignItems: "center", onClick: toggleExpanded }, [
     TX({ t: label, size: 13, color: C.text }),
-    ICO({ name: expanded ? "chevronUp" : "chevronDown", size: 9, color: C.text, opacity: 0.7 })
+    ICO({ name: expanded2 ? "chevronUp" : "chevronDown", size: 9, color: C.text, opacity: 0.7 })
   ]);
 }
 function SyncBlock(v, env) {
@@ -2246,6 +2623,13 @@ function SyncBlock(v, env) {
     ]);
   }
   if (sync.kind === "error") {
+    if (v.keyMissing) {
+      return h("Row", { gap: 6, alignItems: "center", onClick: openSettings }, [
+        ICO({ name: "alert", size: 12, color: C.red }),
+        TX({ t: sync.suffix, size: 11, color: C.strong, tooltip: t("error.noKey") }),
+        TX({ t: t("footer.openSettings"), size: 11, weight: "medium", color: C.text })
+      ]);
+    }
     return h("Row", { gap: 6, alignItems: "center", onClick: refresh }, [
       ICO({ name: "alert", size: 12, color: C.red }),
       TX({ t: sync.suffix, size: 11, color: C.strong, tooltip }),
@@ -2277,33 +2661,25 @@ function Footer(v, env) {
 }
 
 // src/share.js
-function host() {
+function host2() {
   return typeof $metrix !== "undefined" && $metrix ? $metrix : null;
 }
-function toast(message) {
-  const metrix = host();
-  if (metrix && typeof metrix.toast === "function") metrix.toast(message);
-}
 var reason = (err) => String(err && err.message || err || t("error.unknown"));
-async function supported(metrix, name) {
-  if (typeof metrix.caniuse !== "function") return false;
-  try {
-    return !!await metrix.caniuse(name);
-  } catch {
-    return false;
-  }
-}
 async function capture(metrix) {
   if (!metrix.panel || typeof metrix.panel.screenshot !== "function") {
     throw new Error(t("toast.noScreenshot"));
   }
   return metrix.panel.screenshot({ output: "blob", scale: 2, theme: "dark" });
 }
+async function saveSupported(metrix) {
+  if (typeof metrix.showSaveDialog !== "function" || typeof metrix.writeFile !== "function") return false;
+  return canIUse("dialog");
+}
 async function copyPanel() {
-  const metrix = host();
+  const metrix = host2();
   if (!metrix) return toast(t("toast.noScreenshot"));
   try {
-    if (!await supported(metrix, "panel.screenshot")) return toast(t("toast.noScreenshot"));
+    if (!await canIUse("panel.screenshot")) return toast(t("toast.noScreenshot"));
     if (typeof navigator === "undefined" || !navigator.clipboard || typeof ClipboardItem !== "function") {
       return toast(t("toast.noClipboard"));
     }
@@ -2315,22 +2691,93 @@ async function copyPanel() {
     toast(t("toast.copyFailed", reason(err)));
   }
 }
+async function saveBlob(metrix, blob, defaultPath) {
+  const dest = await metrix.showSaveDialog({ defaultPath });
+  if (!dest) return { cancelled: true };
+  await metrix.writeFile(dest, await blob.arrayBuffer());
+  return { path: dest };
+}
 async function savePanel() {
-  const metrix = host();
+  const metrix = host2();
   if (!metrix) return toast(t("toast.noScreenshot"));
   try {
-    if (!await supported(metrix, "panel.screenshot")) return toast(t("toast.noScreenshot"));
-    if (typeof metrix.showSaveDialog !== "function" || typeof metrix.writeFile !== "function" || !await supported(metrix, "dialog")) {
-      return toast(t("toast.noSaveDialog"));
-    }
+    if (!await canIUse("panel.screenshot")) return toast(t("toast.noScreenshot"));
+    if (!await saveSupported(metrix)) return toast(t("toast.noSaveDialog"));
     const blob = await capture(metrix);
     if (!blob) return toast(t("toast.captureFailed"));
-    const dest = await metrix.showSaveDialog({ defaultPath: fileName() });
-    if (!dest) return;
-    await metrix.writeFile(dest, await blob.arrayBuffer());
-    toast(t("toast.saved", dest));
+    const result = await saveBlob(metrix, blob, fileName());
+    if (result.cancelled) return;
+    toast(t("toast.saved", result.path));
   } catch (err) {
     toast(t("toast.saveFailed", reason(err)));
+  }
+}
+var settle = () => new Promise((resolve) => setTimeout(resolve, 0)).then(() => new Promise((resolve) => setTimeout(resolve, 60)));
+async function panelOpen(metrix) {
+  if (!metrix.panel || typeof metrix.panel.state !== "function" || typeof metrix.panel.open !== "function") return false;
+  const current = await metrix.panel.state();
+  if (current && current.open) return true;
+  const opened = await metrix.panel.open();
+  return !!(opened && opened.open);
+}
+function restorePanel() {
+  if (!state.card) return;
+  state.card = null;
+  invalidate();
+}
+function reveal(metrix, path) {
+  if (!metrix || typeof metrix.showItemInFolder !== "function") return;
+  try {
+    void Promise.resolve(metrix.showItemInFolder(path)).catch(() => {
+    });
+  } catch {
+  }
+}
+async function saveCard() {
+  const metrix = host2();
+  if (!metrix) return toast(t("toast.noScreenshot"));
+  const fallback = async () => {
+    restorePanel();
+    await settle();
+    return savePanel();
+  };
+  let opened = false;
+  try {
+    opened = await canIUse("html.render") && await panelOpen(metrix);
+  } catch {
+    opened = false;
+  }
+  if (!opened) return fallback();
+  try {
+    if (!await saveSupported(metrix)) return fallback();
+    const image = await metrix.html.render({
+      html: cardHTML(view()),
+      viewport: { width: CARD_WIDTH, height: CARD_HEIGHT, scale: 1 },
+      readyScript: "await document.fonts.ready;",
+      timeoutMs: 6e3
+    });
+    if (!image || !image.src) throw new Error(t("toast.captureFailed"));
+    state.card = { src: image.src };
+    invalidate();
+    await settle();
+    const blob = await metrix.panel.screenshot({
+      output: "blob",
+      width: CARD_WIDTH,
+      height: CARD_HEIGHT,
+      scale: 2,
+      theme: "dark"
+    });
+    if (!blob) throw new Error(t("toast.captureFailed"));
+    const result = await saveBlob(metrix, blob, cardFileName());
+    if (result.cancelled) return;
+    toast(t("toast.cardSaved", result.path));
+    reveal(metrix, result.path);
+    return;
+  } catch {
+    toast(t("toast.cardFallback"));
+    return fallback();
+  } finally {
+    restorePanel();
   }
 }
 function fileName() {
@@ -2426,28 +2873,43 @@ function RecentUsageCard(v) {
   });
 }
 function panel(env) {
+  if (state.card && state.card.src) {
+    return {
+      type: "Column",
+      props: {
+        preferredWidth: CARD_WIDTH,
+        preferredHeight: CARD_HEIGHT,
+        background: C.panel,
+        gap: 0,
+        fill: true
+      },
+      children: [{ type: "Image", props: { src: state.card.src, width: CARD_WIDTH, height: CARD_HEIGHT } }]
+    };
+  }
   const v = view();
-  const expanded = !!state.expanded;
+  const expanded2 = !!state.expanded;
   return {
     type: "Column",
     props: {
       preferredWidth: L.panelWidth,
       // 筛选菜单是 Popover，但宿主按窗口高度裁剪：打开时把面板临时加高，菜单才有空间
-      preferredHeight: L.panelHeight + (expanded ? EXPANDED_HEIGHT : 0) + (v.filterOpen ? FILTER_MENU_HEIGHT : 0),
+      preferredHeight: L.panelHeight + (expanded2 ? EXPANDED_HEIGHT : 0) + (v.filterOpen ? FILTER_MENU_HEIGHT : 0),
       background: C.panel,
       gap: 0,
       fill: true,
       // 背景铺满内容区，避免边角露出宿主底色
-      tw: "relative"
+      tw: "relative",
       // 覆盖层（筛选菜单）锚点用，不影响布局
+      // 与另三个仓一致：面板里 Cmd/Ctrl+R 手动刷新
+      shortcuts: { "CmdOrCtrl+R": () => reload(env) }
     },
     children: [
       Header(),
       // 卡片与展开区同属 paddingX 12 的列：标题下 4pt 空白 + 卡片间距 8
       h("Column", { paddingX: L.cardInset, paddingTop: L.headerGap, gap: L.cardSpacing }, [
         RecentUsageCard(v),
-        expanded ? Details(v) : null,
-        expanded ? Heatmap(v) : null
+        expanded2 ? Details(v) : null,
+        expanded2 ? Heatmap(v) : null
       ]),
       Footer(v, env),
       // 筛选菜单：宿主绘制的覆盖层，不参与布局（高度仍是 290 / 986）
@@ -2456,36 +2918,23 @@ function panel(env) {
   };
 }
 
-// src/brand-mark.js
-var U_PATH = "M231.612 186.854H221.856V177.098H231.612V186.854ZM231.612 196.61H221.856V186.854H231.612V196.61ZM231.612 206.366H221.856V196.61H231.612V206.366ZM231.612 216.122H221.856V206.366H231.612V216.122ZM231.612 225.878H221.856V216.122H231.612V225.878ZM231.612 235.634H221.856V225.878H231.612V235.634ZM231.612 245.39H221.856V235.634H231.612V245.39ZM231.612 255.146H221.856V245.39H231.612V255.146ZM231.612 264.902H221.856V255.146H231.612V264.902ZM231.612 274.659H221.856V264.902H231.612V274.659ZM231.612 284.415H221.856V274.659H231.612V284.415ZM231.612 294.171H221.856V284.415H231.612V294.171ZM231.612 303.927H221.856V294.171H231.612V303.927ZM231.612 313.683H221.856V303.927H231.612V313.683ZM231.612 323.439H221.856V313.683H231.612V323.439ZM241.368 323.439H231.612V313.683H241.368V323.439ZM241.368 313.683H231.612V303.927H241.368V313.683ZM241.368 303.927H231.612V294.171H241.368V303.927ZM241.368 294.171H231.612V284.415H241.368V294.171ZM241.368 284.415H231.612V274.659H241.368V284.415ZM241.368 274.659H231.612V264.902H241.368V274.659ZM241.368 264.902H231.612V255.146H241.368V264.902ZM251.124 255.146H241.368V245.39H251.124V255.146ZM251.124 245.39H241.368V235.634H251.124V245.39ZM251.124 235.634H241.368V225.878H251.124V235.634ZM251.124 225.878H241.368V216.122H251.124V225.878ZM251.124 216.122H241.368V206.366H251.124V216.122ZM251.124 206.366H241.368V196.61H251.124V206.366ZM251.124 196.61H241.368V186.854H251.124V196.61ZM251.124 186.854H241.368V177.098H251.124V186.854ZM260.88 186.854H251.124V177.098H260.88V186.854ZM270.636 186.854H260.88V177.098H270.636V186.854ZM270.636 196.61H260.88V186.854H270.636V196.61ZM270.636 206.366H260.88V196.61H270.636V206.366ZM270.636 216.122H260.88V206.366H270.636V216.122ZM270.636 225.878H260.88V216.122H270.636V225.878ZM270.636 235.634H260.88V225.878H270.636V235.634ZM270.636 245.39H260.88V235.634H270.636V245.39ZM270.636 255.146H260.88V245.39H270.636V255.146ZM260.88 255.146H251.124V245.39H260.88V255.146ZM260.88 264.902H251.124V255.146H260.88V264.902ZM260.88 245.39H251.124V235.634H260.88V245.39ZM260.88 235.634H251.124V225.878H260.88V235.634ZM260.88 225.878H251.124V216.122H260.88V225.878ZM260.88 216.122H251.124V206.366H260.88V216.122ZM260.88 206.366H251.124V196.61H260.88V206.366ZM260.88 196.61H251.124V186.854H260.88V196.61ZM241.368 186.854H231.612V177.098H241.368V186.854ZM241.368 196.61H231.612V186.854H241.368V196.61ZM241.368 206.366H231.612V196.61H241.368V206.366ZM241.368 216.122H231.612V206.366H241.368V216.122ZM241.368 225.878H231.612V216.122H241.368V225.878ZM241.368 235.634H231.612V225.878H241.368V235.634ZM241.368 245.39H231.612V235.634H241.368V245.39ZM241.368 255.146H231.612V245.39H241.368V255.146ZM231.612 352.707H221.856V342.951H231.612V352.707ZM231.612 342.951H221.856V333.195H231.612V342.951ZM231.612 333.195H221.856V323.439H231.612V333.195ZM260.88 372.22H251.124V362.463H260.88V372.22ZM260.88 352.707H251.124V342.951H260.88V352.707ZM260.88 342.951H251.124V333.195H260.88V342.951ZM260.88 333.195H251.124V323.439H260.88V333.195ZM260.88 323.439H251.124V313.683H260.88V323.439ZM260.88 313.683H251.124V303.927H260.88V313.683ZM260.88 303.927H251.124V294.171H260.88V303.927ZM260.88 294.171H251.124V284.415H260.88V294.171ZM270.636 284.415H260.88V274.659H270.636V284.415ZM270.636 274.659H260.88V264.902H270.636V274.659ZM270.636 264.902H260.88V255.146H270.636V264.902ZM270.636 294.171H260.88V284.415H270.636V294.171ZM270.636 303.927H260.88V294.171H270.636V303.927ZM270.636 313.683H260.88V303.927H270.636V313.683ZM270.636 323.439H260.88V313.683H270.636V323.439ZM270.636 333.195H260.88V323.439H270.636V333.195ZM270.636 342.951H260.88V333.195H270.636V342.951ZM270.636 352.707H260.88V342.951H270.636V352.707ZM270.636 362.463H260.88V352.707H270.636V362.463ZM270.636 372.22H260.88V362.463H270.636V372.22ZM270.636 381.976H260.88V372.22H270.636V381.976ZM260.88 362.463H251.124V352.707H260.88V362.463ZM270.636 391.732H260.88V381.976H270.636V391.732ZM270.636 401.488H260.88V391.732H270.636V401.488ZM251.124 372.22H241.368V362.463H251.124V372.22ZM251.124 362.463H241.368V352.707H251.124V362.463ZM251.124 352.707H241.368V342.951H251.124V352.707ZM241.368 342.951H231.612V333.195H241.368V342.951ZM241.368 333.195H231.612V323.439H241.368V333.195ZM241.368 352.707H231.612V342.951H241.368V352.707ZM241.368 362.463H231.612V352.707H241.368V362.463ZM251.124 342.951H241.368V333.195H251.124V342.951ZM251.124 333.195H241.368V323.439H251.124V333.195ZM251.124 323.439H241.368V313.683H251.124V323.439ZM251.124 313.683H241.368V303.927H251.124V313.683ZM251.124 303.927H241.368V294.171H251.124V303.927ZM251.124 294.171H241.368V284.415H251.124V294.171ZM251.124 284.415H241.368V274.659H251.124V284.415ZM251.124 274.659H241.368V264.902H251.124V274.659ZM251.124 264.902H241.368V255.146H251.124V264.902ZM260.88 274.659H251.124V264.902H260.88V274.659ZM260.88 284.415H251.124V274.659H260.88V284.415ZM338.929 186.854H329.173V177.098H338.929V186.854ZM338.929 196.61H329.173V186.854H338.929V196.61ZM338.929 206.366H329.173V196.61H338.929V206.366ZM338.929 216.122H329.173V206.366H338.929V216.122ZM338.929 225.878H329.173V216.122H338.929V225.878ZM338.929 235.634H329.173V225.878H338.929V235.634ZM338.929 245.39H329.173V235.634H338.929V245.39ZM338.929 255.146H329.173V245.39H338.929V255.146ZM338.929 264.902H329.173V255.146H338.929V264.902ZM338.929 274.659H329.173V264.902H338.929V274.659ZM338.929 284.415H329.173V274.659H338.929V284.415ZM338.929 294.171H329.173V284.415H338.929V294.171ZM338.929 303.927H329.173V294.171H338.929V303.927ZM338.929 313.683H329.173V303.927H338.929V313.683ZM338.929 323.439H329.173V313.683H338.929V323.439ZM348.685 323.439H338.929V313.683H348.685V323.439ZM348.685 313.683H338.929V303.927H348.685V313.683ZM348.685 303.927H338.929V294.171H348.685V303.927ZM348.685 294.171H338.929V284.415H348.685V294.171ZM348.685 284.415H338.929V274.659H348.685V284.415ZM348.685 274.659H338.929V264.902H348.685V274.659ZM348.685 264.902H338.929V255.146H348.685V264.902ZM358.441 255.146H348.685V245.39H358.441V255.146ZM358.441 245.39H348.685V235.634H358.441V245.39ZM358.441 235.634H348.685V225.878H358.441V235.634ZM358.441 225.878H348.685V216.122H358.441V225.878ZM358.441 216.122H348.685V206.366H358.441V216.122ZM358.441 206.366H348.685V196.61H358.441V206.366ZM358.441 196.61H348.685V186.854H358.441V196.61ZM358.441 186.854H348.685V177.098H358.441V186.854ZM368.197 186.854H358.441V177.098H368.197V186.854ZM377.954 186.854H368.197V177.098H377.954V186.854ZM377.954 196.61H368.197V186.854H377.954V196.61ZM377.954 206.366H368.197V196.61H377.954V206.366ZM377.954 216.122H368.197V206.366H377.954V216.122ZM377.954 225.878H368.197V216.122H377.954V225.878ZM377.954 235.634H368.197V225.878H377.954V235.634ZM377.954 245.39H368.197V235.634H377.954V245.39ZM377.954 255.146H368.197V245.39H377.954V255.146ZM368.197 255.146H358.441V245.39H368.197V255.146ZM368.197 264.902H358.441V255.146H368.197V264.902ZM368.197 245.39H358.441V235.634H368.197V245.39ZM368.197 235.634H358.441V225.878H368.197V235.634ZM368.197 225.878H358.441V216.122H368.197V225.878ZM368.197 216.122H358.441V206.366H368.197V216.122ZM368.197 206.366H358.441V196.61H368.197V206.366ZM368.197 196.61H358.441V186.854H368.197V196.61ZM348.685 186.854H338.929V177.098H348.685V186.854ZM348.685 196.61H338.929V186.854H348.685V196.61ZM348.685 206.366H338.929V196.61H348.685V206.366ZM348.685 216.122H338.929V206.366H348.685V216.122ZM348.685 225.878H338.929V216.122H348.685V225.878ZM348.685 235.634H338.929V225.878H348.685V235.634ZM348.685 245.39H338.929V235.634H348.685V245.39ZM348.685 255.146H338.929V245.39H348.685V255.146ZM338.929 401.488H329.173V391.732H338.929V401.488ZM338.929 391.732H329.173V381.976H338.929V391.732ZM338.929 381.976H329.173V372.22H338.929V381.976ZM338.929 372.22H329.173V362.463H338.929V372.22ZM338.929 362.463H329.173V352.707H338.929V362.463ZM338.929 352.707H329.173V342.951H338.929V352.707ZM338.929 342.951H329.173V333.195H338.929V342.951ZM338.929 333.195H329.173V323.439H338.929V333.195ZM368.197 372.22H358.441V362.463H368.197V372.22ZM368.197 352.707H358.441V342.951H368.197V352.707ZM368.197 342.951H358.441V333.195H368.197V342.951ZM368.197 333.195H358.441V323.439H368.197V333.195ZM368.197 323.439H358.441V313.683H368.197V323.439ZM368.197 313.683H358.441V303.927H368.197V313.683ZM368.197 303.927H358.441V294.171H368.197V303.927ZM368.197 294.171H358.441V284.415H368.197V294.171ZM377.954 284.415H368.197V274.659H377.954V284.415ZM377.954 274.659H368.197V264.902H377.954V274.659ZM377.954 264.902H368.197V255.146H377.954V264.902ZM377.954 294.171H368.197V284.415H377.954V294.171ZM377.954 303.927H368.197V294.171H377.954V303.927ZM377.954 313.683H368.197V303.927H377.954V313.683ZM377.954 323.439H368.197V313.683H377.954V323.439ZM377.954 333.195H368.197V323.439H377.954V333.195ZM377.954 342.951H368.197V333.195H377.954V342.951ZM377.954 352.707H368.197V342.951H377.954V352.707ZM377.954 362.463H368.197V352.707H377.954V362.463ZM368.197 362.463H358.441V352.707H368.197V362.463ZM358.441 381.976H348.685V372.22H358.441V381.976ZM358.441 372.22H348.685V362.463H358.441V372.22ZM358.441 362.463H348.685V352.707H358.441V362.463ZM358.441 352.707H348.685V342.951H358.441V352.707ZM348.685 342.951H338.929V333.195H348.685V342.951ZM348.685 333.195H338.929V323.439H348.685V333.195ZM348.685 352.707H338.929V342.951H348.685V352.707ZM348.685 362.463H338.929V352.707H348.685V362.463ZM348.685 372.22H338.929V362.463H348.685V372.22ZM348.685 381.976H338.929V372.22H348.685V381.976ZM348.685 391.732H338.929V381.976H348.685V391.732ZM358.441 342.951H348.685V333.195H358.441V342.951ZM358.441 333.195H348.685V323.439H358.441V333.195ZM358.441 323.439H348.685V313.683H358.441V323.439ZM358.441 313.683H348.685V303.927H358.441V313.683ZM358.441 303.927H348.685V294.171H358.441V303.927ZM358.441 294.171H348.685V284.415H358.441V294.171ZM358.441 284.415H348.685V274.659H358.441V284.415ZM358.441 274.659H348.685V264.902H358.441V274.659ZM358.441 264.902H348.685V255.146H358.441V264.902ZM368.197 274.659H358.441V264.902H368.197V274.659ZM368.197 284.415H358.441V274.659H368.197V284.415ZM290.149 421H280.393V411.244H290.149V421ZM299.905 421H290.149V411.244H299.905V421ZM309.661 421H299.905V411.244H309.661V421ZM319.417 421H309.661V411.244H319.417V421ZM329.173 411.244H319.417V401.488H329.173V411.244ZM319.417 411.244H309.661V401.488H319.417V411.244ZM309.661 411.244H299.905V401.488H309.661V411.244ZM299.905 411.244H290.149V401.488H299.905V411.244ZM290.149 411.244H280.393V401.488H290.149V411.244ZM280.393 411.244H270.636V401.488H280.393V411.244ZM280.393 401.488H270.636V391.732H280.393V401.488ZM280.393 391.732H270.636V381.976H280.393V391.732ZM290.149 401.488H280.393V391.732H290.149V401.488ZM299.905 401.488H290.149V391.732H299.905V401.488ZM309.661 401.488H299.905V391.732H309.661V401.488ZM319.417 401.488H309.661V391.732H319.417V401.488ZM329.173 401.488H319.417V391.732H329.173V401.488ZM329.173 391.732H319.417V381.976H329.173V391.732ZM319.417 391.732H309.661V381.976H319.417V391.732ZM309.661 391.732H299.905V381.976H309.661V391.732ZM299.905 391.732H290.149V381.976H299.905V391.732ZM290.149 391.732H280.393V381.976H290.149V391.732ZM280.393 381.976H270.636V372.22H280.393V381.976ZM290.149 381.976H280.393V372.22H290.149V381.976ZM329.173 381.976H319.417V372.22H329.173V381.976ZM319.417 381.976H309.661V372.22H319.417V381.976ZM329.173 372.22H319.417V362.463H329.173V372.22ZM280.393 372.22H270.636V362.463H280.393V372.22ZM260.88 391.732H251.124V381.976H260.88V391.732ZM260.88 381.976H251.124V372.22H260.88V381.976ZM251.124 381.976H241.368V372.22H251.124V381.976ZM241.368 372.22H231.612V362.463H241.368V372.22ZM231.612 362.463H221.856V352.707H231.612V362.463ZM280.393 362.463H270.636V352.707H280.393V362.463ZM290.149 372.22H280.393V362.463H290.149V372.22ZM299.905 381.976H290.149V372.22H299.905V381.976ZM309.661 381.976H299.905V372.22H309.661V381.976ZM319.417 372.22H309.661V362.463H319.417V372.22ZM329.173 362.463H319.417V352.707H329.173V362.463ZM299.905 372.22H290.149V362.463H299.905V372.22ZM309.661 372.22H299.905V362.463H309.661V372.22ZM290.149 362.463H280.393V352.707H290.149V362.463ZM280.393 352.707H270.636V342.951H280.393V352.707ZM319.417 362.463H309.661V352.707H319.417V362.463ZM329.173 352.707H319.417V342.951H329.173V352.707Z";
-
-// src/brand.js
-var U = U_PATH;
-var FRAME = '<rect x="60" y="540" width="480" height="60"/><rect x="60" width="420" height="60"/><rect x="540" y="120" width="60" height="480"/><rect width="60" height="540"/><rect x="480" y="60" width="60" height="60"/>';
-var ICON = "data:image/svg+xml," + encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect width="600" height="600" fill="#fff"/><g fill="#000">${FRAME}<path d="${U}"/></g></svg>`
-);
-var U_SMALL = "M222 177V323A78 98 0 0 0 378 323V177H358.5V323A58.5 78.5 0 0 1 241.5 323V177Z";
-var MARK_SMALL = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="currentColor">${FRAME}<path d="${U_SMALL}"/></svg>`;
-var MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="currentColor">${FRAME}<path d="${U}"/></svg>`;
-
 // src/ui/widget.js
 var ICON2 = MARK;
 var MEDIUM_CHART_WIDTH = 152;
 var LARGE_CHART_WIDTH = 260;
-var node = (type, props, children) => {
+var node2 = (type, props, children) => {
   const out = { type, props: { ...props || {} } };
   const kids = (children || []).filter((child) => child);
   if (kids.length) out.children = kids;
   return out;
 };
-var text = (value, { size = 12, weight, color = "primary", maxLines } = {}) => {
+var text2 = (value, { size = 12, weight, color = "primary", maxLines } = {}) => {
   const props = { text: value == null ? "" : String(value), fontSize: size, color };
   if (weight) props.fontWeight = weight;
   if (maxLines) props.maxLines = maxLines;
   return { type: "Text", props };
 };
-var spacer = () => ({ type: "Spacer", props: {} });
+var spacer2 = () => ({ type: "Spacer", props: {} });
 var todayCost = (v) => v && v.today && v.today.cost || "\u2014";
 var todayTokens = (v) => v && v.today && v.today.tokens || "\u2014";
 function statusText(v) {
@@ -2495,25 +2944,25 @@ function statusText(v) {
   return t("widget.today");
 }
 function heading(v) {
-  return node("Row", { gap: 6, alignItems: "center" }, [
+  return node2("Row", { gap: 6, alignItems: "center" }, [
     { type: "Icon", props: { svg: ICON2, size: 12, color: "accent" } },
-    text("Vibe Usage", { size: 12, weight: 600, maxLines: 1 }),
-    spacer(),
-    text(statusText(v), { size: 11, color: "secondary", maxLines: 1 })
+    text2("Vibe Usage", { size: 12, weight: 600, maxLines: 1 }),
+    spacer2(),
+    text2(statusText(v), { size: 11, color: "secondary", maxLines: 1 })
   ]);
 }
 function hero(v, size) {
-  return node("Column", { gap: 2 }, [
-    text(todayCost(v), { size, weight: 700, maxLines: 1 }),
-    node("Row", { gap: 4, alignItems: "center" }, [
-      text("Token", { size: 11, color: "secondary" }),
-      text(todayTokens(v), { size: 12, weight: 600, maxLines: 1 })
+  return node2("Column", { gap: 2 }, [
+    text2(todayCost(v), { size, weight: 700, maxLines: 1 }),
+    node2("Row", { gap: 4, alignItems: "center" }, [
+      text2("Token", { size: 11, color: "secondary" }),
+      text2(todayTokens(v), { size: 12, weight: 600, maxLines: 1 })
     ])
   ]);
 }
 function errorLine(v) {
   if (!v || v.status !== "error") return null;
-  return text(v.error || t("sync.failed"), { size: 10, color: "warning", maxLines: 1 });
+  return text2(v.error || t("sync.failed"), { size: 10, color: "warning", maxLines: 1 });
 }
 function areaChart(v, { height, width, limit }) {
   const series = v && Array.isArray(v.series) ? v.series : [];
@@ -2521,7 +2970,7 @@ function areaChart(v, { height, width, limit }) {
     (point) => point && Number.isFinite(point.y) ? point.y : 0
   );
   if (!points.length) {
-    return node("Box", { height, width }, [text("\u2014", { size: 11, color: "secondary" })]);
+    return node2("Box", { height, width }, [text2("\u2014", { size: 11, color: "secondary" })]);
   }
   return {
     type: "Chart",
@@ -2529,13 +2978,13 @@ function areaChart(v, { height, width, limit }) {
   };
 }
 function modelRows(v) {
-  const models = v && v.dist && Array.isArray(v.dist.models) ? v.dist.models.slice(0, 3) : [];
-  if (!models.length) return [text(t("widget.noModels"), { size: 11, color: "secondary" })];
-  return models.map(
-    (model) => node("Row", { gap: 6, alignItems: "center" }, [
-      text(model.label, { size: 12, maxLines: 1 }),
-      spacer(),
-      text(tokens(model.tokens), { size: 12, weight: 600 })
+  const models2 = v && v.dist && Array.isArray(v.dist.models) ? v.dist.models.slice(0, 3) : [];
+  if (!models2.length) return [text2(t("widget.noModels"), { size: 11, color: "secondary" })];
+  return models2.map(
+    (model) => node2("Row", { gap: 6, alignItems: "center" }, [
+      text2(model.label, { size: 12, maxLines: 1 }),
+      spacer2(),
+      text2(tokens(model.tokens), { size: 12, weight: 600 })
     ])
   );
 }
@@ -2543,47 +2992,47 @@ function widget(v) {
   return { small: small(v), medium: medium(v), large: large(v) };
 }
 function small(v) {
-  return node("Column", { gap: 4, padding: 12 }, [
+  return node2("Column", { gap: 4, padding: 12 }, [
     heading(v),
-    spacer(),
+    spacer2(),
     hero(v, 28),
-    spacer(),
+    spacer2(),
     errorLine(v)
   ]);
 }
 function medium(v) {
-  return node("Column", { gap: 6, padding: 12 }, [
+  return node2("Column", { gap: 6, padding: 12 }, [
     heading(v),
-    spacer(),
-    node("Row", { gap: 16, alignItems: "end" }, [
+    spacer2(),
+    node2("Row", { gap: 16, alignItems: "end" }, [
       hero(v, 24),
-      node("Column", { gap: 2, width: MEDIUM_CHART_WIDTH }, [
+      node2("Column", { gap: 2, width: MEDIUM_CHART_WIDTH }, [
         areaChart(v, { height: 48, width: MEDIUM_CHART_WIDTH, limit: 7 }),
-        node("Row", { gap: 4, alignItems: "center" }, [
-          text(t("widget.last7d"), { size: 11, color: "secondary" }),
-          spacer(),
-          text("Token", { size: 11, color: "secondary" })
+        node2("Row", { gap: 4, alignItems: "center" }, [
+          text2(t("widget.last7d"), { size: 11, color: "secondary" }),
+          spacer2(),
+          text2("Token", { size: 11, color: "secondary" })
         ])
       ])
     ]),
     errorLine(v),
-    spacer()
+    spacer2()
   ]);
 }
 function large(v) {
-  return node("Column", { gap: 8, padding: 12 }, [
+  return node2("Column", { gap: 8, padding: 12 }, [
     heading(v),
-    node("Row", { gap: 12, alignItems: "end" }, [
+    node2("Row", { gap: 12, alignItems: "end" }, [
       hero(v, 30),
-      spacer(),
-      text(rangeLabel(v && v.range || "today"), { size: 11, color: "secondary" })
+      spacer2(),
+      text2(rangeLabel(v && v.range || "today"), { size: 11, color: "secondary" })
     ]),
     areaChart(v, { height: 64, width: LARGE_CHART_WIDTH }),
     { type: "Divider", props: { orientation: "horizontal" } },
-    text(t("widget.topModels"), { size: 11, weight: 600, color: "secondary" }),
+    text2(t("widget.topModels"), { size: 11, weight: 600, color: "secondary" }),
     ...modelRows(v),
     errorLine(v),
-    spacer()
+    spacer2()
   ]);
 }
 
@@ -2592,7 +3041,7 @@ var ICON3 = "data:image/svg+xml," + encodeURIComponent(MARK);
 var ICON_W = 14;
 var GAP = 7;
 var PAD = 4;
-var charW = (text2, size) => Math.ceil(String(text2).length * size * 0.62);
+var charW = (text3, size) => Math.ceil(String(text3).length * size * 0.62);
 var clampW = (w) => Math.max(16, Math.min(240, Math.ceil(w)));
 var contentSupported = false;
 var iconSupported = false;
@@ -2602,15 +3051,8 @@ function trayContentSupported() {
   return contentProbe;
 }
 async function probeTrayContent() {
-  const probe = async (name) => {
-    try {
-      return typeof $metrix !== "undefined" && !!$metrix && typeof $metrix.caniuse === "function" && !!await $metrix.caniuse(name);
-    } catch {
-      return false;
-    }
-  };
-  contentSupported = await probe("render.tray.content");
-  iconSupported = contentSupported && await probe("render.tray.content.icon");
+  contentSupported = await canIUse("render.tray.content");
+  iconSupported = contentSupported && await canIUse("render.tray.content.icon");
   return contentSupported;
 }
 var todayValue = (v, key) => v && v.today && v.today[key] || "\u2014";
@@ -2656,6 +3098,7 @@ function trayMenu(v, actions2 = {}) {
   items.push({ separator: true });
   items.push({ id: "copy-image", label: t("tray.copyImage"), onClick: run(actions2.copyImage) });
   items.push({ id: "save-image", label: t("tray.saveImage"), onClick: run(actions2.saveImage) });
+  items.push({ id: "save-card", label: t("tray.saveCard"), onClick: run(actions2.saveCard) });
   items.push({ id: "open-web", label: t("tray.openWeb"), onClick: run(actions2.openWeb) });
   items.push({ id: "open-rank", label: t("tray.openRank"), onClick: run(actions2.openRank) });
   return items;
@@ -2670,24 +3113,41 @@ var actions = {
   openWeb: () => openURL("https://vibefriends.com/usage"),
   openRank: () => openURL("https://vibefriends.com/usage/rank"),
   copyImage: () => copyPanel(),
-  saveImage: () => savePanel()
+  saveImage: () => savePanel(),
+  saveCard: () => saveCard()
+};
+var readInputs = (env) => {
+  if (env && env.inputs) state.inputs = env.inputs;
 };
 var main_default = {
   async scheduled(env) {
     setLang(await appLocale());
-    await trayContentSupported();
+    readInputs(env);
+    await Promise.all([trayContentSupported(), notchSupported(), detectNotification(), detectSettingsOpen()]);
     await reload(env);
+    syncAlerts();
   },
   render(env) {
+    readInputs(env);
     const v = view();
     const format = env && env.inputs && env.inputs.trayFormat || "both";
+    const notch = notchOutput(v);
     return {
       tray: { ...trayOutput(v, format), menu: trayMenu(v, actions) },
       panel: panel(env),
-      widget: widget(v)
+      widget: widget(v),
+      ...notch ? { notch } : {}
     };
   },
   event(name, payload) {
+    if (name === "system" && payload && payload.type === "notification.click") {
+      handleNotificationClick(payload.tag);
+      return;
+    }
+    if (name === "outputs") {
+      invalidate();
+      return;
+    }
     if (name === "lifecycle" && payload && payload.type === "expand") {
       if (!state.lastLoadedAt || Date.now() - state.lastLoadedAt > 6e4) reload();
     }

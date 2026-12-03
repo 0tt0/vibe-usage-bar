@@ -29,6 +29,8 @@
 - 右键菜单：切周期、复制面板图、保存面板图、打开网页版
 - 系统小组件：小 / 中 / 大三档
 - 顶部分享按钮：一键把面板图复制到剪贴板
+- **提醒**：设置里可填今日花费 / Token 阈值，越线只通知一次；同步连续失败 3 次也会提醒
+- **刘海与分享卡**：Plus 用户能在刘海翼上看到今日花费，展开是今日与当前区间摘要；右键可保存 800×480 分享卡（区间花费、Token、Top 3 模型）
 
 <img src="screenshot-details.webp" width="520" alt="展开详情：模型、Token 构成、终端与工具分布">
 
@@ -38,12 +40,12 @@
 
 打开下面的链接，再打开下载到的文件——Metrix.Bar 会直接导入 `.bar`。
 
-- [`vibe-usage.bar`](https://cdn.jsdelivr.net/gh/0tt0/vibe-usage-bar@v0.1.0/vibe-usage.bar)
+- [`vibe-usage.bar`](https://cdn.jsdelivr.net/gh/0tt0/vibe-usage-bar@v0.2.0/vibe-usage.bar)
 
 或者把这段粘到浏览器地址栏，从 CDN 直接导入：
 
 ```text
-metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fvibe-usage-bar%40v0.1.0%2Fvibe-usage.bar&sha256=85180674e8335f7353121a9037a2666483f297a1501cd29aa80df612580b6064
+metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fvibe-usage-bar%40v0.2.0%2Fvibe-usage.bar&sha256=0226ca0d8611fc994e444a110f88ee906a52db11a24146048c11da54a2c2131b
 ```
 
 GitHub 会过滤掉渲染后的自定义 scheme，所以上面是可复制的文本，不是可点的链接。

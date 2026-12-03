@@ -15,6 +15,7 @@ src/
 ├─ aggregate.js       单遍 scan()，外加分布 / 今日 / 热力 / 环比
 ├─ grid.js            周期定义与槽位网格（hour / day / week / custom）
 ├─ persist.js         localStorage（显式传参，不 import state）
+├─ alerts.js          阈值告警机（今日花费 / Token、同步连续失败 → 原生通知 + 刘海 activity）
 ├─ host.js            $metrix 探测：timeZone / appLocale / invalidate / secret / readFile
 ├─ i18n.js            中英文案字典 + t()（语言取自宿主 app.locale）
 ├─ tz.js              时区与本地零点（dayStart / localDayKey / localHourKey）
@@ -34,6 +35,8 @@ src/
    ├─ filters.js      两级筛选菜单 + 自定义日期
    ├─ labels.js       METRICS / 周期文案 / 同步文案 / 外链
    ├─ widget.js       系统小组件
+   ├─ notch.js        刘海 compact / minimal / expanded
+   ├─ card.js         800×480 分享卡的 HTML（html.render 用）
    └─ tray.js         菜单栏 title / content + 右键菜单
 ```
 

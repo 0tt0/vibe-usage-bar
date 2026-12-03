@@ -25,6 +25,16 @@ export const state = {
   usage: null,
   activity: null,
   lastLoadedAt: 0,
+  // 连续失败次数：告警机只看 >= 阈值那一次（成功即清零）
+  failStreak: 0,
+  // 最近一次失败是不是「没配置 Key」，底栏据此把「重试」换成「打开设置」
+  keyMissing: false,
+  // 宿主设置快照（env.inputs）：阈值告警与刘海都从这里取值，render / scheduled 各写一次
+  inputs: null,
+  // 阈值告警的刘海 activity：{ id, expiresAt }，由 alerts.js 在越过阈值时设置
+  alertActivity: null,
+  // 分享卡保存中的临时视图：{ src:"metrix-image://…" }。render() 据此把面板整块换成卡图
+  card: null,
   // 展开态：只在模块初始化读一次存储，之后 setter 只写
   expanded: readExpanded(),
   bigMetric: "cost",

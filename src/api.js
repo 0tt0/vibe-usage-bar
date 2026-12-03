@@ -9,6 +9,9 @@ const KEY_TTL = 5 * 60e3;
 const TIMEOUT = 30e3;
 const DAY = 86400e3;
 
+// 缺 Key 是「没配置」而不是「请求失败」：UI 据此把重试换成「打开设置」入口
+export class MissingKeyError extends Error {}
+
 
 // 每次 render 都读 secret / 文件太浪费，解析结果缓存 5 分钟
 let keyCache = { value: null, at: 0 };
@@ -65,7 +68,7 @@ export async function fetchActivity(env, range, tz, granularity, custom) {
 
 async function requireKey(env) {
   const key = await resolveKey(env);
-  if (!key) throw new Error(t("error.noKey"));
+  if (!key) throw new MissingKeyError(t("error.noKey"));
   return key;
 }
 

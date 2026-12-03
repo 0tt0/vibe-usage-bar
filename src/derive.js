@@ -56,6 +56,8 @@ export function buildView() {
     faded: status === "loading" && hasData,
     hasData,
     error: state.error,
+    // 缺配置（不是网络失败）：底栏把「重试」换成「打开设置」
+    keyMissing: state.keyMissing,
     range: state.range,
     cost: { text: text.cost, big: hasData ? bigMoney(totals.cost) : null },
     tokens: { text: text.tokens, big: hasData ? splitBig(text.tokens) : null },
