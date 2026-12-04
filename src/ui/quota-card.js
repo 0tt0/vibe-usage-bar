@@ -11,8 +11,8 @@
 import { t } from "../i18n.js";
 import { retryQuota, selectQuota } from "../store.js";
 import { MARKS } from "./quota-brand.js";
-import { BAR, barCommands, ringCommands } from "./quota-gauge.js";
-import { C, Card, CardTitle, ICO, L, SvgIcon, TX, h } from "./theme.js";
+import { BAR, barCommands } from "./quota-gauge.js";
+import { C, Card, CardTitle, ICO, L, SvgIcon, TX, h, inkAlpha } from "./theme.js";
 
 const RIGHT_WIDTH = L.cardContentWidth - L.leadingColumnWidth; // 464 − 160 = 304
 
@@ -178,18 +178,29 @@ function overviewBody(quota) {
 function ringBlock(item, quota) {
   const primary = item.primary;
   const used = quota.mode === "remaining" ? primary.remaining : primary.used;
-  const atReset = primary.trendable
-    ? quota.mode === "remaining"
-      ? 100 - primary.atReset
-      : primary.atReset
-    : undefined;
   const size = L.quotaRingSize;
   const caption = `${primary.label} ${t(quota.mode === "remaining" ? "quota.left" : "quota.used")}`;
+  const tone = primary.comment.tone;
+  // 环形图改用宿主原生 Chart(pie + innerRadius)：自绘 Canvas 的刻度环在 flyout 尺寸下
+  // 读起来像一圈虚线 + 两个游离的点（弧端光点与预计三角），不如原生环形图稳。
+  // 1% 这种极小占比也要看得见，所以给每段一个最小可见值（仅影响画，不影响数字）。
+  const shown = Math.max(1.5, Math.min(98.5, used));
   return h("Box", { width: size, height: size, tw: `relative ml-[-4px] mt-[${Math.round((L.quotaBodyHeight - size) / 2)}px]` }, [
     {
-      type: "Canvas",
+      type: "Chart",
       key: `quota-ring-${item.id}`,
-      props: { width: size, height: size, commands: ringCommands({ used, atReset, tone: primary.comment.tone }) },
+      props: {
+        type: "pie",
+        height: size,
+        innerRadius: 0.74,
+        padAngle: 0,
+        legend: false,
+        axes: false,
+        data: [
+          { label: t("quota.used"), value: shown, color: toneColor(tone) },
+          { label: t("quota.left"), value: 100 - shown, color: inkAlpha(0.12) },
+        ],
+      },
     },
     h("Column", { tw: "absolute inset-0 items-center justify-center", gap: 2 }, [
       h("Row", { height: 44, alignItems: "end" }, [

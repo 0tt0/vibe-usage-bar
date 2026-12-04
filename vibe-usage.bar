@@ -3882,7 +3882,6 @@ function arcPath2(cx, cy, radius, fromRad, toRad) {
   }
   return path;
 }
-var pointOn = (cx, cy, radius, angle) => [r23(cx + Math.sin(angle) * radius), r23(cy - Math.cos(angle) * radius)];
 var BAR = {
   width: L.quotaBarWidth,
   height: 16,
@@ -3935,67 +3934,6 @@ function barCommands({ used, atReset, tone }) {
 }
 var RING2 = L.quotaRingSize;
 var CENTER2 = RING2 / 2;
-var TICKS = 72;
-var TICK_IN = 46;
-var TICK_OUT = 50.5;
-var TICK_WIDTH = 1.15;
-var ARC_RADIUS = 42;
-var ARC_WIDTH = 4.5;
-var FORECAST_IN = 38.6;
-var FORECAST_OUT = 43.1;
-var TRIANGLE_IN = 56;
-var TRIANGLE_OUT = 53;
-function ringCommands2({ used, atReset, tone }) {
-  const commands2 = [];
-  const lit = clamp01(used / 100);
-  for (let i = 0; i < TICKS; i += 1) {
-    const progress = i / TICKS;
-    const angle = progress * Math.PI * 2;
-    const [x1, y1] = pointOn(CENTER2, CENTER2, TICK_IN, angle);
-    const [x2, y2] = pointOn(CENTER2, CENTER2, TICK_OUT, angle);
-    commands2.push({
-      op: "line",
-      x: x1,
-      y: y1,
-      x2,
-      y2,
-      width: TICK_WIDTH,
-      color: progress <= lit ? tickColor(progress, tone) : inkAlpha(0.13)
-    });
-  }
-  commands2.push({ op: "path", path: arcPath2(CENTER2, CENTER2, ARC_RADIUS, -1e-4, Math.PI * 2 - 1e-4), width: ARC_WIDTH, color: inkAlpha(0.09) });
-  if (lit > 0) {
-    commands2.push({
-      op: "path",
-      path: arcPath2(CENTER2, CENTER2, ARC_RADIUS, -1e-4, Math.PI * 2 * lit),
-      width: ARC_WIDTH,
-      color: solidColor(tone)
-    });
-  }
-  if (Number.isFinite(atReset)) {
-    const angle = clamp01(atReset / 100) * Math.PI * 2;
-    const [ix1, iy1] = pointOn(CENTER2, CENTER2, FORECAST_IN, angle);
-    const [ix2, iy2] = pointOn(CENTER2, CENTER2, FORECAST_OUT, angle);
-    commands2.push({ op: "line", x: ix1, y: iy1, x2: ix2, y2: iy2, width: TICK_WIDTH, color: C.ink70 });
-    const [t1x, t1y] = pointOn(CENTER2, CENTER2, TRIANGLE_IN, angle);
-    const left = angle - 0.055;
-    const right = angle + 0.055;
-    const [l1x, l1y] = pointOn(CENTER2, CENTER2, TRIANGLE_OUT, left);
-    const [l2x, l2y] = pointOn(CENTER2, CENTER2, TRIANGLE_OUT, right);
-    commands2.push({
-      op: "path",
-      path: [
-        ["M", l1x, l1y],
-        ["L", l2x, l2y],
-        ["L", t1x, t1y],
-        ["Z"]
-      ],
-      width: 0,
-      color: C.ink70
-    });
-  }
-  return commands2;
-}
 var BUTTON = L.quotaButton;
 var ARC_R = 13.25;
 function buttonCommands({ arc, selected }) {
@@ -4154,14 +4092,26 @@ function overviewBody(quota) {
 function ringBlock2(item, quota) {
   const primary = item.primary;
   const used = quota.mode === "remaining" ? primary.remaining : primary.used;
-  const atReset = primary.trendable ? quota.mode === "remaining" ? 100 - primary.atReset : primary.atReset : void 0;
   const size = L.quotaRingSize;
   const caption = `${primary.label} ${t(quota.mode === "remaining" ? "quota.left" : "quota.used")}`;
+  const tone = primary.comment.tone;
+  const shown = Math.max(1.5, Math.min(98.5, used));
   return h("Box", { width: size, height: size, tw: `relative ml-[-4px] mt-[${Math.round((L.quotaBodyHeight - size) / 2)}px]` }, [
     {
-      type: "Canvas",
+      type: "Chart",
       key: `quota-ring-${item.id}`,
-      props: { width: size, height: size, commands: ringCommands2({ used, atReset, tone: primary.comment.tone }) }
+      props: {
+        type: "pie",
+        height: size,
+        innerRadius: 0.74,
+        padAngle: 0,
+        legend: false,
+        axes: false,
+        data: [
+          { label: t("quota.used"), value: shown, color: toneColor(tone) },
+          { label: t("quota.left"), value: 100 - shown, color: inkAlpha(0.12) }
+        ]
+      }
     },
     h("Column", { tw: "absolute inset-0 items-center justify-center", gap: 2 }, [
       h("Row", { height: 44, alignItems: "end" }, [
