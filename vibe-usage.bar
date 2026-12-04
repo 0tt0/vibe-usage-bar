@@ -2020,7 +2020,7 @@ function Details(v) {
 }
 
 // src/ui/filters.js
-var MENU_WIDTH = 260;
+var MENU_WIDTH = 300;
 var MENU_PAD = 6;
 var MENU_RADIUS = 10;
 var ROW_H = 26;
@@ -2029,7 +2029,6 @@ var ROW_INSET = 8;
 var ROW_RADIUS = 6;
 var ROW_GAP = 8;
 var LAMP = 12;
-var FILTER_MODAL_WIDTH = 360;
 var LABEL_W = 30;
 var LIST_ROWS = 6;
 var LIST_MAX_H = ROW_H * LIST_ROWS;
@@ -2221,7 +2220,10 @@ function FilterMenu(v) {
     type: "Modal",
     props: {
       open: true,
-      tw: `w-[${FILTER_MODAL_WIDTH}px]`,
+      // 宿主 Modal 的表面跟随系统外观（浅色系统下就是白底），而本看板面板是固定深色，
+      // 白底会套一层深色卡片。所以把 Modal 自身表面透明化、内边距归零，只留我们自己的深色卡。
+      background: "transparent",
+      padding: 0,
       onDismiss: () => toggleFilterMenu(false)
     },
     children: [shell(group ? subView(v, group) : mainView(v))]

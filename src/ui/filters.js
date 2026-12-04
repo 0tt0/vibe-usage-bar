@@ -14,7 +14,7 @@ import {
 import { t } from "../i18n.js";
 import { C, Card, Hairline, ICO, TX, h } from "./theme.js";
 
-const MENU_WIDTH = 260;
+const MENU_WIDTH = 300;   // 居中模态里比吸附浮层宽松一点
 const MENU_PAD = 6;
 const MENU_RADIUS = 10;
 const ROW_H = 26;
@@ -23,8 +23,6 @@ const ROW_INSET = 8;
 const ROW_RADIUS = 6;
 const ROW_GAP = 8;
 const LAMP = 12;
-// 筛选模态宽度：够放「维度 + 数值 + 占比」三列，又不至于在 520 宽面板里显得松散
-const FILTER_MODAL_WIDTH = 360;
 
 const LABEL_W = 30; // 日期行标签列（「从 / 到」与英文 From / To 都要放得下）
 const LIST_ROWS = 6; // 子视图选项超过 6 行时整块限高滚动
@@ -282,7 +280,10 @@ export function FilterMenu(v) {
     type: "Modal",
     props: {
       open: true,
-      tw: `w-[${FILTER_MODAL_WIDTH}px]`,
+      // 宿主 Modal 的表面跟随系统外观（浅色系统下就是白底），而本看板面板是固定深色，
+      // 白底会套一层深色卡片。所以把 Modal 自身表面透明化、内边距归零，只留我们自己的深色卡。
+      background: "transparent",
+      padding: 0,
       onDismiss: () => toggleFilterMenu(false),
     },
     children: [shell(group ? subView(v, group) : mainView(v))],
