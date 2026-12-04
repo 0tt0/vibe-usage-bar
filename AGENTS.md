@@ -156,6 +156,8 @@ pnpm build   # src/ → vibe-usage.bar
 pnpm check   # XML、脚本语法、与 src/ 构建一致
 ```
 
+- `pnpm-workspace.yaml` 的 `allowBuilds: esbuild` 是 pnpm 12 的构建脚本授权；`package.json` 里的 `pnpm.onlyBuiltDependencies` 在 pnpm 12 已被忽略（实测打 WARN），不要再往 package.json 里加。
+
 宿主的 app 二进制自带 `check` 子命令，可以在不连本地 API 的情况下跑真实 Worker 与渲染树：
 
 ```sh
