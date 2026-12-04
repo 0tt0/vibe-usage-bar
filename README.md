@@ -45,7 +45,7 @@ Open the link, then open the downloaded file — Metrix.Bar imports `.bar` files
 Or paste this into your browser's address bar to import straight from the CDN:
 
 ```text
-metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fvibe-usage-bar%40v0.2.0%2Fvibe-usage.bar&sha256=da6ed11ecc767d0cb0e09ede45d5e28e3bb87986bffc18be5170b054e9dd5c2f
+metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fvibe-usage-bar%40v0.2.0%2Fvibe-usage.bar&sha256=194123619100d86cba2fc3179d8c560a1a66c35a64c41cbb16e4e97325f4dfc9
 ```
 
 GitHub strips custom schemes from rendered Markdown, so that link is copyable text rather than a clickable anchor.
