@@ -66,6 +66,18 @@ export const C = {
   ink: `#${INK}`, // 曲线墨色
   ink92: alpha(INK, 92), // 描边
   ink14: alpha(INK, 14), // 零线
+  ink70: alpha(INK, 70), // 配额卡的「预计」刻度（设计规格：text 70%）
+
+  // 订阅配额卡专用（设计规格 §4 的 token，本仓 C.* 里原本没有）：
+  // 琥珀 = 超前（brisk），红 = 快用完/错误，与 C.red 同色；井/面是圆按钮的底色。
+  amber: "#E7B369",
+  quotaWell: "#121518", // 圆按钮井底 r15
+  quotaFaceTopOn: "#7C858E", // 选中态面渐变上端
+  quotaFaceBottomOn: "#4F565E",
+  quotaFaceTopOff: "#272B30", // 未选中面渐变（hover 用 #31363C→#25292D 未实现）
+  quotaFaceBottomOff: "#1C1F23",
+  quotaDot: "#1D2025", // 「注意点」白点的底
+  quotaDotOn: "#D8D5CF", // 「注意点」白点（新版是白点，不是琥珀）
 
   red: "#E8796C", // 同步出错
 
@@ -98,6 +110,18 @@ export const L = {
   ringSize: 88,
   ringTop: 4, // 环距内容顶
   ringToRows: 12, // 环 → 列表
+
+  // 概览行（新版面板 ModernPanelChrome.swift:75-140）+ 订阅配额卡
+  overviewHeight: 34, // 行高（灯 + 30pt 圆按钮 + 齿轮）
+  overviewGap: 12, // 行下边距
+  quotaButton: 30, // 圆按钮边长
+  quotaButtonGap: 6, // 按钮间距
+  quotaBodyHeight: 148, // 卡 body 固定高（与近期消耗卡同高，内容超了走 Scroll）
+  quotaRingSize: 112, // 规格 148 在 flyout 里偏大，按 §6 允许的 104–112 压缩
+  quotaRowPitch: 42.5, // 概览行 pitch（≥4 行时 38.5，这里统一 42.5）
+  quotaBarWidth: 242, // 概览条宽（右列 304 = 242 + 评论 50 + 12）
+  quotaCommentWidth: 50,
+  quotaWinRowHeight: 31, // 单品态额度行高
 };
 
 // 派生值（复刻时必须一致）：28 / 40 / 38 / 496 / 464 / 208 / 290 / 244 / 252
@@ -107,7 +131,18 @@ L.footerHeight = 10 + 18 + 10;
 L.cardWidth = L.panelWidth - L.cardInset * 2;
 L.cardContentWidth = L.cardWidth - L.cardPadding * 2;
 L.cardHeight = L.cardPadding * 2 + L.titleRowHeight + L.cardSpacing + L.cardBodyHeight;
-L.panelHeight = L.headerHeight + L.headerGap + L.cardHeight + L.footerHeight;
+// 面板总高 = 头部 + 4 + 概览行 + 订阅配额卡 + 8 + 近期消耗卡 + 底部
+// 旧版 290 变成 552（40 + 4 + 46 + 208 + 8 + 208 + 38）：flyout 上限 640 DIP，不需要滚动
+L.overviewHeight_total = L.overviewHeight + L.overviewGap;
+L.quotaCardHeight = L.cardPadding * 2 + L.titleRowHeight + L.cardSpacing + L.quotaBodyHeight;
+L.panelHeight =
+  L.headerHeight +
+  L.headerGap +
+  L.overviewHeight_total +
+  L.quotaCardHeight +
+  L.cardSpacing +
+  L.cardHeight +
+  L.footerHeight;
 L.distCardWidth = (L.cardWidth - L.cardSpacing) / 2;
 L.distCardHeight = L.cardPadding * 2 + L.titleRowHeight + L.cardSpacing + L.distBodyHeight;
 L.distRowInner = L.distCardWidth - L.cardPadding * 2;
@@ -129,6 +164,18 @@ const GLYPH = {
   share: glyph("M6 1.5v5.4M4.1 3.2 6 1.3l1.9 1.9M2.4 5.6H1.7v4.9h8.6V5.6h-.7", 1.2),
   alert: glyph("M6 1.4a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 0 0 0-9.2M6 3.6v2.9M6 8.3v.15", 1.2),
   dot: glyph("M6 6v.01", 2),
+  // 齿轮：中心小圆 + 8 条短射线（同一 path 的多个子路径，12×12 画框下够辨识）
+  gear: glyph(
+    "M6 4.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M6 1.3v1.3M6 9.4v1.3M1.3 6h1.3M9.4 6h1.3M2.7 2.7l.9.9M8.4 8.4l.9.9M9.3 2.7l-.9.9M3.6 8.4l-.9.9",
+    1.1,
+  ),
+};
+
+// 直接给内联 SVG 的图标（厂商 mark 用：path 来自 quota-brand.js，不经 GLYPH 表）
+export const SvgIcon = ({ svg, size = 12, color = C.text, tw = "" }) => {
+  const props = { svg, fontSize: size, textColor: color };
+  if (tw) props.tw = tw;
+  return { type: "Icon", props };
 };
 
 /* ---------------- 原子组件 ---------------- */

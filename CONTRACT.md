@@ -7,6 +7,7 @@
 | 文件 | 负责 | 说明 |
 | --- | --- | --- |
 | `src/api.js` | 数据层 | Key 解析 + 两个 GET，不引用 UI |
+| `src/quota/*` | 数据层 | 订阅配额：五家产品的取数、历史采样、预测与显示模型（不引用 UI） |
 | `src/tz.js` / `src/format.js` | 数据层 | 时区计算、数字/时长格式化（纯函数） |
 | `src/grid.js` | 数据层 | 周期定义与槽位网格 |
 | `src/aggregate.js` | 数据层 | 单遍扫描 + 分布/今日/热力/环比 |
@@ -14,7 +15,7 @@
 | `src/state.js` / `src/persist.js` / `src/host.js` | 数据层 | 状态、缓存、宿主探测（叶子） |
 | `src/store.js` | 编排 | `reload` / `view` / facade 导出 |
 | `src/ui/theme.js` | UI 层 | 色板 / 布局 / 原子组件（htm） |
-| `src/ui/*.js` | UI 层 | panel / header / footer / big-number / details / ring / rows / chart / heatmap / filters / labels / widget / tray |
+| `src/ui/*.js` | UI 层 | panel / header / footer / big-number / details / ring / rows / chart / heatmap / filters / labels / quota-row / quota-card / quota-gauge / widget / tray |
 | `src/main.js` | 接线 | `scheduled` / `render` / `event` |
 | `build.mjs` | 构建 | 注入 `.bar` 模板 |
 
@@ -58,10 +59,42 @@ export function clockLabel(date, tz)     // → "9:00"
 export function dayLabel(date, tz)       // → "11/18"
 ```
 
+## 订阅配额（`src/quota/` ↔ `src/ui/quota-*.js`）
+
+`loadAll({ claudeCredentials })` → `ProviderUsage[]`（顺序固定 = `claude / codex / gemini / grok / cursor`）；
+单个产品失败不抛异常，折成 `status:"error" | "missing"` 卡片。`mergeUsage(prev, next)` 在失败且有旧窗口时保留旧数据。
+
+`view().quota` 是 UI 唯一入口：
+
+```js
+{
+  status: "idle" | "loading" | "ready",
+  mode: "used" | "remaining",        // 来自设置 quotaRemaining
+  selected: string | null,           // null = 概览态
+  counts: { total, attention, urgent, brisk },   // total = 有额度的订阅数
+  hasData: boolean, hasError: boolean,
+  items: [{
+    id, name, plan, url, status, extras,
+    chips:  [{ label:"5h", pct:"62" }],          // 概览行最多两个，短的在前
+    primary: { label, used, remaining, value, valueText, comment:{text,tone}, forecast, reset:{kind,text}, trendable, atReset },
+    windows: [ …每个额度窗口一行（单品态）… ],
+    level: "urgent" | "brisk" | "calm" | "none",
+    arc: number | null,                          // 30pt 圆按钮的进度弧
+    full: boolean,                               // 用尽 → 12 点红点
+    whiteDot: boolean,                           // 取不到数据 → 右上角白点
+    message: { kind:"error"|"missing"|"loading", title, reason?, hint, retry } | null,
+    selected: boolean,
+  }],
+}
+```
+
+`error` / `hint` 在数据层是 i18n key（`{key, args}`），译文只在 `quota/view.js` 里取。
+UI 组件：`QuotaRow(quota)`（概览行）、`QuotaCard(quota)`（卡）；Canvas 几何在 `quota-gauge.js`（`barCommands` / `ringCommands` / `buttonCommands`）。
+
 ## `store.js` 导出
 
 ```js
-export const state                        // { range, status, error, usage, activity, lastLoadedAt, expanded, bigMetric }
+export const state                        // { range, status, error, usage, activity, lastLoadedAt, expanded, quota… }
 export const RANGES                       // [{ id:"today", label:"今天" }, …]
 export async function reload(env)          // 拉当前 range（去重、保留旧数据）
 export async function refresh(env)         // 手动刷新（同一函数即可）
@@ -72,7 +105,9 @@ export function clearFilters()
 export function setCustomRange(from, to)
 export function clearCustomRange()
 export function toggleExpanded()
-export function cycleBigMetric()           // 点大数字切换 费用/Token/活跃
+export function selectQuota(id?)           // 概览 / 单品切换（再点同一个回概览）
+export function retryQuota()               // 绕过 5 分钟 TTL 重读配额
+export function reloadQuota(force?)        // scheduled 用；未过期是空操作
 export function view()                     // 见下，UI 唯一数据入口
 ```
 
@@ -86,10 +121,10 @@ export function view()                     // 见下，UI 唯一数据入口
   error: string|null,
   range: string,
   cost: { text:"$41.20", big:{symbol,int,frac}|null },   // big 为 null → 显示 "—"
-  tokens: { text:"65.5M", big:{...}|null },
-  active: { text:"3h 12m", big:{...}|null },
+  tokens: { text:"65.5M" },
+  active: { text:"3h 12m" },
   work: { text:"4h 28m"|"—" },
-  rows: [ { key:"cost", label:"费用", value:"$41.20" }, … ], // 固定顺序：另外两个 + AI 工时
+  rows: [ { key:"tokens"|"active"|"work", label, value } ], // 固定：Token / 活跃 / AI 工时（费用在大数字）
   series: [ { x:0..1, y:number } ],   // 已归一；空数组表示无曲线
   axis: { start:"9:00", ticks:[{x:0.33,label:"11:00"},{x:0.66,label:"13:00"}], end:"现在" },
   peak: { y: 18.5..126.5, label:"$9.4" } | null,
@@ -110,6 +145,7 @@ export function view()                     // 见下，UI 唯一数据入口
   custom: { from:"YYYY-MM-DD", to:"YYYY-MM-DD" } | null,
   lastLoadedAt: number,
   sync: { kind:"ok"|"syncing"|"error"|"never", text:"26", suffix:"分钟前同步", detail?:string },
+  quota: { … },   // 见「订阅配额」一节
 }
 ```
 

@@ -12,8 +12,6 @@ export const RANGES = [
   { id: "90d" },
 ];
 
-export const BIG_METRICS = ["cost", "tokens", "active"];
-
 const emptyFilters = () => ({ sources: [], models: [], projects: [], hostnames: [] });
 
 // phase 是状态机唯一真源，view() 再映射成 UI 认的 status / faded / hasData：
@@ -37,7 +35,6 @@ export const state = {
   card: null,
   // 展开态：只在模块初始化读一次存储，之后 setter 只写
   expanded: readExpanded(),
-  bigMetric: "cost",
   // 每张分布卡自己的 Token / 费用 口径（源码在会话内保留，不随面板打开复位）
   distMetrics: { models: "tokens", sources: "tokens", projects: "tokens", hostnames: "tokens" },
   // 小组件固定显示「今天」，与面板当前周期无关
@@ -53,11 +50,16 @@ export const state = {
   custom: null,
   // 筛选覆盖层是否打开
   filterOpen: false,
+  // 订阅配额（quota/）：五个产品的最近一轮快照；selected 为 null 即概览态
+  quotaItems: [],
+  quotaStatus: "idle", // idle / loading / ready
+  quotaSelected: null,
+  quotaAt: 0,
   view: null,
 };
 
 // store.js 在模块初始化时注册真实实现
-let effects = { commit() {}, refetch() {}, loadHeat() {} };
+let effects = { commit() {}, refetch() {}, loadHeat() {}, loadQuota() {} };
 
 export function bindEffects(next) {
   effects = next;
@@ -121,8 +123,13 @@ export function toggleDistMetric(dimension) {
   effects.commit();
 }
 
-export function cycleBigMetric() {
-  const next = (BIG_METRICS.indexOf(state.bigMetric) + 1) % BIG_METRICS.length;
-  state.bigMetric = BIG_METRICS[next];
+// 概览 / 单品切换：再点同一个产品回到概览（设计规格 §1）
+export function selectQuota(id) {
+  state.quotaSelected = id && id !== state.quotaSelected ? id : null;
   effects.commit();
+}
+
+// 重试胶囊 / 「刷新额度」图标：绕过 5 分钟 TTL 强制重读
+export function retryQuota() {
+  effects.loadQuota(true);
 }

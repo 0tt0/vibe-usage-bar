@@ -1,6 +1,8 @@
-// 面板根布局：头部栏（40）+ 4pt 空白 + 「近期消耗」卡（208）+ 底部栏（38）= 290。
-// 展开详情时在卡片下方插入四张分布卡（8 + 2×252 + 8 = 520）与活跃热力图（8 + 160），总高 986。
-// 头部在 header.js，底部在 footer.js，左列在 big-number.js，这里只做卡片组合与根布局。
+// 面板根布局：头部栏（40）+ 4pt 空白 + 概览行（34 + 12 下边距）+ 订阅配额卡（208）
+// + 8 间距 + 「近期消耗」卡（208）+ 底部栏（38）= 552。
+// 展开详情时在近期消耗卡下方插入四张分布卡（8 + 2×252 + 8 = 520）与活跃热力图（8 + 160），总高 1248。
+// 头部在 header.js，概览行在 quota-row.js，配额卡在 quota-card.js，底部在 footer.js，
+// 左列在 big-number.js，这里只做卡片组合与根布局。
 
 import { t } from "../i18n.js";
 import { RANGES, clearCustomRange, reload, setRange, state, toggleFilterMenu, view } from "../store.js";
@@ -14,6 +16,8 @@ import { Trend } from "./chart.js";
 import { customLabel, filterCount, rangeLabel } from "./labels.js";
 import { Footer } from "./footer.js";
 import { Header } from "./header.js";
+import { QuotaCard } from "./quota-card.js";
+import { QuotaRow } from "./quota-row.js";
 
 // 展开区总高：分布卡 520 + 间距 8 + 热力图 160 = 688
 const EXPANDED_HEIGHT = DETAILS_HEIGHT + L.cardSpacing + HEATMAP_HEIGHT;
@@ -107,8 +111,11 @@ export function panel(env) {
     },
     children: [
       Header(),
+      // 概览行自带左右 28 与下边距 12，所以不放进卡片列的 paddingX
+      QuotaRow(v.quota),
       // 卡片与展开区同属 paddingX 12 的列：标题下 4pt 空白 + 卡片间距 8
       h("Column", { paddingX: L.cardInset, paddingTop: L.headerGap, gap: L.cardSpacing }, [
+        QuotaCard(v.quota),
         RecentUsageCard(v),
         expanded ? Details(v) : null,
         expanded ? Heatmap(v) : null,

@@ -8,6 +8,8 @@ import { previousWindow } from "./grid.js";
 import { invalidate, timeZone } from "./host.js";
 import { t } from "./i18n.js";
 import { readCache, writeCache } from "./persist.js";
+import { recordSamples } from "./quota/history.js";
+import { loadAll, mergeUsage } from "./quota/index.js";
 import { bindEffects, state } from "./state.js";
 
 // 对外 API 与拆分前完全一致：state 与所有 setter 都从 store.js 取
@@ -15,7 +17,8 @@ export {
   RANGES,
   clearCustomRange,
   clearFilters,
-  cycleBigMetric,
+  retryQuota,
+  selectQuota,
   setCustomRange,
   setRange,
   toggleDistMetric,
@@ -28,9 +31,12 @@ export { state };
 const HOUR = 3600e3;
 const DAY = 86400e3;
 const HEAT_TTL = 6 * HOUR;
+// 配额接口是四家不同站点，比 vibefriends 贵：scheduled 每 2 分钟跑一次，但只在过期后才真读
+const QUOTA_TTL = 5 * 60e3;
 
 let inflight = null;
 let heatInflight = null;
+let quotaInflight = null;
 let lastEnv = null;
 
 // 拉当前 range；同一时刻只发一轮请求，range 中途切换会自动改拉新周期
@@ -54,6 +60,40 @@ export function reload(env) {
 export function view() {
   if (!state.view) rebuild();
   return state.view;
+}
+
+// 设置变更（如配额 used/remaining 口径）后重算 view：不写状态、不触发拉取
+export function rebuildView() {
+  rebuild();
+}
+
+/**
+ * 读订阅配额。四家并发、单家失败不影响其他（quota/index.js 已把异常折成卡片）。
+ * @param {boolean} [force] 绕过 TTL（手动重试 / 刷新额度）
+ */
+export function reloadQuota(force = false) {
+  if (quotaInflight) return quotaInflight;
+  if (!force && state.quotaAt && Date.now() - state.quotaAt < QUOTA_TTL) return Promise.resolve();
+  state.quotaStatus = "loading";
+  rebuild();
+  invalidate();
+  quotaInflight = (async () => {
+    const inputs = state.inputs || {};
+    try {
+      const next = await loadAll({ claudeCredentials: inputs.claudeCredentials || "" });
+      // 失败合并：error 且上一轮有窗口时保留旧数据，只换文案（quota/index.js mergeUsage）
+      const previous = new Map(state.quotaItems.map((item) => [item.id, item]));
+      state.quotaItems = next.map((item) => mergeUsage(previous.get(item.id), item));
+      state.quotaStatus = "ready";
+      state.quotaAt = Date.now();
+      recordSamples(state.quotaItems);
+    } finally {
+      quotaInflight = null;
+      rebuild();
+      invalidate();
+    }
+  })();
+  return quotaInflight;
 }
 
 async function fetchAll(env, range) {
@@ -135,6 +175,9 @@ bindEffects({
   },
   loadHeat() {
     void loadHeat(lastEnv);
+  },
+  loadQuota(force) {
+    void reloadQuota(force);
   },
 });
 

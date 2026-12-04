@@ -5,11 +5,11 @@ import { axisValue, bigMoney, clockLabel, dayLabel, duration, money, relativeTim
 import { buildGrid } from "./grid.js";
 import { timeZone } from "./host.js";
 import { t } from "./i18n.js";
-import { BIG_METRICS, state } from "./state.js";
+import { quotaView } from "./quota/view.js";
+import { state } from "./state.js";
 
 // 峰值虚线在曲线区的固定像素 y（曲线区高 128，见 CONTRACT 的 peak.y）
 const PEAK_Y = 18.5;
-const METRIC_LABELS = { cost: "metric.short.cost", tokens: "metric.short.tokens", active: "metric.short.active" };
 
 // phase → view().status：UI 只认 idle / loading / ready / error 这四个值
 const STATUS = { boot: "idle", loading: "loading", stale: "loading", ready: "ready", empty: "ready", error: "error" };
@@ -30,7 +30,7 @@ export function buildView() {
   };
   const workText = totals.work === null ? "—" : shown(totals.work, duration);
 
-  const values = seriesValues(grid, state.bigMetric);
+  const values = seriesValues(grid, "cost");
   const max = values.reduce((a, b) => Math.max(a, b), 0);
   // 槽位映射：普通槽在中点，最后一个槽固定在右缘 x=1（规格 4.1 / 4.7）；
   // 固定起始区间（今天 / 7D / 30D / 90D）额外从 x=0、value=0 起，滚动 24H 从第一个值起（规格 4.5）。
@@ -38,14 +38,14 @@ export function buildView() {
   const points = values.map((y, i) => ({ x: i === n - 1 ? 1 : (i + 0.5) / n, y }));
   if (points.length) points.unshift({ x: 0, y: state.range === "24h" ? points[0].y : 0 });
   const series = hasData ? points : [];
-  const peak = hasData && max > 0 ? { value: max, label: axisValue(state.bigMetric, max), y: PEAK_Y } : null;
+  const peak = hasData && max > 0 ? { value: max, label: axisValue("cost", max), y: PEAK_Y } : null;
 
-  const rows = BIG_METRICS.filter(key => key !== state.bigMetric).map(key => ({
-    key,
-    label: t(METRIC_LABELS[key]),
-    value: text[key],
-  }));
-  rows.push({ key: "work", label: t("metric.work"), value: workText });
+  // 左列固定三段（App 版式）：Token / 活跃 / AI 工时；费用是大数字，不再进列表
+  const rows = [
+    { key: "tokens", label: t("metric.short.tokens"), value: text.tokens },
+    { key: "active", label: t("metric.short.active"), value: text.active },
+    { key: "work", label: t("metric.work"), value: workText },
+  ];
 
   // 小组件固定看今天：today 周期下 todayUsage 就是 usage，复用同一遍扫描
   const todayUsage = state.todayUsage || (state.range === "today" ? state.usage : null);
@@ -60,8 +60,8 @@ export function buildView() {
     keyMissing: state.keyMissing,
     range: state.range,
     cost: { text: text.cost, big: hasData ? bigMoney(totals.cost) : null },
-    tokens: { text: text.tokens, big: hasData ? splitBig(text.tokens) : null },
-    active: { text: text.active, big: hasData ? splitBig(text.active) : null },
+    tokens: { text: text.tokens },
+    active: { text: text.active },
     work: { text: workText },
     rows,
     series,
@@ -78,13 +78,14 @@ export function buildView() {
     heatmap: heatView(scan(state.heatUsage, { tz, heat: true }), tz),
     lastLoadedAt: state.lastLoadedAt,
     sync: syncState(status),
+    // 订阅配额：语言/口径/阈值全部在 quota/view.js 里定，这里只拦进去
+    quota: quotaView(state.quotaItems, {
+      selected: state.quotaSelected,
+      status: state.quotaStatus,
+      mode: state.inputs && state.inputs.quotaRemaining ? "remaining" : "used",
+      tz,
+    }),
   };
-}
-
-// 非费用的大数字：数字段 + 单位/余数段，两段拼起来等于 text
-function splitBig(text) {
-  const m = /^([\d.,]+)(.*)$/.exec(text);
-  return m ? { symbol: "", int: m[1], frac: m[2] } : null;
 }
 
 // 只给状态与相对时间的数字/单位，措辞在 ui/labels.js 的 syncLabel

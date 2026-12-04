@@ -2,7 +2,7 @@
 
 给接手这个仓库的 agent / 开发者看的实现说明。使用者文档见 [README](README.md)。
 
-这个 dashboard 是 [vibe-usage-app](https://github.com/vibe-cafe/vibe-usage-app) 新版面板的 **1:1 复刻**：头部栏 + 「近期消耗」卡 + 底部栏，数据走 vibefriends.com 的真实 API。
+这个 dashboard 是 [vibe-usage-app](https://github.com/vibe-cafe/vibe-usage-app) 新版面板的 **1:1 复刻**：头部栏 + 概览行 + 订阅配额卡 + 「近期消耗」卡 + 底部栏。用量数据走 vibefriends.com 的 API，订阅配额直连各家 CLI 的用量接口（见「订阅配额」一节）。
 
 ## 架构
 
@@ -23,6 +23,14 @@ src/
 ├─ format.js          数字 /时长 / 相对时间（纯函数）
 ├─ brand.js           根图标 + 单色 mark（brand-mark.js 是 12 KB 官方 path）
 ├─ share.js           面板截图 → 剪贴板 / 另存 PNG
+├─ quota/             订阅配额（纯数据层，不 import ui）
+│  ├─ types.js        Window / ExtraMetric / ProviderUsage 模型 + 产品清单与用量页
+│  ├─ http.js         requestJSON（超时覆盖到正文）+ asNumber/asTime/clampPct/parseWindowSpan
+│  ├─ creds.js        本机凭据：<file> 授权文件 + <credential> 钥匙串（caniuse 保护）
+│  ├─ history.js      localStorage 小时级采样 + forecast + sortByUrgency
+│  ├─ providers/      claude / codex / gemini / grok（一个产品一个文件）
+│  ├─ index.js        loadAll / loadProvider / mergeUsage（失败保留旧窗口）
+│  └─ view.js         quotaView()：阈值 / 取整 / 文案 / 重置时间
 └─ ui/
    ├─ theme.js        色板 / 布局常量 / 原子组件（Card / TopHighlight / Hairline / Abs / Center / MetricRow）
    ├─ panel.js        根布局 + 卡片组合
@@ -37,10 +45,14 @@ src/
    ├─ widget.js       系统小组件
    ├─ notch.js        刘海 compact / minimal / expanded
    ├─ card.js         800×480 分享卡的 HTML（html.render 用）
+   ├─ quota-row.js    概览行（灯 + 30pt 圆按钮 + 齿轮）
+   ├─ quota-card.js   订阅配额卡（概览态 / 单品态）
+   ├─ quota-gauge.js  配额的 Canvas 几何（刻度条 / 环 / 圆按钮弧）
+   ├─ quota-brand.js  厂商 mark（单色内联 SVG）
    └─ tray.js         菜单栏 title / content + 右键菜单
 ```
 
-依赖方向严格单向：`ui → store → derive → aggregate → grid → tz`；`state` / `persist` / `host` / `i18n` 是叶子。`state` 不 import `derive`，两者用 `bindEffects({ commit, refetch, loadHeat })` 连接，避免环。
+依赖方向严格单向：`ui → store → derive → aggregate → grid → tz`；`state` / `persist` / `host` / `i18n` 是叶子。`state` 不 import `derive`，两者用 `bindEffects({ commit, refetch, loadHeat, loadQuota })` 连接，避免环。`quota/` 自己成一层：`quota/provider → quota/http + creds`，`quota/view` 只读 `i18n` / `tz` / `history`，**不 import ui**。
 
 依赖方向单向：`ui/* → ui/theme → store → api / format`。`api.js` 不引用任何 UI。
 
@@ -74,6 +86,25 @@ src/
 
 分布卡口径（`aggregateDist`）：只统计落在当前槽位网格里的 bucket，按显示名（`names.models` / `names.sources`）分组，`unknown` 剔除；`composition` 固定 缓存 / 输入 / 输出。
 
+## 订阅配额（`src/quota/`）
+
+产品清单固定五个：`claude / codex / gemini / grok` + `cursor`（占位，`status:"missing"`，文案「Cursor 3.27 起加密了本机登录」）。**不做**中转站、Kimi、ZCode、AGY、OpenCode。
+
+| 产品 | 凭据 | 请求 | 映射 |
+| --- | --- | --- | --- |
+| Claude | `inputs.claudeCredentials` 文件 → 默认 `~/.claude/.credentials.json` → 钥匙串 `Claude Code-credentials`（`{{ user.name }}`） | `GET api.anthropic.com/api/oauth/usage`（`anthropic-beta: oauth-2025-04-20`） | `five_hour` 5h / `seven_day` 7d / `seven_day_{opus,sonnet,oauth_apps}` 7d+name；`utilization` 已是百分比；`extra_usage` → extras |
+| Codex | `~/.codex/auth.json` 的 `tokens.access_token` + `account_id` | `GET chatgpt.com/backend-api/wham/usage`（`ChatGPT-Account-Id`） | `rate_limit.{primary,secondary}_window`（`used_percent` / `limit_window_seconds`→span / `reset_at` 或 `now+reset_after_seconds`）；`code_review_rate_limit`、`additional_rate_limits[]`；`credits` → extras |
+| Gemini | `~/.gemini/oauth_creds.json` | `POST cloudcode-pa.googleapis.com/v1internal:loadCodeAssist` → `:retrieveUserQuota` | `buckets[]`：`remainingFraction → used=(1−f)·100`、`modelId → name`、`resetTime → resetsAt`；**没有 span，不参与预测** |
+| Grok | `~/.grok/auth.json` 里 x.ai 作用域条目 | `GET cli-chat-proxy.grok.com/v1/billing?format=credits` | `creditUsagePercent`、`currentPeriod.start/end`（span + resetsAt）、`subscriptionTier` |
+
+- **不做 OAuth 刷新**（Claude `platform.claude.com/v1/oauth/token`、Codex `auth.openai.com/oauth/token` 都在规格里，但属于未公开接口）：401/403 直接落成 `status:"missing"` + 「登录已失效」。省掉的不只是代码，还有一个可随时变更的端点。
+- 单个产品失败不影响其他（`loadAll` 并发）；`mergeUsage` 在 `status:"error"` 且上一轮有窗口时**保留旧数据只换文案**。
+- `state.quotaItems` 是最近一轮快照，5 分钟 TTL（`store.reloadQuota`），不随 `refresh="2m"` 每轮真打四家接口；手动「刷新额度」「重试」绕过 TTL。
+- 历史采样：`localStorage` 的 `vibe-usage:quota:v1:samples`，每个窗口每小时一条、保留 7 天。`quota/history.js` 的 `forecast()` 照 aiusage `history.ts:198-261`：置信门槛 `已过 ≥ min(30min, span·8%)` 且（`used ≥ 15` 或 `已过比例 ≥ 12%`），否则不给预计刻度。
+- 阈值与文案全在 `quota/view.js`：`remaining<10` 红；已过 15% 才判琥珀；提前 ≥15min 耗尽且（`remaining<10` 或 `eta ≤ 1h`）红；`lag>5` 琥珀。取整 `0` / `<1` / `>99` / `round()`。
+- `error` / `hint` 存的是 i18n key（`{key,args}`）而不是成品文案：语言在 render 期才定，烙进状态会在切语言后失真。
+- 全局显示口径：设置里的 `quotaRemaining`（bool）切「已用 / 剩余」，环心、chip、行、圆按钮弧一起跟随。
+
 
 ## 与 vibe-usage-app 的差异（技术原因）
 
@@ -81,7 +112,7 @@ src/
 
 | | vibe-usage-app | 本看板 | 原因 |
 | --- | --- | --- | --- |
-| 订阅配额卡 | Codex / Claude / Cursor / Grok 额度圆环 | 未包含 | 数字来自各家 CLI 的本机登录态（`~/.codex/auth.json`、Claude Code 进程、Cursor 钥匙串），`.bar` 没有进程能力，也拿不到这些凭据 |
+| 订阅配额卡 | Codex / Claude / Gemini / Grok 额度圆环 | 已包含（数据来自各家用量接口，无本机进程依赖） | Cursor 3.27 起加密本机登录，只能占位显示「需登录」；环 148→112、tick 96→72（520 宽 flyout 放不下 148 环与 160 左列） |
 | 产品 Tab 行 | 产品图标 + 齿轮 | 未包含 | 它只为选订阅服务，没有配额卡就没有意义 |
 | 字体 | Schibsted Grotesk + JetBrains Mono | 系统字体 + SF Mono | `.bar` 无法加载 Web 字体；字号/字重/字距用 `tw`（`text-[44px]`、`font-light`、`tracking-[-2.64px]`）还原 |
 | 分布环 | 72 根刻度线 | 实心分段环 | 用户明确要求「真实饼图」；`Canvas` 没有 `A` 命令，弧用 2° 折线逼近 |

@@ -1,11 +1,11 @@
-// 卡片左列（160 × 148）：大数字 44 + 指标标签 18 → Spacer → 三行小统计 18。
+// 卡片左列（160 × 148）：预估费用大数字 44 + 「预估费用/环比」18 → Spacer → 三行小统计 18
+// （Token / 活跃 / AI 工时，标签 11 次级 + 数值 13 mono）。
 // 大数字是三段共用 first baseline 的 22/44/22；Row 不支持 baseline，所以用 alignItems:end
 // 再按两种字号的 descent 差补偿（AGENTS.md「Row 不支持 items-baseline」）。
+// App 版式里大数字固定是费用，不再点击循环切换指标。
 
 import { t } from "../i18n.js";
-import { cycleBigMetric } from "../store.js";
 import { C, L, TX, h } from "./theme.js";
-import { METRICS, metricId } from "./labels.js";
 
 function BigNumber(v, { loading, dim }) {
   if (loading) {
@@ -13,7 +13,7 @@ function BigNumber(v, { loading, dim }) {
       h("Box", { width: 108, height: 32, radius: 6, marginBottom: 5, tw: `bg-[${C.placeholder}]` }),
     ]);
   }
-  const big = (v[metricId()] && v[metricId()].big) || null;
+  const big = (v.cost && v.cost.big) || null;
   const cSymbol = dim ? C.empty : C.tertiary;
   const cInt = dim ? C.empty : C.text;
   const cFrac = dim ? C.empty : C.secondary;
@@ -46,7 +46,7 @@ function BigNumber(v, { loading, dim }) {
     );
   }
 
-  return h("Row", { height: 44, alignItems: "end", onClick: cycleBigMetric }, parts);
+  return h("Row", { height: 44, alignItems: "end" }, parts);
 }
 
 // 一行小统计：标签列 36（「AI 工时」故意溢出半点到 10pt 间隙里）+ 13pt mono 数值。
@@ -59,14 +59,12 @@ function StatRow({ label, value, loading, dim, blockWidth }) {
 }
 
 // 「预估费用」标签行（高 18）：标签后面紧跟环比，避免右对齐到 160 列宽时
-// 视觉上贴到曲线区、被误读成曲线标注。
-// 环比只在大数字是费用口径时出现——Token / 活跃的百分比会读成同口径变化。
+// 视觉上贴到曲线区、被误读成曲线标注。环比就是费用口径的变化。
 function MetricLabel(v, { loading }) {
-  const compare = !loading && metricId() === "cost" ? v.compare : null;
+  const compare = !loading ? v.compare : null;
   const color = compare && compare.direction === "up" ? C.red : C.secondary;
-  const label = t(METRICS[metricId()]);
   return h("Row", { height: 18, gap: 8, alignItems: "center" }, [
-    TX({ t: label, size: 11, color: C.secondary }),
+    TX({ t: t("metric.cost"), size: 11, color: C.secondary }),
     compare && compare.text ? TX({ t: compare.text, size: 11, color }) : null,
   ]);
 }

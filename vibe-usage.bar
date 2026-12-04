@@ -20,7 +20,17 @@
     <network origin="https://esm.sh" />
     <network origin="https://vibefriends.com" />
     <network origin="https://api.iconify.design" />
+    <network origin="https://api.anthropic.com" />
+    <network origin="https://chatgpt.com" />
+    <network origin="https://cloudcode-pa.googleapis.com" />
+    <network origin="https://cli-chat-proxy.grok.com" />
     <file path="~/.vibe-usage/config.json" />
+    <file path="~/.codex/auth.json" />
+    <file path="~/.gemini/oauth_creds.json" />
+    <file path="~/.grok/auth.json" />
+    <file path="~/.claude/.credentials.json" />
+    <file path="{{ inputs.claudeCredentials }}" />
+    <credential service="Claude Code-credentials" account="{{ user.name }}" />
   </permissions>
 
   <inputs>
@@ -51,6 +61,20 @@
            label="API key"
            help="Starts with vbu_. Leave empty to read ~/.vibe-usage/config.json.">
       <locale lang="zh-Hans" label="API Key" help="以 vbu_ 开头。留空则读取本机 ~/.vibe-usage/config.json。" />
+    </input>
+    <input name="claudeCredentials"
+           type="file"
+           default="~/.claude/.credentials.json"
+           label="Claude credentials"
+           help="Only used for the quota card. Leave empty to try the default path, then the macOS keychain.">
+      <locale lang="zh-Hans" label="Claude 凭据" help="只给订阅配额卡用。留空则先读默认路径，再读 macOS 钥匙串。" />
+    </input>
+    <input name="quotaRemaining"
+           type="bool"
+           default="false"
+           label="Quota: show remaining"
+           help="Show the remaining share instead of the used share on the quota card.">
+      <locale lang="zh-Hans" label="配额：显示剩余" help="订阅配额卡里的百分比改显示剩余份额（默认显示已用）。" />
     </input>
   </inputs>
 
@@ -181,8 +205,8 @@ function compactMoney(n) {
   if (!isNum(n)) return "\u2014";
   const abs = Math.abs(n);
   if (abs < 1e3) return `$${Math.round(abs)}`;
-  const body = abbrev(abs);
-  return body.length <= 3 ? `$${body}` : body;
+  const body2 = abbrev(abs);
+  return body2.length <= 3 ? `$${body2}` : body2;
 }
 function compactTokens(n) {
   if (!isNum(n)) return "\u2014";
@@ -310,6 +334,26 @@ function secretValue(name) {
     return null;
   }
 }
+function userName() {
+  const metrix = host();
+  if (!metrix) return null;
+  try {
+    return typeof metrix.userName === "string" && metrix.userName ? metrix.userName : null;
+  } catch {
+    return null;
+  }
+}
+async function readCredentialText(service, account) {
+  const metrix = host();
+  if (!metrix || typeof metrix.readCredential !== "function" || !account) return null;
+  if (!await canIUse("readCredential")) return null;
+  try {
+    const value = await metrix.readCredential(service, account);
+    return value ? String(value) : null;
+  } catch {
+    return null;
+  }
+}
 async function readFileText(path) {
   const metrix = host();
   if (!metrix || typeof metrix.readFile !== "function") return null;
@@ -354,6 +398,51 @@ var I18N = {
     "range.7d": "7D",
     "range.30d": "30D",
     "range.90d": "90D",
+    "quota.title": "\u8BA2\u9605\u914D\u989D",
+    "quota.overview": "\u6982\u89C8",
+    "quota.settings": "\u989D\u5EA6\u8BBE\u7F6E",
+    "quota.refresh": "\u5237\u65B0\u989D\u5EA6",
+    "quota.attention": "\u4E2A\u8BA2\u9605\u8981\u7559\u610F",
+    "quota.fast": "\u5FEB\u7528\u5B8C",
+    "quota.brisk": "\u504F\u5FEB",
+    "quota.used": "\u5DF2\u7528",
+    "quota.left": "\u5269\u4F59",
+    "quota.window.quota": "\u989D\u5EA6",
+    "quota.comment.over": "\u8D85\u989D {0}%",
+    "quota.comment.spare": "\u4F59\u91CF {0}%",
+    "quota.comment.onTrack": "\u8FDB\u5EA6\u6B63\u5E38",
+    "quota.comment.exhausted": "\u5DF2\u7528\u5B8C",
+    "quota.comment.lasts": "\u591F\u7528\u5230\u91CD\u7F6E",
+    "quota.comment.runsOut": "\u7EA6 {0}\u540E\u7528\u5B8C",
+    "quota.duration.minutes": "{0} \u5206\u949F",
+    "quota.duration.hours": "{0} \u5C0F\u65F6",
+    "quota.duration.days": "{0} \u5929",
+    "quota.reset.done": "\u5DF2\u91CD\u7F6E",
+    "quota.reset.days": "{0} \u5929\u540E",
+    "quota.login": "\u8BF7\u5148\u767B\u5F55 {0}",
+    "quota.unavailable": "\u6682\u65F6\u8BFB\u4E0D\u5230\u989D\u5EA6",
+    "quota.retry": "\u91CD\u8BD5",
+    "quota.loading": "\u8BFB\u53D6\u4E2D",
+    "quota.empty": "\u8FD8\u6CA1\u6709\u8981\u770B\u7684\u8BA2\u9605",
+    "quota.extra.credits": "\u79EF\u5206",
+    "quota.extra.usage": "\u989D\u5916\u7528\u91CF",
+    "quota.error.http": "HTTP {0}",
+    "quota.error.rateLimited": "{0} \u6B63\u5728\u9650\u6D41\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5",
+    "quota.error.timeout": "\u8BFB\u53D6\u8D85\u65F6",
+    "quota.error.notJson": "\u63A5\u53E3\u672A\u8FD4\u56DE\u6709\u6548 JSON",
+    "quota.error.noCred": "\u5C1A\u672A\u767B\u5F55",
+    "quota.error.badCred": "\u51ED\u636E\u683C\u5F0F\u65E0\u6548",
+    "quota.error.expired": "\u767B\u5F55\u5DF2\u8FC7\u671F",
+    "quota.error.empty": "{0} \u672A\u8FD4\u56DE\u914D\u989D",
+    "quota.error.failed": "\u8BFB\u53D6\u5931\u8D25",
+    "quota.error.claudeExpired": "\u767B\u5F55\u5DF2\u5931\u6548",
+    "quota.error.codexExpired": "Codex \u767B\u5F55\u5DF2\u8FC7\u671F",
+    "quota.error.cursorLocked": "Cursor 3.27 \u8D77\u52A0\u5BC6\u4E86\u672C\u673A\u767B\u5F55",
+    "quota.hint.claude": "\u8FD0\u884C claude \u767B\u5F55\uFF0C\u6216\u5728\u8BBE\u7F6E\u91CC\u9009\u62E9\u51ED\u636E\u6587\u4EF6",
+    "quota.hint.codex": "\u8FD0\u884C codex login",
+    "quota.hint.gemini": "\u8FD0\u884C gemini \u767B\u5F55",
+    "quota.hint.grok": "\u8FD0\u884C grok \u767B\u5F55",
+    "quota.hint.cursor": "\u53EA\u80FD\u5728 Cursor \u7F51\u9875\u7AEF\u67E5\u770B",
     "dist.models": "\u6A21\u578B\u5206\u5E03",
     "dist.composition": "Token \u6784\u6210",
     "dist.hostnames": "\u7EC8\u7AEF\u5206\u5E03",
@@ -450,6 +539,51 @@ var I18N = {
     "range.7d": "7D",
     "range.30d": "30D",
     "range.90d": "90D",
+    "quota.title": "Quotas",
+    "quota.overview": "Overview",
+    "quota.settings": "Quota settings",
+    "quota.refresh": "Refresh quotas",
+    "quota.attention": "to watch",
+    "quota.fast": "Running out",
+    "quota.brisk": "Too fast",
+    "quota.used": "used",
+    "quota.left": "left",
+    "quota.window.quota": "Quota",
+    "quota.comment.over": "Over {0}%",
+    "quota.comment.spare": "Spare {0}%",
+    "quota.comment.onTrack": "On track",
+    "quota.comment.exhausted": "Used up",
+    "quota.comment.lasts": "Lasts to reset",
+    "quota.comment.runsOut": "Empty in about {0}",
+    "quota.duration.minutes": "{0} min",
+    "quota.duration.hours": "{0} h",
+    "quota.duration.days": "{0} d",
+    "quota.reset.done": "Reset",
+    "quota.reset.days": "in {0}d",
+    "quota.login": "Sign in to {0}",
+    "quota.unavailable": "Can't read quota right now",
+    "quota.retry": "Retry",
+    "quota.loading": "Reading",
+    "quota.empty": "No subscriptions yet",
+    "quota.extra.credits": "Credits",
+    "quota.extra.usage": "Extra usage",
+    "quota.error.http": "HTTP {0}",
+    "quota.error.rateLimited": "{0} is rate limiting, try again later",
+    "quota.error.timeout": "Read timed out",
+    "quota.error.notJson": "Endpoint didn't return JSON",
+    "quota.error.noCred": "Not signed in",
+    "quota.error.badCred": "Invalid credentials",
+    "quota.error.expired": "Sign-in expired",
+    "quota.error.empty": "{0} returned no quota",
+    "quota.error.failed": "Couldn't read quota",
+    "quota.error.claudeExpired": "Sign-in expired",
+    "quota.error.codexExpired": "Codex sign-in expired",
+    "quota.error.cursorLocked": "Cursor encrypts local sign-in since 3.27",
+    "quota.hint.claude": "Run claude to sign in, or pick a credentials file in Settings",
+    "quota.hint.codex": "Run codex login",
+    "quota.hint.gemini": "Run gemini to sign in",
+    "quota.hint.grok": "Run grok to sign in",
+    "quota.hint.cursor": "Only visible on the Cursor website",
     "dist.models": "Models",
     "dist.composition": "Token mix",
     "dist.hostnames": "Devices",
@@ -794,12 +928,19 @@ var DAY2 = 864e5;
 var MissingKeyError = class extends Error {
 };
 var keyCache = { value: null, at: 0 };
+var keyInflight = null;
 async function resolveKey(env) {
   const now = Date.now();
   if (keyCache.at && now - keyCache.at < KEY_TTL) return keyCache.value;
-  const key = secretValue("apiKey") || await readConfigKey();
-  keyCache = { value: key, at: now };
-  return key;
+  if (keyInflight) return keyInflight;
+  keyInflight = (async () => {
+    const key = secretValue("apiKey") || await readConfigKey();
+    keyCache = { value: key, at: Date.now() };
+    return key;
+  })().finally(() => {
+    keyInflight = null;
+  });
+  return keyInflight;
 }
 async function readConfigKey() {
   const raw = await readFileText(CONFIG_PATH);
@@ -939,6 +1080,286 @@ function writeExpanded(expanded2) {
   }
 }
 
+// src/quota/types.js
+var HOUR2 = 36e5;
+var DAY3 = 864e5;
+var PROVIDER_IDS = ["claude", "codex", "gemini", "grok", "cursor"];
+var PROVIDER_NAMES = {
+  claude: "Claude",
+  codex: "Codex",
+  gemini: "Gemini",
+  grok: "Grok",
+  cursor: "Cursor"
+};
+var PROVIDER_URLS = {
+  claude: "https://claude.ai/settings/usage",
+  codex: "https://chatgpt.com/settings/usage?tab=overview",
+  gemini: "https://gemini.google.com",
+  grok: "https://grok.com",
+  cursor: "https://cursor.com/settings"
+};
+var PROVIDER_HINTS = {
+  claude: "quota.hint.claude",
+  codex: "quota.hint.codex",
+  gemini: "quota.hint.gemini",
+  grok: "quota.hint.grok",
+  cursor: "quota.hint.cursor"
+};
+
+// src/quota/history.js
+var SAMPLES_KEY = "vibe-usage:quota:v1:samples";
+var KEEP_MS = 7 * DAY3;
+var MIN_GAP = HOUR2;
+function windowKey(id, window) {
+  if (window.span !== void 0 || window.name !== void 0) {
+    return `${id}:${window.span ?? ""}:${window.name ?? ""}`;
+  }
+  return `${id}::${window.key ?? ""}`;
+}
+function isTrendable(window, now = Date.now()) {
+  return Boolean(
+    window && typeof window.span === "number" && window.span > 0 && typeof window.resetsAt === "number" && Number.isFinite(window.resetsAt) && window.resetsAt > now
+  );
+}
+function readAll() {
+  const store = storage();
+  if (!store) return {};
+  try {
+    const raw = JSON.parse(store.getItem(SAMPLES_KEY) || "{}");
+    return raw && typeof raw === "object" ? raw : {};
+  } catch {
+    return {};
+  }
+}
+function writeAll(all) {
+  const store = storage();
+  if (!store) return;
+  try {
+    store.setItem(SAMPLES_KEY, JSON.stringify(all));
+  } catch {
+  }
+}
+function readSamples(id, window) {
+  const list = readAll()[windowKey(id, window)];
+  return Array.isArray(list) ? list : [];
+}
+function recordSamples(items, now = Date.now()) {
+  const all = readAll();
+  for (const item of items || []) {
+    if (!item || item.status !== "ok") continue;
+    for (const window of item.windows || []) {
+      const key = windowKey(item.id, window);
+      const list = Array.isArray(all[key]) ? all[key] : [];
+      const last = list[list.length - 1];
+      if (!last || now - last.t >= MIN_GAP) list.push({ t: now, used: window.used });
+      const start = isTrendable(window, now) ? window.resetsAt - window.span : 0;
+      const floor = Math.max(now - KEEP_MS, start);
+      all[key] = list.filter((point) => point && Number.isFinite(point.t) && point.t >= floor).slice(-200);
+    }
+  }
+  writeAll(all);
+}
+function forecast(id, window, now = Date.now()) {
+  if (!isTrendable(window, now)) return null;
+  if (window.used >= 100) return { full: true, rate: 0, atReset: 100 };
+  const { span, resetsAt } = window;
+  const start = resetsAt - span;
+  const elapsed = Math.max(0, now - start);
+  const elapsedRatio = span > 0 ? elapsed / span : 0;
+  const minObservation = Math.min(30 * 6e4, span * 0.08);
+  const confident = elapsed >= minObservation && (window.used >= 15 || elapsedRatio >= 0.12);
+  if (!confident) return { full: false, rate: 0, atReset: window.used };
+  const since = Math.max(start, now - Math.max(HOUR2, span / 7));
+  const base = readSamples(id, window).find((point) => point.t >= since && point.t <= now - 30 * 6e4);
+  const from = base || { t: start, used: 0 };
+  const rate = now > from.t ? Math.max(0, (window.used - from.used) / (now - from.t)) : 0;
+  const runsOutAt = rate > 0 ? now + (100 - window.used) / rate : Number.POSITIVE_INFINITY;
+  return {
+    full: false,
+    rate,
+    runsOutAt: runsOutAt < resetsAt ? runsOutAt : void 0,
+    atReset: Math.min(100, Math.round((window.used + rate * (resetsAt - now)) * 100) / 100)
+  };
+}
+function sortByUrgency(pairs, now = Date.now()) {
+  const urgency = ({ item, window }) => {
+    const fc = forecast(item.id, window, now);
+    if (!fc) return Number.POSITIVE_INFINITY;
+    return fc.full ? Number.NEGATIVE_INFINITY : fc.runsOutAt ?? Number.POSITIVE_INFINITY;
+  };
+  return pairs.slice().sort((a, b) => urgency(a) - urgency(b) || b.window.used - a.window.used);
+}
+
+// src/quota/view.js
+var QUOTA_MODE = { used: "used", remaining: "remaining" };
+function percentText(value) {
+  if (!Number.isFinite(value)) return "\u2014";
+  if (value === 0) return "0";
+  if (value > 0 && value < 1) return "<1";
+  if (value >= 99.5 && value < 100) return ">99";
+  return String(Math.round(value));
+}
+function windowLabel(window) {
+  if (window.name) return window.name;
+  if (typeof window.span === "number" && window.span > 0) {
+    const minutes = window.span / 6e4;
+    if (minutes < 60) return `${Math.round(minutes)}m`;
+    const hours = minutes / 60;
+    if (hours < 24) return `${Math.round(hours)}h`;
+    return `${Math.round(hours / 24)}d`;
+  }
+  return t("quota.window.quota");
+}
+function durationText(ms) {
+  const minutes = Math.max(1, Math.round(ms / 6e4));
+  if (minutes < 60) return t("quota.duration.minutes", minutes);
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return t("quota.duration.hours", hours);
+  return t("quota.duration.days", Math.round(hours / 24));
+}
+function hourMinute(ts, tz) {
+  const p = parts(new Date(ts), formatter("quotaReset", tz, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }));
+  return `${p.hour}:${p.minute}`;
+}
+function resetText(resetsAt, now, tz) {
+  if (!Number.isFinite(resetsAt)) return null;
+  const left = resetsAt - now;
+  if (left <= 0) return { kind: "expired", text: t("quota.reset.done") };
+  if (left < 864e5) return { kind: "clock", text: hourMinute(resetsAt, tz) };
+  return { kind: "days", text: t("quota.reset.days", Math.ceil(left / 864e5)) };
+}
+function windowView(item, window, { now, tz, mode }) {
+  const fc = forecast(item.id, window, now);
+  const trendable = isTrendable(window, now);
+  const start = trendable ? window.resetsAt - window.span : void 0;
+  const elapsedRatio = trendable ? Math.max(0, Math.min(1, (now - start) / window.span)) : 0;
+  const lag = trendable ? window.used - elapsedRatio * 100 : 0;
+  const remaining = 100 - window.used;
+  let level = "calm";
+  if (window.used >= 99.5) level = "urgent";
+  else if (remaining < 10) level = "urgent";
+  else if (trendable && elapsedRatio >= 0.15) {
+    if (fc && fc.runsOutAt) {
+      const eta = fc.runsOutAt - now;
+      const early = window.resetsAt - fc.runsOutAt;
+      if (early >= 15 * 6e4 && eta <= 36e5) level = "urgent";
+      else if (lag > 5) level = "brisk";
+    } else if (lag > 5) level = "brisk";
+  }
+  let comment;
+  if (window.used >= 99.5) comment = t("quota.comment.exhausted");
+  else if (lag > 5) comment = t("quota.comment.over", percentText(lag));
+  else if (lag < -5) comment = t("quota.comment.spare", percentText(-lag));
+  else comment = t("quota.comment.onTrack");
+  const tone = level === "urgent" ? "danger" : level === "brisk" ? "warning" : "muted";
+  let forecastText = t("quota.comment.lasts");
+  if (fc && fc.runsOutAt) forecastText = t("quota.comment.runsOut", durationText(fc.runsOutAt - now));
+  const value = mode === QUOTA_MODE.remaining ? remaining : window.used;
+  return {
+    // 键必须把 span 与 name 都用上：Claude 的 seven_day / seven_day_opus 只差 name
+    key: `${item.id}:${window.span ?? ""}:${window.name ?? window.key ?? ""}`,
+    label: windowLabel(window),
+    span: window.span,
+    used: window.used,
+    remaining,
+    valueText: percentText(value),
+    level,
+    comment: { text: comment, tone },
+    forecast: forecastText,
+    reset: resetText(window.resetsAt, now, tz),
+    trendable,
+    atReset: fc ? fc.atReset : void 0
+  };
+}
+function chipsFor(windows, limit = 2) {
+  const sorted = windows.slice().sort((a, b) => {
+    const av = typeof a.span === "number" ? a.span : Number.POSITIVE_INFINITY;
+    const bv = typeof b.span === "number" ? b.span : Number.POSITIVE_INFINITY;
+    return av - bv || b.used - a.used;
+  });
+  return sorted.slice(0, limit);
+}
+function quotaView(items = [], options = {}) {
+  const now = options.now || Date.now();
+  const tz = options.tz;
+  const mode = options.mode === QUOTA_MODE.remaining ? QUOTA_MODE.remaining : QUOTA_MODE.used;
+  const status = options.status || "idle";
+  const selected = options.selected || null;
+  const views = items.map((item) => {
+    const windows = item.windows || [];
+    const windowViews = windows.map((window) => windowView(item, window, { now, tz, mode }));
+    const ordered = sortByUrgency(
+      windows.map((window, index) => ({ item, window, index })),
+      now
+    );
+    const primary = ordered.length ? windowViews[ordered[0].index] : null;
+    let level = "none";
+    if (item.status === "ok" && windowViews.length) {
+      level = "calm";
+      if (windowViews.some((view2) => view2.level === "urgent")) level = "urgent";
+      else if (windowViews.some((view2) => view2.level === "brisk")) level = "brisk";
+    }
+    const chips = chipsFor(windowViews).map((view2) => ({ label: view2.label, pct: view2.valueText }));
+    return {
+      id: item.id,
+      name: item.name,
+      plan: item.plan || "",
+      url: item.url || "",
+      status: item.status,
+      extras: item.extras || [],
+      windows: windowViews,
+      chips,
+      primary,
+      level,
+      // 圆按钮：进度弧取最紧急窗口的 used；取不到数据画白点；额度用尽画 12 点红点
+      arc: primary ? mode === QUOTA_MODE.remaining ? primary.remaining : primary.used : null,
+      full: Boolean(primary && primary.used >= 99.5),
+      whiteDot: item.status === "missing" || item.status === "error",
+      message: messageFor(item, status),
+      selected: item.id === selected
+    };
+  });
+  const withData = views.filter((view2) => view2.status === "ok");
+  const urgent = withData.filter((view2) => view2.level === "urgent").length;
+  const brisk = withData.filter((view2) => view2.level === "brisk").length;
+  return {
+    status,
+    mode,
+    selected: views.some((view2) => view2.id === selected) ? selected : null,
+    items: views,
+    counts: { total: withData.length, attention: urgent + brisk, urgent, brisk },
+    hasData: withData.length > 0,
+    hasError: views.some((view2) => view2.status === "error"),
+    error: views.find((view2) => view2.status === "error") || null
+  };
+}
+function messageFor(item, status) {
+  if (status === "idle" || status === "loading") {
+    return item.status === "ok" ? null : { kind: "loading", title: t("quota.loading"), hint: "", retry: false };
+  }
+  if (item.status === "ok") return null;
+  if (item.id === "cursor") {
+    return { kind: "missing", title: t("quota.error.cursorLocked"), hint: "", retry: false };
+  }
+  if (item.status === "missing") {
+    const errorKey = item.error && item.error.key;
+    const title = errorKey === "quota.error.noCred" ? t("quota.login", item.name) : t(errorKey, ...item.error.args || []);
+    return {
+      kind: "missing",
+      title,
+      hint: item.hint ? t(item.hint.key) : "",
+      retry: false
+    };
+  }
+  return {
+    kind: "error",
+    title: t("quota.unavailable"),
+    reason: item.error ? t(item.error.key, ...item.error.args || []) : "",
+    hint: item.hint ? t(item.hint.key) : "",
+    retry: true
+  };
+}
+
 // src/state.js
 var RANGES = [
   { id: "today" },
@@ -947,7 +1368,6 @@ var RANGES = [
   { id: "30d" },
   { id: "90d" }
 ];
-var BIG_METRICS = ["cost", "tokens", "active"];
 var emptyFilters = () => ({ sources: [], models: [], projects: [], hostnames: [] });
 var state = {
   range: "7d",
@@ -968,7 +1388,6 @@ var state = {
   card: null,
   // 展开态：只在模块初始化读一次存储，之后 setter 只写
   expanded: readExpanded(),
-  bigMetric: "cost",
   // 每张分布卡自己的 Token / 费用 口径（源码在会话内保留，不随面板打开复位）
   distMetrics: { models: "tokens", sources: "tokens", projects: "tokens", hostnames: "tokens" },
   // 小组件固定显示「今天」，与面板当前周期无关
@@ -984,11 +1403,18 @@ var state = {
   custom: null,
   // 筛选覆盖层是否打开
   filterOpen: false,
+  // 订阅配额（quota/）：五个产品的最近一轮快照；selected 为 null 即概览态
+  quotaItems: [],
+  quotaStatus: "idle",
+  // idle / loading / ready
+  quotaSelected: null,
+  quotaAt: 0,
   view: null
 };
 var effects = { commit() {
 }, refetch() {
 }, loadHeat() {
+}, loadQuota() {
 } };
 function bindEffects(next) {
   effects = next;
@@ -1040,15 +1466,16 @@ function toggleDistMetric(dimension) {
   state.distMetrics[dimension] = state.distMetrics[dimension] === "tokens" ? "cost" : "tokens";
   effects.commit();
 }
-function cycleBigMetric() {
-  const next = (BIG_METRICS.indexOf(state.bigMetric) + 1) % BIG_METRICS.length;
-  state.bigMetric = BIG_METRICS[next];
+function selectQuota(id) {
+  state.quotaSelected = id && id !== state.quotaSelected ? id : null;
   effects.commit();
+}
+function retryQuota() {
+  effects.loadQuota(true);
 }
 
 // src/derive.js
 var PEAK_Y = 18.5;
-var METRIC_LABELS = { cost: "metric.short.cost", tokens: "metric.short.tokens", active: "metric.short.active" };
 var STATUS = { boot: "idle", loading: "loading", stale: "loading", ready: "ready", empty: "ready", error: "error" };
 function buildView() {
   const tz = timeZone();
@@ -1064,19 +1491,18 @@ function buildView() {
     active: totals.active === null ? "\u2014" : shown(totals.active, duration)
   };
   const workText = totals.work === null ? "\u2014" : shown(totals.work, duration);
-  const values = seriesValues(grid, state.bigMetric);
+  const values = seriesValues(grid, "cost");
   const max = values.reduce((a, b) => Math.max(a, b), 0);
   const n = values.length;
   const points = values.map((y, i) => ({ x: i === n - 1 ? 1 : (i + 0.5) / n, y }));
   if (points.length) points.unshift({ x: 0, y: state.range === "24h" ? points[0].y : 0 });
   const series = hasData ? points : [];
-  const peak = hasData && max > 0 ? { value: max, label: axisValue(state.bigMetric, max), y: PEAK_Y } : null;
-  const rows = BIG_METRICS.filter((key) => key !== state.bigMetric).map((key) => ({
-    key,
-    label: t(METRIC_LABELS[key]),
-    value: text3[key]
-  }));
-  rows.push({ key: "work", label: t("metric.work"), value: workText });
+  const peak = hasData && max > 0 ? { value: max, label: axisValue("cost", max), y: PEAK_Y } : null;
+  const rows = [
+    { key: "tokens", label: t("metric.short.tokens"), value: text3.tokens },
+    { key: "active", label: t("metric.short.active"), value: text3.active },
+    { key: "work", label: t("metric.work"), value: workText }
+  ];
   const todayUsage = state.todayUsage || (state.range === "today" ? state.usage : null);
   const todayScanned = todayUsage && todayUsage === state.usage ? main : scan(todayUsage, { tz });
   return {
@@ -1088,8 +1514,8 @@ function buildView() {
     keyMissing: state.keyMissing,
     range: state.range,
     cost: { text: text3.cost, big: hasData ? bigMoney(totals.cost) : null },
-    tokens: { text: text3.tokens, big: hasData ? splitBig(text3.tokens) : null },
-    active: { text: text3.active, big: hasData ? splitBig(text3.active) : null },
+    tokens: { text: text3.tokens },
+    active: { text: text3.active },
     work: { text: workText },
     rows,
     series,
@@ -1105,12 +1531,15 @@ function buildView() {
     compare: compareView(state.prevUsage, totals.cost),
     heatmap: heatView(scan(state.heatUsage, { tz, heat: true }), tz),
     lastLoadedAt: state.lastLoadedAt,
-    sync: syncState(status)
+    sync: syncState(status),
+    // 订阅配额：语言/口径/阈值全部在 quota/view.js 里定，这里只拦进去
+    quota: quotaView(state.quotaItems, {
+      selected: state.quotaSelected,
+      status: state.quotaStatus,
+      mode: state.inputs && state.inputs.quotaRemaining ? "remaining" : "used",
+      tz
+    })
   };
-}
-function splitBig(text3) {
-  const m = /^([\d.,]+)(.*)$/.exec(text3);
-  return m ? { symbol: "", int: m[1], frac: m[2] } : null;
 }
 function syncState(status) {
   const relative = state.lastLoadedAt ? relativeTime(Date.now() - state.lastLoadedAt) : null;
@@ -1144,12 +1573,484 @@ function filterOptions(scanned) {
   return out;
 }
 
+// src/quota/http.js
+var QuotaError = class extends Error {
+  /**
+   * @param {string} key   i18n key
+   * @param {any[]} [args] t() 的参数
+   * @param {{missing?: boolean, status?: number}} [extra] missing=true → 未配置凭据（卡片显示「未登录」）
+   */
+  constructor(key, args = [], extra = {}) {
+    super(key);
+    this.name = "QuotaError";
+    this.key = key;
+    this.args = args;
+    this.missing = !!extra.missing;
+    this.status = extra.status;
+  }
+};
+function isQuotaError(error) {
+  return error instanceof QuotaError;
+}
+function errorState(error) {
+  if (isQuotaError(error)) {
+    return { key: error.key, args: error.args, missing: error.missing, status: error.status };
+  }
+  const text3 = String(error && error.message || error || "quota.error.failed");
+  const missing = /ENOENT|空文件|not found|no such file|does not exist|未配置凭据/i.test(text3);
+  return { key: missing ? "quota.error.noCred" : "quota.error.failed", args: [], missing, status: void 0 };
+}
+async function requestJSON(url, init = {}, options = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), options.timeoutMs || 12e3);
+  try {
+    const response = await fetch(url, { ...init, signal: controller.signal });
+    const body2 = await response.text();
+    if (response.status === 429 && options.rateLimitService) {
+      throw new QuotaError("quota.error.rateLimited", [options.rateLimitService], { status: 429 });
+    }
+    if (!response.ok) {
+      throw new QuotaError("quota.error.http", [response.status], { status: response.status });
+    }
+    try {
+      return JSON.parse(body2);
+    } catch {
+      throw new QuotaError("quota.error.notJson", [], { status: response.status });
+    }
+  } catch (error) {
+    if (error && error.name === "AbortError") throw new QuotaError("quota.error.timeout");
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+function asNumber(value) {
+  if (value === null || value === void 0 || value === "") return void 0;
+  const n = typeof value === "string" ? Number(value) : value;
+  return typeof n === "number" && Number.isFinite(n) ? n : void 0;
+}
+function asTime(value) {
+  if (typeof value === "number" && Number.isFinite(value) && value > 0) {
+    return value < 1e10 ? value * 1e3 : value;
+  }
+  if (typeof value !== "string" || !value.trim()) return void 0;
+  const n = Number(value);
+  if (Number.isFinite(n) && n > 0) return n < 1e10 ? n * 1e3 : n;
+  const t2 = Date.parse(value);
+  return Number.isFinite(t2) ? t2 : void 0;
+}
+function readText(value) {
+  return typeof value === "string" && value.trim() ? value.trim() : void 0;
+}
+function clampPct(value) {
+  return Math.round(Math.max(0, Math.min(100, value)) * 100) / 100;
+}
+function pctOf(used, limit) {
+  if (!Number.isFinite(used) || !Number.isFinite(limit) || limit <= 0) return void 0;
+  return clampPct(used / limit * 100);
+}
+function formatCents(cents) {
+  const dollars = cents / 100;
+  return `$${cents % 100 ? dollars.toFixed(2) : dollars.toFixed(0)}`;
+}
+
+// src/quota/creds.js
+async function readTextFile(path) {
+  const text3 = await readFileText(String(path || "").trim());
+  if (!text3 || !text3.trim()) return null;
+  return text3;
+}
+async function readJSONFile(path) {
+  const text3 = await readTextFile(path);
+  if (!text3) throw new QuotaError("quota.error.noCred", [], { missing: true });
+  try {
+    return JSON.parse(text3);
+  } catch {
+    throw new QuotaError("quota.error.badCred");
+  }
+}
+async function readCredentialWithFallback(service, account) {
+  const candidates = [];
+  const user = userName();
+  if (user && /^[a-zA-Z0-9._-]+$/.test(user)) candidates.push(user);
+  if (account) candidates.push(account);
+  for (const candidate of [...new Set(candidates)]) {
+    const value = await readCredentialText(service, candidate);
+    if (value && value.trim()) return value;
+  }
+  return null;
+}
+
+// src/quota/providers/claude.js
+var DEFAULT_PATH = "~/.claude/.credentials.json";
+var USAGE_URL = "https://api.anthropic.com/api/oauth/usage";
+var KEYCHAIN_SERVICE = "Claude Code-credentials";
+var KEYCHAIN_ACCOUNT = "claude-code-user";
+var PLANS = { pro: "Pro", max: "Max", team: "Team", enterprise: "Enterprise" };
+function parseCredentials(raw) {
+  const text3 = String(raw || "").trim();
+  if (!text3) return null;
+  if (!text3.startsWith("{")) return { access: text3 };
+  try {
+    const root = JSON.parse(text3);
+    const inner = root.claudeAiOauth || root.claudeAiOAuth || root;
+    const access = readText(inner.accessToken) || readText(inner.access_token);
+    if (!access) return null;
+    const subType = (readText(inner.subscriptionType) || "").toLowerCase();
+    return { access, plan: subType ? PLANS[subType] : void 0 };
+  } catch {
+    return null;
+  }
+}
+async function readCredentialsText(credPath) {
+  const path = (credPath || "").trim() || DEFAULT_PATH;
+  const fromFile = await readTextFile(path);
+  if (fromFile) return fromFile;
+  const fromKeychain = await readCredentialWithFallback(KEYCHAIN_SERVICE, KEYCHAIN_ACCOUNT);
+  if (fromKeychain) return fromKeychain;
+  throw new QuotaError("quota.error.noCred", [], { missing: true });
+}
+async function fetchClaude(options = {}) {
+  const raw = await readCredentialsText(options.claudeCredentials);
+  const cred = parseCredentials(raw);
+  if (!cred) throw new QuotaError("quota.error.badCred");
+  let data;
+  try {
+    data = await requestJSON(
+      USAGE_URL,
+      {
+        headers: {
+          Authorization: `Bearer ${cred.access}`,
+          "anthropic-beta": "oauth-2025-04-20",
+          Accept: "application/json"
+        }
+      },
+      { rateLimitService: "Anthropic" }
+    );
+  } catch (error) {
+    if (error && error.status === 401) throw new QuotaError("quota.error.claudeExpired", [], { missing: true });
+    throw error;
+  }
+  const windows = [];
+  const add = (key, span, name) => {
+    const box = data[key];
+    const used = asNumber(box && box.utilization);
+    if (!box || used === void 0) return;
+    windows.push({ key, span, name, used: clampPct(used), resetsAt: asTime(box.resets_at) });
+  };
+  add("five_hour", 5 * HOUR2);
+  add("seven_day", 7 * DAY3);
+  add("seven_day_opus", 7 * DAY3, "Opus");
+  add("seven_day_sonnet", 7 * DAY3, "Sonnet");
+  add("seven_day_oauth_apps", 7 * DAY3, "OAuth apps");
+  const extras = [];
+  const extra = data.extra_usage;
+  const extraUsed = asNumber(extra && extra.used_credits);
+  const extraLimit = asNumber(extra && extra.monthly_limit);
+  if (extra && extra.is_enabled === true && extraUsed !== void 0 && extraLimit !== void 0 && extraLimit > 0) {
+    extras.push({
+      id: "extra-usage",
+      label: "quota.extra.usage",
+      used: pctOf(extraUsed, extraLimit),
+      value: `${formatCents(extraUsed)} / ${formatCents(extraLimit)}`,
+      remainingValue: `${formatCents(Math.max(0, extraLimit - extraUsed))} / ${formatCents(extraLimit)}`
+    });
+  }
+  if (!windows.length && !extras.length) throw new QuotaError("quota.error.empty", [PROVIDER_NAMES.claude]);
+  return {
+    id: "claude",
+    kind: "builtin",
+    name: PROVIDER_NAMES.claude,
+    url: PROVIDER_URLS.claude,
+    status: "ok",
+    plan: cred.plan,
+    windows,
+    extras: extras.length ? extras : void 0,
+    hint: { key: PROVIDER_HINTS.claude }
+  };
+}
+
+// src/quota/providers/codex.js
+var DEFAULT_PATH2 = "~/.codex/auth.json";
+var USAGE_URL2 = "https://chatgpt.com/backend-api/wham/usage";
+var PLANS2 = {
+  free: "Free",
+  go: "Go",
+  plus: "Plus",
+  pro: "Pro",
+  prolite: "Pro Lite",
+  team: "Team",
+  business: "Business",
+  enterprise: "Enterprise",
+  edu: "Edu"
+};
+function planName(raw) {
+  const key = (readText(raw) || "").toLowerCase().replace(/^chatgpt_/, "");
+  if (!key) return void 0;
+  if (PLANS2[key]) return PLANS2[key];
+  return key.split("_").filter(Boolean).map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
+}
+function parseRateLimit(rate, prefix, name) {
+  if (!rate || typeof rate !== "object") return [];
+  const out = [];
+  for (const slot of ["primary_window", "secondary_window"]) {
+    const box = rate[slot];
+    const used = asNumber(box && box.used_percent);
+    if (!box || used === void 0) continue;
+    const seconds = asNumber(box.limit_window_seconds) || 0;
+    const resetAfter = asNumber(box.reset_after_seconds);
+    out.push({
+      key: `${prefix}:${seconds || slot}`,
+      span: seconds > 0 ? seconds * 1e3 : void 0,
+      name,
+      used: clampPct(used),
+      resetsAt: asTime(box.reset_at) ?? (resetAfter !== void 0 ? Date.now() + resetAfter * 1e3 : void 0)
+    });
+  }
+  return out;
+}
+async function fetchCodex(options = {}) {
+  const path = (options.codexAuth || DEFAULT_PATH2).trim() || DEFAULT_PATH2;
+  const file = await readJSONFile(path);
+  const tokens2 = file && file.tokens || {};
+  const access = readText(tokens2.access_token);
+  const account = readText(tokens2.account_id);
+  if (!access) throw new QuotaError("quota.error.noCred", [], { missing: true });
+  const headers = { Authorization: `Bearer ${access}`, Accept: "application/json" };
+  if (account) headers["ChatGPT-Account-Id"] = account;
+  let data;
+  try {
+    data = await requestJSON(USAGE_URL2, { headers }, { rateLimitService: "ChatGPT" });
+  } catch (error) {
+    if (error && (error.status === 401 || error.status === 403)) {
+      throw new QuotaError("quota.error.codexExpired", [], { missing: true });
+    }
+    throw error;
+  }
+  const windows = [
+    ...parseRateLimit(data.rate_limit, "main"),
+    ...parseRateLimit(data.code_review_rate_limit, "review", "Code review")
+  ];
+  if (Array.isArray(data.additional_rate_limits)) {
+    for (const item of data.additional_rate_limits) {
+      if (!item || typeof item !== "object") continue;
+      const limitName = readText(item.limit_name) || readText(item.metered_feature) || "Limit";
+      windows.push(...parseRateLimit(item.rate_limit, `extra-${limitName}`, limitName));
+    }
+  }
+  const extras = [];
+  const credits = data.credits;
+  if (credits && typeof credits === "object") {
+    if (credits.unlimited === true) {
+      extras.push({ id: "credits", label: "quota.extra.credits", value: "\u221E" });
+    } else {
+      const balance = asNumber(credits.balance);
+      if (credits.has_credits && balance !== void 0 && balance > 0) {
+        extras.push({
+          id: "credits",
+          label: "quota.extra.credits",
+          value: balance.toLocaleString("en-US", { maximumFractionDigits: 2 })
+        });
+      }
+    }
+  }
+  if (!windows.length && !extras.length) throw new QuotaError("quota.error.empty", [PROVIDER_NAMES.codex]);
+  return {
+    id: "codex",
+    kind: "builtin",
+    name: PROVIDER_NAMES.codex,
+    url: PROVIDER_URLS.codex,
+    status: "ok",
+    plan: planName(data.plan_type),
+    windows,
+    extras: extras.length ? extras : void 0,
+    hint: { key: PROVIDER_HINTS.codex }
+  };
+}
+
+// src/quota/providers/gemini.js
+var DEFAULT_PATH3 = "~/.gemini/oauth_creds.json";
+var BASE = "https://cloudcode-pa.googleapis.com";
+async function fetchGemini() {
+  const file = await readJSONFile(DEFAULT_PATH3);
+  const access = readText(file.access_token);
+  if (!access) throw new QuotaError("quota.error.noCred", [], { missing: true });
+  const expiry = asTime(file.expiry_date);
+  if (expiry && expiry < Date.now()) throw new QuotaError("quota.error.expired", [], { missing: true });
+  const headers = {
+    Authorization: `Bearer ${access}`,
+    "Content-Type": "application/json",
+    Accept: "application/json"
+  };
+  const init = (body2) => ({ method: "POST", headers, body: body2 });
+  let project2 = readText(file.project_id);
+  let plan = "";
+  try {
+    const assist = await requestJSON(`${BASE}/v1internal:loadCodeAssist`, init("{}"));
+    const projectValue = assist.cloudaicompanionProject;
+    if (typeof projectValue === "string") project2 = projectValue;
+    else if (projectValue && typeof projectValue === "object") project2 = readText(projectValue.id) || project2;
+    const tier = assist.currentTier;
+    plan = readText(tier && tier.name) || readText(tier && tier.id) || "";
+  } catch {
+  }
+  const quota = await requestJSON(
+    `${BASE}/v1internal:retrieveUserQuota`,
+    init(JSON.stringify(project2 ? { project: project2 } : {}))
+  );
+  const buckets = Array.isArray(quota.buckets) ? quota.buckets : [];
+  const windows = [];
+  for (const bucket of buckets) {
+    if (!bucket || typeof bucket !== "object") continue;
+    const remaining = asNumber(bucket.remainingFraction);
+    const model = readText(bucket.modelId);
+    if (remaining === void 0 || !model) continue;
+    windows.push({
+      name: model.replace(/^gemini-/i, ""),
+      used: clampPct((1 - remaining) * 100),
+      resetsAt: asTime(bucket.resetTime)
+    });
+  }
+  if (!windows.length) throw new QuotaError("quota.error.empty", [PROVIDER_NAMES.gemini]);
+  windows.sort((a, b) => b.used - a.used);
+  return {
+    id: "gemini",
+    kind: "builtin",
+    name: PROVIDER_NAMES.gemini,
+    url: PROVIDER_URLS.gemini,
+    status: "ok",
+    plan: plan || void 0,
+    windows,
+    hint: { key: PROVIDER_HINTS.gemini }
+  };
+}
+
+// src/quota/providers/grok.js
+var DEFAULT_PATH4 = "~/.grok/auth.json";
+var BILLING_URL = "https://cli-chat-proxy.grok.com/v1/billing?format=credits";
+function pickEntry(file) {
+  let entry;
+  for (const [scope, value] of Object.entries(file || {})) {
+    if (!value || typeof value !== "object") continue;
+    if (!readText(value.key)) continue;
+    if (scope.startsWith("https://auth.x.ai") || scope.includes("/sign-in")) entry = value;
+  }
+  return entry;
+}
+function planName2(raw) {
+  const text3 = readText(raw);
+  if (!text3) return void 0;
+  const parts2 = text3.replace(/^grok[_-]?/i, "").split(/[_-]+/).filter(Boolean).map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase());
+  return parts2.join(" ") || "Grok";
+}
+async function fetchGrok() {
+  const file = await readJSONFile(DEFAULT_PATH4);
+  const entry = pickEntry(file);
+  const access = readText(entry && entry.key);
+  if (!access) throw new QuotaError("quota.error.noCred", [], { missing: true });
+  const expiry = asTime(entry.expires_at);
+  if (expiry && expiry < Date.now()) throw new QuotaError("quota.error.expired", [], { missing: true });
+  const data = await requestJSON(
+    BILLING_URL,
+    {
+      headers: {
+        Authorization: `Bearer ${access}`,
+        "X-XAI-Token-Auth": "xai-grok-cli",
+        Accept: "application/json"
+      }
+    },
+    { rateLimitService: "Grok" }
+  );
+  const config = data.config || {};
+  const used = asNumber(config.creditUsagePercent);
+  if (used === void 0) throw new QuotaError("quota.error.empty", [PROVIDER_NAMES.grok]);
+  const period = config.currentPeriod || {};
+  const start = asTime(period.start);
+  const end = asTime(period.end) ?? asTime(config.billingPeriodEnd);
+  return {
+    id: "grok",
+    kind: "builtin",
+    name: PROVIDER_NAMES.grok,
+    url: PROVIDER_URLS.grok,
+    status: "ok",
+    plan: planName2(config.subscriptionTier || data.subscriptionTier),
+    windows: [
+      {
+        span: start && end && end > start ? end - start : void 0,
+        used: clampPct(used),
+        resetsAt: end
+      }
+    ],
+    hint: { key: PROVIDER_HINTS.grok }
+  };
+}
+
+// src/quota/index.js
+var FETCHERS = {
+  claude: fetchClaude,
+  codex: fetchCodex,
+  gemini: fetchGemini,
+  grok: fetchGrok
+};
+function cursorPlaceholder() {
+  return {
+    id: "cursor",
+    kind: "builtin",
+    name: PROVIDER_NAMES.cursor,
+    url: PROVIDER_URLS.cursor,
+    status: "missing",
+    windows: [],
+    error: { key: "quota.error.cursorLocked" },
+    hint: { key: PROVIDER_HINTS.cursor }
+  };
+}
+function providerError(id, error) {
+  const state2 = errorState(error);
+  return {
+    id,
+    kind: "builtin",
+    name: PROVIDER_NAMES[id],
+    url: PROVIDER_URLS[id],
+    status: state2.missing ? "missing" : "error",
+    windows: [],
+    error: { key: state2.key, args: state2.args },
+    hint: { key: PROVIDER_HINTS[id] }
+  };
+}
+async function loadProvider(id, options = {}) {
+  if (id === "cursor") return cursorPlaceholder();
+  try {
+    return await FETCHERS[id](options);
+  } catch (error) {
+    return providerError(id, error);
+  }
+}
+async function loadAll(options = {}) {
+  return Promise.all(PROVIDER_IDS.map((id) => loadProvider(id, options)));
+}
+function mergeUsage(previous, next) {
+  if (next.status === "ok") return { ...next, updatedAt: Date.now() };
+  const hadData = Boolean(previous && (previous.windows.length || previous.extras && previous.extras.length));
+  if (next.status === "error" && previous && hadData) {
+    return {
+      ...next,
+      windows: previous.windows,
+      extras: previous.extras,
+      plan: previous.plan,
+      updatedAt: previous.updatedAt
+    };
+  }
+  return next;
+}
+
 // src/store.js
-var HOUR2 = 36e5;
-var DAY3 = 864e5;
-var HEAT_TTL = 6 * HOUR2;
+var HOUR3 = 36e5;
+var DAY4 = 864e5;
+var HEAT_TTL = 6 * HOUR3;
+var QUOTA_TTL = 5 * 6e4;
 var inflight = null;
 var heatInflight = null;
+var quotaInflight = null;
 var lastEnv = null;
 function reload(env) {
   if (env !== void 0) lastEnv = env;
@@ -1170,6 +2071,32 @@ function reload(env) {
 function view() {
   if (!state.view) rebuild();
   return state.view;
+}
+function rebuildView() {
+  rebuild();
+}
+function reloadQuota(force = false) {
+  if (quotaInflight) return quotaInflight;
+  if (!force && state.quotaAt && Date.now() - state.quotaAt < QUOTA_TTL) return Promise.resolve();
+  state.quotaStatus = "loading";
+  rebuild();
+  invalidate();
+  quotaInflight = (async () => {
+    const inputs = state.inputs || {};
+    try {
+      const next = await loadAll({ claudeCredentials: inputs.claudeCredentials || "" });
+      const previous = new Map(state.quotaItems.map((item) => [item.id, item]));
+      state.quotaItems = next.map((item) => mergeUsage(previous.get(item.id), item));
+      state.quotaStatus = "ready";
+      state.quotaAt = Date.now();
+      recordSamples(state.quotaItems);
+    } finally {
+      quotaInflight = null;
+      rebuild();
+      invalidate();
+    }
+  })();
+  return quotaInflight;
 }
 async function fetchAll(env, range) {
   const tz = timeZone();
@@ -1218,7 +2145,7 @@ async function loadHeat(env) {
     try {
       const tz = timeZone();
       const now = Date.now();
-      state.heatUsage = await fetchUsageWindow(env, now - HEAT_DAYS * DAY3, now, tz);
+      state.heatUsage = await fetchUsageWindow(env, now - HEAT_DAYS * DAY4, now, tz);
       state.heatAt = now;
       rebuild();
       invalidate();
@@ -1242,6 +2169,9 @@ bindEffects({
   },
   loadHeat() {
     void loadHeat(lastEnv);
+  },
+  loadQuota(force) {
+    void reloadQuota(force);
   }
 });
 var cached = readCache(state.range);
@@ -1293,10 +2223,10 @@ function crossing(key, limit, value) {
   }
   return changed;
 }
-function notify(tag, subtitle, body, { range = null, activity = false } = {}) {
+function notify(tag, subtitle, body2, { range = null, activity = false } = {}) {
   if (supported) {
     try {
-      const note = new Notification(t("alert.title"), { subtitle, body, tag, group: GROUP });
+      const note = new Notification(t("alert.title"), { subtitle, body: body2, tag, group: GROUP });
       note.onclick = () => openAlert({ range });
     } catch {
     }
@@ -1355,12 +2285,6 @@ var LINKS = {
   web: "https://vibefriends.com/usage",
   rank: "https://vibefriends.com/usage/rank"
 };
-var METRICS = {
-  cost: "metric.cost",
-  tokens: "metric.tokens",
-  active: "metric.active"
-};
-var metricId = () => METRICS[state.bigMetric] ? state.bigMetric : "cost";
 var rangeLabel = (id) => t(`range.${id}`);
 function customLabel(custom) {
   const mmdd = (date) => {
@@ -1535,6 +2459,23 @@ var C = {
   // 描边
   ink14: alpha(INK2, 14),
   // 零线
+  ink70: alpha(INK2, 70),
+  // 配额卡的「预计」刻度（设计规格：text 70%）
+  // 订阅配额卡专用（设计规格 §4 的 token，本仓 C.* 里原本没有）：
+  // 琥珀 = 超前（brisk），红 = 快用完/错误，与 C.red 同色；井/面是圆按钮的底色。
+  amber: "#E7B369",
+  quotaWell: "#121518",
+  // 圆按钮井底 r15
+  quotaFaceTopOn: "#7C858E",
+  // 选中态面渐变上端
+  quotaFaceBottomOn: "#4F565E",
+  quotaFaceTopOff: "#272B30",
+  // 未选中面渐变（hover 用 #31363C→#25292D 未实现）
+  quotaFaceBottomOff: "#1C1F23",
+  quotaDot: "#1D2025",
+  // 「注意点」白点的底
+  quotaDotOn: "#D8D5CF",
+  // 「注意点」白点（新版是白点，不是琥珀）
   red: "#E8796C",
   // 同步出错
   // 分布卡排名色：按位置给（第 4 名起用 26% 灰），只用于色块与环刻度，绝不用于文字。
@@ -1565,8 +2506,28 @@ var L = {
   ringSize: 88,
   ringTop: 4,
   // 环距内容顶
-  ringToRows: 12
+  ringToRows: 12,
   // 环 → 列表
+  // 概览行（新版面板 ModernPanelChrome.swift:75-140）+ 订阅配额卡
+  overviewHeight: 34,
+  // 行高（灯 + 30pt 圆按钮 + 齿轮）
+  overviewGap: 12,
+  // 行下边距
+  quotaButton: 30,
+  // 圆按钮边长
+  quotaButtonGap: 6,
+  // 按钮间距
+  quotaBodyHeight: 148,
+  // 卡 body 固定高（与近期消耗卡同高，内容超了走 Scroll）
+  quotaRingSize: 112,
+  // 规格 148 在 flyout 里偏大，按 §6 允许的 104–112 压缩
+  quotaRowPitch: 42.5,
+  // 概览行 pitch（≥4 行时 38.5，这里统一 42.5）
+  quotaBarWidth: 242,
+  // 概览条宽（右列 304 = 242 + 评论 50 + 12）
+  quotaCommentWidth: 50,
+  quotaWinRowHeight: 31
+  // 单品态额度行高
 };
 L.textInset = L.cardInset + L.cardPadding;
 L.headerHeight = 12 + L.titleRowHeight + 8;
@@ -1574,7 +2535,9 @@ L.footerHeight = 10 + 18 + 10;
 L.cardWidth = L.panelWidth - L.cardInset * 2;
 L.cardContentWidth = L.cardWidth - L.cardPadding * 2;
 L.cardHeight = L.cardPadding * 2 + L.titleRowHeight + L.cardSpacing + L.cardBodyHeight;
-L.panelHeight = L.headerHeight + L.headerGap + L.cardHeight + L.footerHeight;
+L.overviewHeight_total = L.overviewHeight + L.overviewGap;
+L.quotaCardHeight = L.cardPadding * 2 + L.titleRowHeight + L.cardSpacing + L.quotaBodyHeight;
+L.panelHeight = L.headerHeight + L.headerGap + L.overviewHeight_total + L.quotaCardHeight + L.cardSpacing + L.cardHeight + L.footerHeight;
 L.distCardWidth = (L.cardWidth - L.cardSpacing) / 2;
 L.distCardHeight = L.cardPadding * 2 + L.titleRowHeight + L.cardSpacing + L.distBodyHeight;
 L.distRowInner = L.distCardWidth - L.cardPadding * 2;
@@ -1588,7 +2551,17 @@ var GLYPH = {
   sync: glyph("M4 2.6v6.8M1.7 5 4 2.6 6.3 5M8 9.4V2.6M5.7 7 8 9.4l2.3-2.4", 1.4),
   share: glyph("M6 1.5v5.4M4.1 3.2 6 1.3l1.9 1.9M2.4 5.6H1.7v4.9h8.6V5.6h-.7", 1.2),
   alert: glyph("M6 1.4a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 0 0 0-9.2M6 3.6v2.9M6 8.3v.15", 1.2),
-  dot: glyph("M6 6v.01", 2)
+  dot: glyph("M6 6v.01", 2),
+  // 齿轮：中心小圆 + 8 条短射线（同一 path 的多个子路径，12×12 画框下够辨识）
+  gear: glyph(
+    "M6 4.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M6 1.3v1.3M6 9.4v1.3M1.3 6h1.3M9.4 6h1.3M2.7 2.7l.9.9M8.4 8.4l.9.9M9.3 2.7l-.9.9M3.6 8.4l-.9.9",
+    1.1
+  )
+};
+var SvgIcon = ({ svg, size = 12, color = C.text, tw = "" }) => {
+  const props = { svg, fontSize: size, textColor: color };
+  if (tw) props.tw = tw;
+  return { type: "Icon", props };
 };
 var TX = ({ t: t2, size = 13, color = C.text, mono = false, weight, tracking, hover, tw = "", ...rest }) => {
   const props = {
@@ -1947,7 +2920,7 @@ function DistributionCard(v, dim) {
   let phase = "figures";
   if (!v.hasData) phase = v.status === "loading" ? "loading" : "unavailable";
   else if (!list.length || !(total > 0)) phase = "empty";
-  const body = phase === "figures" ? rows.map(
+  const body2 = phase === "figures" ? rows.map(
     (row) => MetricRow({
       label: row.rest ? restLabel(row) : row.label,
       value: fmtValue(row.value, metric),
@@ -1963,7 +2936,7 @@ function DistributionCard(v, dim) {
       h(
         "Column",
         { height: L.distBodyHeight, gap: L.ringToRows, tw: v.faded ? "opacity-[0.38]" : "" },
-        [ringBlock(dim, phase, rows, total, metric), h("Column", { gap: 0 }, body)]
+        [ringBlock(dim, phase, rows, total, metric), h("Column", { gap: 0 }, body2)]
       )
     ])
   });
@@ -2137,8 +3110,8 @@ function subView(v, group) {
   const list = Array.isArray(options[group.key]) ? options[group.key] : [];
   const selected = Array.isArray(filters[group.key]) ? filters[group.key] : [];
   const rows = list.length ? list.map((option) => optionRow(group.key, option, selected.indexOf(option.id) >= 0)) : [emptyRow()];
-  const body = rows.length > LIST_ROWS ? [{ type: "Scroll", props: { maxHeight: LIST_MAX_H, scrollbars: false }, children: rows }] : rows;
-  return body;
+  const body2 = rows.length > LIST_ROWS ? [{ type: "Scroll", props: { maxHeight: LIST_MAX_H, scrollbars: false }, children: rows }] : rows;
+  return body2;
 }
 function dateRow(label, value, onChange) {
   return h("Row", { height: ROW_H, gap: ROW_GAP, alignItems: "center", tw: `px-[${ROW_INSET}px]` }, [
@@ -2341,7 +3314,7 @@ function BigNumber(v, { loading, dim }) {
       h("Box", { width: 108, height: 32, radius: 6, marginBottom: 5, tw: `bg-[${C.placeholder}]` })
     ]);
   }
-  const big = v[metricId()] && v[metricId()].big || null;
+  const big = v.cost && v.cost.big || null;
   const cSymbol = dim ? C.empty : C.tertiary;
   const cInt = dim ? C.empty : C.text;
   const cFrac = dim ? C.empty : C.secondary;
@@ -2370,7 +3343,7 @@ function BigNumber(v, { loading, dim }) {
       })
     );
   }
-  return h("Row", { height: 44, alignItems: "end", onClick: cycleBigMetric }, parts2);
+  return h("Row", { height: 44, alignItems: "end" }, parts2);
 }
 function StatRow({ label, value, loading, dim, blockWidth }) {
   const labelCell = TX({ t: label, size: 11, color: C.secondary, tw: "min-w-[36px]" });
@@ -2378,11 +3351,10 @@ function StatRow({ label, value, loading, dim, blockWidth }) {
   return h("Row", { height: 18, gap: 10, alignItems: "center" }, [labelCell, valueCell]);
 }
 function MetricLabel(v, { loading }) {
-  const compare = !loading && metricId() === "cost" ? v.compare : null;
+  const compare = !loading ? v.compare : null;
   const color = compare && compare.direction === "up" ? C.red : C.secondary;
-  const label = t(METRICS[metricId()]);
   return h("Row", { height: 18, gap: 8, alignItems: "center" }, [
-    TX({ t: label, size: 11, color: C.secondary }),
+    TX({ t: t("metric.cost"), size: 11, color: C.secondary }),
     compare && compare.text ? TX({ t: compare.text, size: 11, color }) : null
   ]);
 }
@@ -2872,6 +3844,486 @@ function Header() {
   );
 }
 
+// src/ui/quota-brand.js
+var wrap = (d) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="${d}"/></svg>`;
+var MARKS = {
+  claude: wrap("M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"),
+  codex: wrap("M22.4 9.8C23 8.2 22.8 6.4 21.9 4.9 20.6 2.6 17.9 1.5 15.3 2 13.8 .4 11.6-.3 9.5 .1 7.3 .6 5.6 2.1 4.9 4.2 3.2 4.5 1.7 5.6 .8 7.1-.5 9.3-.2 12.2 1.6 14.2 1 15.8 1.2 17.6 2.1 19.1 3.4 21.3 6.1 22.5 8.7 21.9 9.9 23.2 11.5 24 13.3 24 15.9 24 18.3 22.3 19.1 19.8 20.8 19.4 22.3 18.4 23.2 16.9 24.5 14.6 24.2 11.7 22.4 9.8L22.4 9.8ZM13.3 22.4C12.2 22.4 11.2 22 10.4 21.3L10.5 21.3 15.3 18.5C15.6 18.4 15.7 18.1 15.7 17.8L15.7 11.1 17.8 12.3L17.8 17.9C17.8 20.4 15.8 22.4 13.3 22.4ZM3.5 18.3C2.9 17.4 2.8 16.3 2.9 15.3L3.1 15.3 7.9 18.1C8.2 18.2 8.5 18.2 8.7 18.1L14.6 14.7 14.6 17.1L9.7 19.9C7.5 21.2 4.7 20.4 3.5 18.3ZM2.2 7.9C2.7 7 3.6 6.3 4.6 5.9L4.6 11.6C4.6 11.9 4.8 12.1 5 12.3L10.9 15.6 8.8 16.8L3.9 14C1.7 12.7 1 10 2.2 7.9L2.2 7.9ZM19 11.7L13.1 8.3 15.2 7.2L20.1 10C21.7 10.8 22.5 12.5 22.4 14.2 22.2 16 21.1 17.5 19.4 18.1L19.4 12.4C19.4 12.1 19.3 11.9 19 11.7ZM21.1 8.7L20.9 8.6 16.1 5.9C15.8 5.7 15.5 5.7 15.3 5.9L9.4 9.2 9.4 6.9C9.4 6.9 9.4 6.8 9.4 6.8L14.3 4C15.8 3.2 17.7 3.3 19.2 4.3 20.6 5.2 21.4 7 21.1 8.7L21.1 8.7ZM8.3 12.8L6.2 11.7C6.2 11.7 6.2 11.6 6.2 11.6L6.2 6.1C6.2 4.3 7.2 2.7 8.8 2 10.4 1.3 12.3 1.5 13.6 2.6L13.5 2.7 8.7 5.4C8.4 5.6 8.3 5.8 8.3 6.1L8.3 12.8ZM9.4 10.5L12 9 14.6 10.5 14.6 13.5 12 15 9.4 13.5 9.4 10.5Z"),
+  gemini: wrap("M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"),
+  grok: wrap("M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"),
+  // Cursor：一个指向右下的指针轮廓，示意「本机登录被加密、需网页查看」
+  cursor: wrap("M5 3.2 20.4 12 5 20.8V3.2Z")
+};
+
+// src/ui/quota-gauge.js
+var r23 = (n) => Math.round(n * 100) / 100;
+var clamp01 = (n) => Math.max(0, Math.min(1, Number.isFinite(n) ? n : 0));
+function tickColor(progress, tone) {
+  const t2 = clamp01(progress);
+  if (tone === "warning") return withAlpha(C.amber, 0.62 + 0.38 * t2);
+  if (tone === "danger") return withAlpha(C.red, 0.62 + 0.38 * t2);
+  return inkAlpha(0.45 + 0.45 * t2);
+}
+function solidColor(tone) {
+  if (tone === "warning") return withAlpha(C.amber, 1);
+  if (tone === "danger") return withAlpha(C.red, 1);
+  return inkAlpha(0.95);
+}
+function withAlpha(hex, alpha2) {
+  const value = Math.round(clamp01(alpha2) * 255).toString(16).padStart(2, "0").toUpperCase();
+  return `${hex}${value}`;
+}
+function arcPath2(cx, cy, radius, fromRad, toRad) {
+  const steps = Math.max(2, Math.ceil(Math.abs(toRad - fromRad) / (Math.PI / 90)));
+  const path = [];
+  for (let i = 0; i <= steps; i += 1) {
+    const angle = fromRad + (toRad - fromRad) * i / steps;
+    path.push([i === 0 ? "M" : "L", r23(cx + Math.sin(angle) * radius), r23(cy - Math.cos(angle) * radius)]);
+  }
+  return path;
+}
+var pointOn = (cx, cy, radius, angle) => [r23(cx + Math.sin(angle) * radius), r23(cy - Math.cos(angle) * radius)];
+var BAR = {
+  width: L.quotaBarWidth,
+  height: 16,
+  ticks: 61,
+  tickWidth: 1.5,
+  tickHeight: 5,
+  tickY: 5,
+  trackY: 12,
+  trackHeight: 2.5
+};
+function barCommands({ used, atReset, tone }) {
+  const commands2 = [];
+  const lit = clamp01(used / 100);
+  const step = (BAR.width - BAR.tickWidth) / (BAR.ticks - 1);
+  for (let i = 0; i < BAR.ticks; i += 1) {
+    const progress = i / (BAR.ticks - 1);
+    commands2.push({
+      op: "rect",
+      rect: { x: r23(i * step), y: BAR.tickY, width: BAR.tickWidth, height: BAR.tickHeight },
+      color: progress <= lit ? tickColor(progress, tone) : inkAlpha(0.13)
+    });
+  }
+  commands2.push({
+    op: "rect",
+    rect: { x: 0, y: BAR.trackY, width: BAR.width, height: BAR.trackHeight },
+    color: inkAlpha(0.11)
+  });
+  if (lit > 0) {
+    commands2.push({
+      op: "rect",
+      rect: { x: 0, y: BAR.trackY, width: r23(BAR.width * lit), height: BAR.trackHeight },
+      color: solidColor(tone)
+    });
+  }
+  if (Number.isFinite(atReset)) {
+    const x = r23(Math.max(2.5, Math.min(BAR.width - 2.5, BAR.width * clamp01(atReset / 100) || 0)));
+    commands2.push({
+      op: "path",
+      path: [
+        ["M", r23(x - 2.5), 0],
+        ["L", r23(x + 2.5), 0],
+        ["L", x, 4],
+        ["Z"]
+      ],
+      width: 0,
+      color: C.ink70
+    });
+  }
+  return commands2;
+}
+var RING2 = L.quotaRingSize;
+var CENTER2 = RING2 / 2;
+var TICKS = 72;
+var TICK_IN = 46;
+var TICK_OUT = 50.5;
+var TICK_WIDTH = 1.15;
+var ARC_RADIUS = 42;
+var ARC_WIDTH = 4.5;
+var FORECAST_IN = 38.6;
+var FORECAST_OUT = 43.1;
+var TRIANGLE_IN = 56;
+var TRIANGLE_OUT = 53;
+function ringCommands2({ used, atReset, tone }) {
+  const commands2 = [];
+  const lit = clamp01(used / 100);
+  for (let i = 0; i < TICKS; i += 1) {
+    const progress = i / TICKS;
+    const angle = progress * Math.PI * 2;
+    const [x1, y1] = pointOn(CENTER2, CENTER2, TICK_IN, angle);
+    const [x2, y2] = pointOn(CENTER2, CENTER2, TICK_OUT, angle);
+    commands2.push({
+      op: "line",
+      x: x1,
+      y: y1,
+      x2,
+      y2,
+      width: TICK_WIDTH,
+      color: progress <= lit ? tickColor(progress, tone) : inkAlpha(0.13)
+    });
+  }
+  commands2.push({ op: "path", path: arcPath2(CENTER2, CENTER2, ARC_RADIUS, -1e-4, Math.PI * 2 - 1e-4), width: ARC_WIDTH, color: inkAlpha(0.09) });
+  if (lit > 0) {
+    commands2.push({
+      op: "path",
+      path: arcPath2(CENTER2, CENTER2, ARC_RADIUS, -1e-4, Math.PI * 2 * lit),
+      width: ARC_WIDTH,
+      color: solidColor(tone)
+    });
+  }
+  if (Number.isFinite(atReset)) {
+    const angle = clamp01(atReset / 100) * Math.PI * 2;
+    const [ix1, iy1] = pointOn(CENTER2, CENTER2, FORECAST_IN, angle);
+    const [ix2, iy2] = pointOn(CENTER2, CENTER2, FORECAST_OUT, angle);
+    commands2.push({ op: "line", x: ix1, y: iy1, x2: ix2, y2: iy2, width: TICK_WIDTH, color: C.ink70 });
+    const [t1x, t1y] = pointOn(CENTER2, CENTER2, TRIANGLE_IN, angle);
+    const left = angle - 0.055;
+    const right = angle + 0.055;
+    const [l1x, l1y] = pointOn(CENTER2, CENTER2, TRIANGLE_OUT, left);
+    const [l2x, l2y] = pointOn(CENTER2, CENTER2, TRIANGLE_OUT, right);
+    commands2.push({
+      op: "path",
+      path: [
+        ["M", l1x, l1y],
+        ["L", l2x, l2y],
+        ["L", t1x, t1y],
+        ["Z"]
+      ],
+      width: 0,
+      color: C.ink70
+    });
+  }
+  return commands2;
+}
+var BUTTON = L.quotaButton;
+var ARC_R = 13.25;
+function buttonCommands({ arc, selected }) {
+  const commands2 = [
+    { op: "path", path: arcPath2(BUTTON / 2, BUTTON / 2, ARC_R, -1e-4, Math.PI * 2 - 1e-4), width: 2, color: inkAlpha(0.13) }
+  ];
+  const lit = clamp01((arc || 0) / 100);
+  if (lit > 0) {
+    commands2.push({
+      op: "path",
+      path: arcPath2(BUTTON / 2, BUTTON / 2, ARC_R, -1e-4, Math.PI * 2 * lit),
+      width: 2,
+      // 选中态 ink 0.58→1.0，未选中压暗（规格 §1）
+      color: inkAlpha(selected ? 0.58 + 0.42 * lit : 0.3 + 0.24 * lit)
+    });
+  }
+  return commands2;
+}
+
+// src/ui/quota-card.js
+var RIGHT_WIDTH = L.cardContentWidth - L.leadingColumnWidth;
+var toneColor = (tone) => tone === "danger" ? C.red : tone === "warning" ? C.amber : C.secondary;
+function cardActions(quota) {
+  if (quota.hasError) {
+    return h(
+      "Row",
+      {
+        key: "quota-retry",
+        height: 22,
+        gap: 4,
+        alignItems: "center",
+        tw: `rounded-full px-2 bg-[${C.chip}]`,
+        onClick: () => retryQuota()
+      },
+      [
+        ICO({ name: "alert", size: 11, color: C.red }),
+        TX({
+          t: t("quota.retry"),
+          size: 11,
+          weight: "medium",
+          color: C.text,
+          tooltip: quota.error && quota.error.message ? [quota.error.message.title, quota.error.message.reason].filter(Boolean).join(" \xB7 ") : ""
+        })
+      ]
+    );
+  }
+  return h(
+    "Row",
+    {
+      key: "quota-refresh",
+      width: 20,
+      height: 20,
+      tw: "items-center justify-center",
+      onClick: () => retryQuota()
+    },
+    [ICO({ name: "sync", size: 12, color: C.secondary })]
+  );
+}
+function overviewLeft(quota) {
+  const counts = quota.counts || { total: 0, attention: 0, urgent: 0, brisk: 0 };
+  const shown = counts.total > 0;
+  const big = shown ? [
+    TX({ t: String(counts.attention), size: 44, mono: true, weight: "light", tracking: -2.64, tw: "leading-none" }),
+    TX({ t: `/${counts.total}`, size: 22, mono: true, weight: "light", color: C.secondary, tw: "leading-none mb-[7px] ml-[1px]" })
+  ] : [TX({ t: "\u2014", size: 44, weight: "light", color: C.empty, tw: "leading-none" })];
+  return h("Column", { width: L.leadingColumnWidth, height: L.quotaBodyHeight, gap: 0 }, [
+    h("Row", { height: 44, alignItems: "end" }, big),
+    h("Row", { height: 18, alignItems: "center" }, [
+      TX({ t: shown ? t("quota.attention") : t("quota.empty"), size: 11, color: C.secondary })
+    ]),
+    { type: "Spacer" },
+    h("Row", { height: 18, gap: 10, alignItems: "center" }, [
+      TX({ t: t("quota.fast"), size: 11, color: C.secondary, tw: "min-w-[36px]" }),
+      TX({ t: String(counts.urgent), size: 13, mono: true, weight: "medium", color: counts.urgent > 0 ? C.red : C.secondary })
+    ]),
+    h("Row", { height: 18, gap: 10, alignItems: "center" }, [
+      TX({ t: t("quota.brisk"), size: 11, color: C.secondary, tw: "min-w-[36px]" }),
+      TX({ t: String(counts.brisk), size: 13, mono: true, weight: "medium", color: counts.brisk > 0 ? C.amber : C.secondary })
+    ])
+  ]);
+}
+function percentChip(chip, key) {
+  return h(
+    "Row",
+    { key, height: 16, gap: 3, alignItems: "center", tw: `rounded-full px-[6px] bg-[${C.chip}]` },
+    [
+      TX({ t: chip.label, size: 11, mono: true, color: C.secondary }),
+      TX({ t: chip.pct, size: 11, mono: true, color: C.text })
+    ]
+  );
+}
+function barRow(item, quota) {
+  const primary = item.primary;
+  const used = quota.mode === "remaining" ? primary.remaining : primary.used;
+  const atReset = primary.trendable ? quota.mode === "remaining" ? 100 - primary.atReset : primary.atReset : void 0;
+  return h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[3.5px]" }, [
+    {
+      type: "Canvas",
+      key: `quota-bar-${item.id}`,
+      props: {
+        width: BAR.width,
+        height: BAR.height,
+        commands: barCommands({ used, atReset, tone: primary.comment.tone })
+      }
+    },
+    h("Box", { width: 12 }),
+    TX({
+      t: primary.comment.text,
+      size: 11,
+      color: toneColor(primary.comment.tone),
+      tw: `w-[${L.quotaCommentWidth}px] text-right`
+    })
+  ]);
+}
+function messageRow(item) {
+  const message = item.message || {};
+  return h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[3.5px]" }, [
+    TX({
+      t: message.title || "",
+      size: 11,
+      color: message.kind === "error" ? C.red : C.secondary,
+      tooltip: [message.title, message.reason, message.hint].filter(Boolean).join(" \xB7 "),
+      tw: `w-[${RIGHT_WIDTH}px]`
+    })
+  ]);
+}
+function productRow(item, quota) {
+  const chips = (item.chips || []).map((chip, index) => percentChip(chip, `${item.id}-chip-${index}`));
+  const nameLine = h("Row", { height: 18, alignItems: "center", tw: "mt-[1.5px]" }, [
+    SvgIcon({ svg: MARKS[item.id] || MARKS.cursor, size: 13, color: C.text, tw: "mr-[7px]" }),
+    TX({ t: item.name, size: 13, weight: "semibold", tracking: -0.13 }),
+    item.plan ? TX({ t: item.plan, size: 11, color: C.secondary, tw: "pl-[7px]" }) : null,
+    { type: "Spacer" },
+    h("Row", { gap: 4, alignItems: "center" }, chips)
+  ]);
+  const hasBar = Boolean(item.primary);
+  return h(
+    "Column",
+    {
+      key: `quota-row-${item.id}`,
+      height: L.quotaRowPitch,
+      gap: 0,
+      tw: "shrink-0",
+      onClick: () => selectQuota(item.id)
+    },
+    [nameLine, hasBar ? barRow(item, quota) : messageRow(item)]
+  );
+}
+function overviewBody(quota) {
+  const rows = (quota.items || []).map((item) => productRow(item, quota));
+  return h("Row", { height: L.quotaBodyHeight }, [
+    overviewLeft(quota),
+    h("Scroll", { width: RIGHT_WIDTH, height: L.quotaBodyHeight }, h("Column", { gap: 0 }, rows))
+  ]);
+}
+function ringBlock2(item, quota) {
+  const primary = item.primary;
+  const used = quota.mode === "remaining" ? primary.remaining : primary.used;
+  const atReset = primary.trendable ? quota.mode === "remaining" ? 100 - primary.atReset : primary.atReset : void 0;
+  const size = L.quotaRingSize;
+  const caption = `${primary.label} ${t(quota.mode === "remaining" ? "quota.left" : "quota.used")}`;
+  return h("Box", { width: size, height: size, tw: `relative ml-[-4px] mt-[${Math.round((L.quotaBodyHeight - size) / 2)}px]` }, [
+    {
+      type: "Canvas",
+      key: `quota-ring-${item.id}`,
+      props: { width: size, height: size, commands: ringCommands2({ used, atReset, tone: primary.comment.tone }) }
+    },
+    h("Column", { tw: "absolute inset-0 items-center justify-center", gap: 2 }, [
+      h("Row", { height: 44, alignItems: "end" }, [
+        TX({ t: primary.valueText, size: 44, mono: true, weight: "light", tracking: -2.64, tw: "leading-none" }),
+        TX({ t: "%", size: 22, mono: true, weight: "light", color: C.secondary, tw: "leading-none mb-[7px]" })
+      ]),
+      h("Row", { height: 14, gap: 4, alignItems: "center" }, [
+        TX({ t: caption, size: 11, mono: true, color: C.secondary, tracking: 1.1, tw: "leading-none" })
+      ])
+    ])
+  ]);
+}
+function resetBlock(view2) {
+  if (!view2.reset) return null;
+  return h("Row", { gap: 3, alignItems: "center" }, [
+    ICO({ name: "sync", size: 9, color: C.tertiary }),
+    TX({ t: view2.reset.text, size: 11, mono: true, color: C.tertiary })
+  ]);
+}
+function windowRow(view2, index) {
+  const children = [
+    h("Row", { height: 30, gap: 8, alignItems: "center" }, [
+      TX({ t: view2.label, size: 11, mono: true, color: C.secondary, tw: "min-w-[36px]" }),
+      TX({ t: `${view2.valueText}%`, size: 13, mono: true, weight: "medium", tw: "w-[52px]" }),
+      TX({ t: view2.forecast, size: 11, color: toneColor(view2.comment.tone) }),
+      { type: "Spacer" },
+      resetBlock(view2)
+    ])
+  ];
+  if (index > 0) children.unshift({ type: "Box", props: { height: 1, tw: `bg-[${C.menuLine}]` } });
+  return h("Column", { key: view2.key, height: L.quotaWinRowHeight, gap: 0, tw: "shrink-0" }, children);
+}
+function singleBody(item, quota) {
+  const rows = (item.windows || []).map((view2, index) => windowRow(view2, index));
+  return h("Row", { height: L.quotaBodyHeight }, [
+    h("Box", { width: L.leadingColumnWidth, height: L.quotaBodyHeight }, [ringBlock2(item, quota)]),
+    h("Scroll", { width: RIGHT_WIDTH, height: L.quotaBodyHeight }, h("Column", { gap: 0 }, rows))
+  ]);
+}
+function body(quota) {
+  const selected = (quota.items || []).find((item) => item.id === quota.selected);
+  if (!selected) return overviewBody(quota);
+  if (selected.status !== "ok" || !selected.primary) {
+    const message = selected.message || {};
+    return h("Row", { height: L.quotaBodyHeight }, [
+      h("Row", { width: L.leadingColumnWidth, height: L.quotaBodyHeight, tw: "items-center justify-center" }, [
+        TX({
+          t: message.title || "",
+          size: 13,
+          color: message.kind === "error" ? C.red : C.secondary,
+          tw: "text-center whitespace-normal"
+        })
+      ]),
+      h("Column", { width: RIGHT_WIDTH, height: L.quotaBodyHeight, gap: 0 }, [
+        message.hint ? TX({ t: message.hint, size: 11, color: C.secondary, tw: "whitespace-normal" }) : null
+      ])
+    ]);
+  }
+  return singleBody(selected, quota);
+}
+function QuotaCard(quota) {
+  return Card({
+    children: h("Column", { gap: L.cardSpacing }, [
+      CardTitle({ title: t("quota.title"), children: cardActions(quota) }),
+      body(quota)
+    ])
+  });
+}
+
+// src/ui/quota-row.js
+function face(selected) {
+  return h("Box", {
+    width: 21,
+    height: 21,
+    radius: 11,
+    tw: "absolute left-[4.5px] top-[4.5px]",
+    linearGradient: {
+      from: selected ? C.quotaFaceTopOn : C.quotaFaceTopOff,
+      to: selected ? C.quotaFaceBottomOn : C.quotaFaceBottomOff,
+      angle: 180
+    }
+  });
+}
+function productButton(item) {
+  const selected = !!item.selected;
+  const layers = [
+    { type: "Canvas", key: `quota-arc-${item.id}`, props: { width: L.quotaButton, height: L.quotaButton, commands: buttonCommands({ arc: item.arc, selected }) } },
+    face(selected),
+    Center("", SvgIcon({ svg: MARKS[item.id] || MARKS.cursor, size: 13, color: selected ? "#FFFFFF" : C.text }))
+  ];
+  if (item.full) {
+    layers.push(Abs("left-[13.5px] top-[1.5px] w-[3px] h-[3px] rounded-full", null, { background: C.red }));
+  }
+  if (item.whiteDot) {
+    layers.push(
+      Abs("left-[21.5px] top-[-0.5px] w-[9px] h-[9px] rounded-full items-center justify-center", null, {
+        background: C.quotaDot
+      }),
+      Abs("left-[23.5px] top-[1.5px] w-[5px] h-[5px] rounded-full", null, { background: C.quotaDotOn })
+    );
+  }
+  return h(
+    "Box",
+    {
+      key: item.id,
+      width: L.quotaButton,
+      height: L.quotaButton,
+      radius: 15,
+      tw: `relative items-center justify-center bg-[${C.quotaWell}]`,
+      onClick: () => selectQuota(item.id)
+    },
+    layers
+  );
+}
+function overviewLamp(active) {
+  return h("Row", { height: 16, gap: 6, alignItems: "center", onClick: () => selectQuota(null) }, [
+    h("Box", { width: 22, height: 11, radius: 6, tw: `relative bg-[${C.quotaWell}]` }, [
+      Abs("left-[4px] top-[3.5px] w-[4px] h-[4px] rounded-full", null, {
+        background: active ? C.text : C.menuLine
+      }),
+      Abs("left-[12px] top-[3.5px] w-[4px] h-[4px] rounded-full", null, {
+        background: active ? C.secondary : C.menuLine
+      })
+    ]),
+    TX({ t: t("quota.overview"), size: 13, color: active ? C.text : C.secondary, hover: C.text })
+  ]);
+}
+function gearButton() {
+  return h(
+    "Row",
+    {
+      key: "quota-settings",
+      width: 14,
+      height: 14,
+      tw: "items-center justify-center",
+      onClick: () => openInputsSettings()
+    },
+    [ICO({ name: "gear", size: 13, color: C.secondary })]
+  );
+}
+function QuotaRow(quota) {
+  const items = quota && quota.items || [];
+  return h(
+    "Row",
+    {
+      height: L.overviewHeight,
+      alignItems: "center",
+      paddingX: L.textInset,
+      tw: `mb-[${L.overviewGap}px]`
+    },
+    [
+      overviewLamp(!quota || !quota.selected),
+      h("Box", { width: 12 }),
+      { type: "Box", props: { width: 1, height: 16, tw: `bg-[${C.menuLine}]` } },
+      h("Box", { width: 12 }),
+      h("Row", { height: L.quotaButton, gap: L.quotaButtonGap, alignItems: "center" }, items.map(productButton)),
+      { type: "Spacer" },
+      gearButton()
+    ]
+  );
+}
+
 // src/ui/panel.js
 var EXPANDED_HEIGHT = DETAILS_HEIGHT + L.cardSpacing + HEATMAP_HEIGHT;
 function FilterButton(v) {
@@ -2947,8 +4399,11 @@ function panel(env) {
     },
     children: [
       Header(),
+      // 概览行自带左右 28 与下边距 12，所以不放进卡片列的 paddingX
+      QuotaRow(v.quota),
       // 卡片与展开区同属 paddingX 12 的列：标题下 4pt 空白 + 卡片间距 8
       h("Column", { paddingX: L.cardInset, paddingTop: L.headerGap, gap: L.cardSpacing }, [
+        QuotaCard(v.quota),
         RecentUsageCard(v),
         expanded2 ? Details(v) : null,
         expanded2 ? Heatmap(v) : null
@@ -3159,14 +4614,17 @@ var actions = {
   saveCard: () => saveCard()
 };
 var readInputs = (env) => {
-  if (env && env.inputs) state.inputs = env.inputs;
+  if (!env || !env.inputs) return;
+  const previous = state.inputs;
+  state.inputs = env.inputs;
+  if (previous && Boolean(previous.quotaRemaining) !== Boolean(env.inputs.quotaRemaining)) rebuildView();
 };
 var main_default = {
   async scheduled(env) {
     setLang(await appLocale());
     readInputs(env);
     await Promise.all([trayContentSupported(), notchSupported(), detectNotification(), detectSettingsOpen()]);
-    await reload(env);
+    await Promise.all([reload(env), reloadQuota()]);
     syncAlerts();
   },
   render(env) {
@@ -3192,6 +4650,7 @@ var main_default = {
     }
     if (name === "lifecycle" && payload && payload.type === "expand") {
       if (!state.lastLoadedAt || Date.now() - state.lastLoadedAt > 6e4) reload();
+      void reloadQuota();
     }
   }
 };

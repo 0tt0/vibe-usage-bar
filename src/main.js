@@ -5,7 +5,7 @@
 import { detectNotification, handleNotificationClick, syncAlerts } from "./alerts.js";
 import { appLocale, detectSettingsOpen, invalidate } from "./host.js";
 import { setLang } from "./i18n.js";
-import { reload, state, view } from "./store.js";
+import { rebuildView, reload, reloadQuota, state, view } from "./store.js";
 import { notchOutput, notchSupported } from "./ui/notch.js";
 import { panel } from "./ui/panel.js";
 import { widget } from "./ui/widget.js";
@@ -26,8 +26,12 @@ const actions = {
 };
 
 // 可选能力都要在 render 之前探测好：render 是同步的
+// 配额显示口径（已用/剩余）属于 view() 的输入：值变了要重算，否则要等下一次 scheduled。
 const readInputs = env => {
-  if (env && env.inputs) state.inputs = env.inputs;
+  if (!env || !env.inputs) return;
+  const previous = state.inputs;
+  state.inputs = env.inputs;
+  if (previous && Boolean(previous.quotaRemaining) !== Boolean(env.inputs.quotaRemaining)) rebuildView();
 };
 
 export default {
@@ -36,7 +40,8 @@ export default {
     setLang(await appLocale());
     readInputs(env);
     await Promise.all([trayContentSupported(), notchSupported(), detectNotification(), detectSettingsOpen()]);
-    await reload(env);
+    // 配额与用量并行：两者互不依赖，串行会让 15s 预算多出一轮 RTT
+    await Promise.all([reload(env), reloadQuota()]);
     // 告警机只看状态变化：同一轮里连发两条也只会各发一次
     syncAlerts();
   },
@@ -69,6 +74,8 @@ export default {
     // 面板展开时，距上次读取超过 60 秒就补拉一次（与官方面板一致）
     if (name === "lifecycle" && payload && payload.type === "expand") {
       if (!state.lastLoadedAt || Date.now() - state.lastLoadedAt > 60e3) reload();
+      // 配额自带 5 分钟 TTL：这里无条件调，未过期时是空操作
+      void reloadQuota();
     }
   },
 };

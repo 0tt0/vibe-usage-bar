@@ -17,12 +17,21 @@ export class MissingKeyError extends Error {}
 let keyCache = { value: null, at: 0 };
 
 // env 目前用不到：secret 走 $metrix.secret，配置走 $metrix.readFile
+// 单飞：并发请求会在缓存写入前同时进入这里，每次都去 $metrix.readFile 读 config.json；
+// 宿主对每个 Worker 有「16 个待处理文件读取」的预算，读爆之后同一轮的订阅额度读取会直接失败。
+// 所以这里必须把并发压成一次读取。
+let keyInflight = null;
+
 async function resolveKey(env) {
   const now = Date.now();
   if (keyCache.at && now - keyCache.at < KEY_TTL) return keyCache.value;
-  const key = secretValue("apiKey") || (await readConfigKey());
-  keyCache = { value: key, at: now };
-  return key;
+  if (keyInflight) return keyInflight;
+  keyInflight = (async () => {
+    const key = secretValue("apiKey") || (await readConfigKey());
+    keyCache = { value: key, at: Date.now() };
+    return key;
+  })().finally(() => { keyInflight = null; });
+  return keyInflight;
 }
 
 async function readConfigKey() {

@@ -99,6 +99,31 @@ export function secretValue(name) {
   }
 }
 
+// 宿主用户名（$metrix.userName，Worker 启动时的进程用户名）。钥匙串账号候选要用它。
+export function userName() {
+  const metrix = host();
+  if (!metrix) return null;
+  try {
+    return typeof metrix.userName === "string" && metrix.userName ? metrix.userName : null;
+  } catch {
+    return null;
+  }
+}
+
+// 系统凭据存储（macOS 钥匙串）：必须在 <permissions> 里声明同 service/account 的 <credential>。
+// 未声明 / 旧宿主 / 用户拒绝授权都返回 null，调用方据此回落到文件路径或「未登录」。
+export async function readCredentialText(service, account) {
+  const metrix = host();
+  if (!metrix || typeof metrix.readCredential !== "function" || !account) return null;
+  if (!(await canIUse("readCredential"))) return null;
+  try {
+    const value = await metrix.readCredential(service, account);
+    return value ? String(value) : null;
+  } catch {
+    return null;
+  }
+}
+
 // 读不到文件（权限未授予 / 不存在）时返回 null
 export async function readFileText(path) {
   const metrix = host();

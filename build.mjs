@@ -54,7 +54,17 @@ const template = js => `<bar protocol-version="0"
     <network origin="https://esm.sh" />
     <network origin="https://vibefriends.com" />
     <network origin="https://api.iconify.design" />
+    <network origin="https://api.anthropic.com" />
+    <network origin="https://chatgpt.com" />
+    <network origin="https://cloudcode-pa.googleapis.com" />
+    <network origin="https://cli-chat-proxy.grok.com" />
     <file path="~/.vibe-usage/config.json" />
+    <file path="~/.codex/auth.json" />
+    <file path="~/.gemini/oauth_creds.json" />
+    <file path="~/.grok/auth.json" />
+    <file path="~/.claude/.credentials.json" />
+    <file path="{{ inputs.claudeCredentials }}" />
+    <credential service="Claude Code-credentials" account="{{ user.name }}" />
   </permissions>
 
   <inputs>
@@ -85,6 +95,20 @@ const template = js => `<bar protocol-version="0"
            label="API key"
            help="Starts with vbu_. Leave empty to read ~/.vibe-usage/config.json.">
       <locale lang="zh-Hans" label="API Key" help="以 vbu_ 开头。留空则读取本机 ~/.vibe-usage/config.json。" />
+    </input>
+    <input name="claudeCredentials"
+           type="file"
+           default="~/.claude/.credentials.json"
+           label="Claude credentials"
+           help="Only used for the quota card. Leave empty to try the default path, then the macOS keychain.">
+      <locale lang="zh-Hans" label="Claude 凭据" help="只给订阅配额卡用。留空则先读默认路径，再读 macOS 钥匙串。" />
+    </input>
+    <input name="quotaRemaining"
+           type="bool"
+           default="false"
+           label="Quota: show remaining"
+           help="Show the remaining share instead of the used share on the quota card.">
+      <locale lang="zh-Hans" label="配额：显示剩余" help="订阅配额卡里的百分比改显示剩余份额（默认显示已用）。" />
     </input>
   </inputs>
 
@@ -165,6 +189,34 @@ function auditPermissions(barSource) {
   console.log(`permissions 审计：<file> ${/<file\s+path=/.test(barSource) ? "已声明" : "未声明"}（readFile ${needsFile ? "在用" : "未用"}）`);
 }
 
+// 配额数据层的外部依赖：src/quota 里引用的站点与本机文件必须在模板里真的授过权。
+// 两边都核对：声明了但代码里不用（清单过期）也只提示，代码用了却没声明直接失败。
+const QUOTA_ORIGINS = [
+  "https://api.anthropic.com",
+  "https://chatgpt.com",
+  "https://cloudcode-pa.googleapis.com",
+  "https://cli-chat-proxy.grok.com",
+];
+const QUOTA_FILES = ["~/.codex/auth.json", "~/.gemini/oauth_creds.json", "~/.grok/auth.json", "~/.claude/.credentials.json"];
+
+function auditQuotaPermissions(barSource) {
+  const used = sourceFiles("src/quota").map((file) => readFileSync(file, "utf8")).join("\n");
+  const problems = [];
+  for (const origin of QUOTA_ORIGINS) {
+    if (!used.includes(origin)) problems.push(`  - ${origin}：清单里有，但 src/quota 已不引用`);
+    if (!barSource.includes(`<network origin="${origin}"`)) problems.push(`  - ${origin}：src/quota 在用，但模板缺 <network>`);
+  }
+  for (const path of QUOTA_FILES) {
+    if (!used.includes(path)) problems.push(`  - ${path}：清单里有，但 src/quota 已不引用`);
+    if (!barSource.includes(`<file path="${path}"`)) problems.push(`  - ${path}：src/quota 在读，但模板缺 <file>`);
+  }
+  if (!/<credential\s+service="Claude Code-credentials"\s+account="\{\{ user.name \}\}"\s*\/>/.test(barSource)) {
+    problems.push(`  - <credential service="Claude Code-credentials"> 未声明（钥匙串回退会一直失败）`);
+  }
+  if (problems.length) throw new Error(`配额权限审计未通过：\n${problems.join("\n")}`);
+  console.log(`配额权限审计：${QUOTA_ORIGINS.length} 个站点 + ${QUOTA_FILES.length} 个文件 + 1 条钥匙串凭据均已声明`);
+}
+
 function reportApis() {
   const { missing, unused, used } = auditApis();
   if (missing.length) {
@@ -200,6 +252,7 @@ function validate(path) {
   execFileSync(process.execPath, ["--check", file], { stdio: "pipe" });
   reportApis();
   auditPermissions(src);
+  auditQuotaPermissions(src);
   return js;
 }
 

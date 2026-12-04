@@ -1,24 +1,14 @@
 // 面板文案与派生小工具：指标标签、周期标签、自定义区间、筛选计数、同步状态措辞、外链地址。
-// 只读 store 的 state / view，不 import theme —— 小组件（widget.js）也要用同一套文案。
+// 只依赖 i18n 与 view 字段，不 import theme —— 小组件（widget.js）也要用同一套文案。
 // 所有文案经 i18n 的 t() 取，语言在 scheduled 里由宿主 app.locale 决定。
 
 import { t } from "../i18n.js";
-import { state } from "../store.js";
 
 // 外链地址：头部两个入口与右键菜单指向同一处。
 export const LINKS = {
   web: "https://vibefriends.com/usage",
   rank: "https://vibefriends.com/usage/rank",
 };
-
-// 大数字当前指标 → 标签 key（规格 3.3）
-export const METRICS = {
-  cost: "metric.cost",
-  tokens: "metric.tokens",
-  active: "metric.active",
-};
-
-export const metricId = () => (METRICS[state.bigMetric] ? state.bigMetric : "cost");
 
 // 周期 chip / 菜单文案（同一份 key，面板与右键菜单共用）
 export const rangeLabel = (id) => t(`range.${id}`);
