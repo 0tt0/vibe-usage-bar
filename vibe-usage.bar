@@ -1663,6 +1663,7 @@ function readText(value) {
   return typeof value === "string" && value.trim() ? value.trim() : void 0;
 }
 function clampPct(value) {
+  if (!Number.isFinite(value)) return 0;
   return Math.round(Math.max(0, Math.min(100, value)) * 100) / 100;
 }
 function pctOf(used, limit) {
@@ -1670,6 +1671,7 @@ function pctOf(used, limit) {
   return clampPct(used / limit * 100);
 }
 function formatCents(cents) {
+  if (!Number.isFinite(cents)) return "\u2014";
   const dollars = cents / 100;
   return `$${cents % 100 ? dollars.toFixed(2) : dollars.toFixed(0)}`;
 }

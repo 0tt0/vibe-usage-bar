@@ -154,6 +154,7 @@ ofetch 只省掉 `request()` 的 18 行，却让冷启动多 2.5 s，而且默�
 pnpm install
 pnpm build   # src/ → vibe-usage.bar
 pnpm check   # XML、脚本语法、与 src/ 构建一致
+pnpm test    # node --test tests/*.test.js：归一工具、预测、失败合并、四个 provider 的响应解析
 ```
 
 - `pnpm-workspace.yaml` 的 `allowBuilds: esbuild` 是 pnpm 12 的构建脚本授权；`package.json` 里的 `pnpm.onlyBuiltDependencies` 在 pnpm 12 已被忽略（实测打 WARN），不要再往 package.json 里加。

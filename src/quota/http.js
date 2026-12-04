@@ -89,8 +89,9 @@ export function readText(value) {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
 }
 
-/** 保留两位小数，钳在 0–100。 */
+/** 保留两位小数，钳在 0–100。非数值（NaN / 字符串）当 0——宁可画空进度也不能把 NaN 交给渲染层。 */
 export function clampPct(value) {
+  if (!Number.isFinite(value)) return 0;
   return Math.round(Math.max(0, Math.min(100, value)) * 100) / 100;
 }
 
@@ -100,8 +101,9 @@ export function pctOf(used, limit) {
   return clampPct((used / limit) * 100);
 }
 
-/** 分 → "$3" / "$3.50"。 */
+/** 分 → "$3" / "$3.50"；不是有限数时给 em dash，不渲染 "$NaN"。 */
 export function formatCents(cents) {
+  if (!Number.isFinite(cents)) return "—";
   const dollars = cents / 100;
   return `$${cents % 100 ? dollars.toFixed(2) : dollars.toFixed(0)}`;
 }

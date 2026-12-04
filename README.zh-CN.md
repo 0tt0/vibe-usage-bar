@@ -17,7 +17,7 @@
 或者把下面这串粘到浏览器地址栏，直接从 CDN 导入：
 
 ```text
-metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fvibe-usage-bar%40v0.2.0%2Fvibe-usage.bar&sha256=ff920aa0fff6459f25689c9b98669ef02ffbaeda0fea6e32685c81c6a3014813
+metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fvibe-usage-bar%40v0.2.0%2Fvibe-usage.bar&sha256=af854ff797f759b23abfe02d683e01245d039665fff0aa23a74a29d86c185527
 ```
 
 GitHub 会过滤掉 Markdown 里的自定义 scheme，所以这行是待复制的文本而不是可点的链接。
