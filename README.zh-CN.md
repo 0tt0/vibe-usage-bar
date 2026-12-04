@@ -4,7 +4,7 @@
 
 在菜单栏里看你的 AI 花费和 Token。
 
-<img src="screenshot.webp" width="520" alt="今天：费用、Token 与趋势曲线">
+<img src="docs/screenshot.webp" width="520" alt="今天：费用、Token 与趋势曲线">
 
 数据来自你的 [vibefriends.com](https://vibefriends.com) 账号，界面照着 [Vibe Usage](https://github.com/vibe-cafe/vibe-usage-app) 的 macOS 面板做的——深色、克制、一眼读完。
 
@@ -32,9 +32,9 @@
 - **提醒**：设置里可填今日花费 / Token 阈值，越线只通知一次；同步连续失败 3 次也会提醒
 - **刘海与分享卡**：Plus 用户能在刘海翼上看到今日花费，展开是今日与当前区间摘要；右键可保存 800×480 分享卡（区间花费、Token、Top 3 模型）
 
-<img src="screenshot-details.webp" width="520" alt="展开详情：模型、Token 构成、终端与工具分布">
+<img src="docs/screenshot-details.webp" width="520" alt="展开详情：模型、Token 构成、终端与工具分布">
 
-<img src="screenshot-filter.webp" width="520" alt="筛选菜单">
+<img src="docs/screenshot-filter.webp" width="520" alt="筛选菜单">
 
 ## 安装
 

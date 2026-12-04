@@ -4,7 +4,7 @@
 
 Your AI spend and token burn, in the menu bar.
 
-<img src="screenshot-en.webp" width="520" alt="Today: cost, tokens and the trend curve">
+<img src="docs/screenshot-en.webp" width="520" alt="Today: cost, tokens and the trend curve">
 
 Data comes from your own [vibefriends.com](https://vibefriends.com) account. The panel follows the macOS app [Vibe Usage](https://github.com/vibe-cafe/vibe-usage-app) — dark, quiet, readable at a glance.
 
@@ -32,9 +32,9 @@ Data comes from your own [vibefriends.com](https://vibefriends.com) account. The
 - **Alerts**: set today's cost or token limit in settings — one notification when it is crossed (and after three failed syncs in a row)
 - **Notch & share card**: Plus users see today's spend in the notch wing, today + period summaries when expanded; right-click → save an 800×480 card with the period's cost, tokens and top models
 
-<img src="screenshot-en-details.webp" width="520" alt="Expanded: model, token composition, device and tool breakdowns">
+<img src="docs/screenshot-en-details.webp" width="520" alt="Expanded: model, token composition, device and tool breakdowns">
 
-<img src="screenshot-en-filter.webp" width="520" alt="Filter menu">
+<img src="docs/screenshot-en-filter.webp" width="520" alt="Filter menu">
 
 ## Install
 
