@@ -7,7 +7,7 @@ import { RANGES, clearCustomRange, reload, setRange, state, toggleFilterMenu, vi
 import { C, Card, CardTitle, Chip, Hairline, ICO, L, TX, h } from "./theme.js";
 import { CARD_HEIGHT, CARD_WIDTH } from "./card.js";
 import { DETAILS_HEIGHT, Details } from "./details.js";
-import { FilterPage } from "./filters.js";
+import { FilterMenu } from "./filters.js";
 import { HEATMAP_HEIGHT, Heatmap } from "./heatmap.js";
 import { Numbers } from "./big-number.js";
 import { Trend } from "./chart.js";
@@ -96,7 +96,7 @@ export function panel(env) {
     type: "Column",
     props: {
       preferredWidth: L.panelWidth,
-      // 筛选是面板内的一页，不再需要为浮层额外加高
+      // 筛选浮层由宿主 Modal 绘制，不占面板高度
       preferredHeight: L.panelHeight + (expanded ? EXPANDED_HEIGHT : 0),
       background: C.panel,
       gap: 0,
@@ -107,16 +107,15 @@ export function panel(env) {
     },
     children: [
       Header(),
-      // 筛选是面板内的一个页面（与 ai usage 的 home ↔ 详情页同一做法）：
-      // 打开时整块主内容换成筛选页，不叠浮层，因此不会被 flyout 高度裁掉。
-      v.filterOpen
-        ? FilterPage(v)
-        : h("Column", { paddingX: L.cardInset, paddingTop: L.headerGap, gap: L.cardSpacing }, [
-            RecentUsageCard(v),
-            expanded ? Details(v) : null,
-            expanded ? Heatmap(v) : null,
-          ]),
-      v.filterOpen ? null : Footer(v, env),
+      // 卡片与展开区同属 paddingX 12 的列：标题下 4pt 空白 + 卡片间距 8
+      h("Column", { paddingX: L.cardInset, paddingTop: L.headerGap, gap: L.cardSpacing }, [
+        RecentUsageCard(v),
+        expanded ? Details(v) : null,
+        expanded ? Heatmap(v) : null,
+      ]),
+      Footer(v, env),
+      // 筛选浮层：宿主 Modal 绘制，不参与面板布局
+      FilterMenu(v),
     ].filter(Boolean),
   };
 }

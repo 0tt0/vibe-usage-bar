@@ -2024,9 +2024,11 @@ function Details(v) {
 }
 
 // src/ui/filters.js
-var MENU_WIDTH = 300;
-var ROW_H = 26;
-var ACTION_H = 24;
+var MENU_WIDTH = 320;
+var MENU_PAD = 12;
+var MENU_RADIUS = 12;
+var ROW_H = 28;
+var ACTION_H = 26;
 var ROW_INSET = 8;
 var ROW_RADIUS = 6;
 var ROW_GAP = 8;
@@ -2040,7 +2042,7 @@ var GROUPS = [
   { key: "projects", title: "filter.projects" },
   { key: "hostnames", title: "filter.hostnames" }
 ];
-var NAME_W = MENU_WIDTH - ROW_INSET * 2 - LAMP - ROW_GAP;
+var NAME_W = MENU_WIDTH - MENU_PAD * 2 - ROW_INSET * 2 - LAMP - ROW_GAP;
 var openGroup = null;
 var pendingFrom = "";
 var pendingTo = "";
@@ -2062,6 +2064,16 @@ function closeGroup() {
   if (openGroup === null) return;
   openGroup = null;
   invalidate3();
+}
+function shell(children) {
+  return Card({
+    variant: "floating",
+    border: true,
+    radius: MENU_RADIUS,
+    pad: MENU_PAD,
+    width: MENU_WIDTH,
+    children
+  });
 }
 function groupRow(group, count) {
   const title = t(group.title);
@@ -2119,16 +2131,6 @@ function emptyRow() {
     TX({ t: label, size: 11, color: C.secondary })
   ]);
 }
-function subHeader(title) {
-  const back = t("filter.back");
-  return h("Row", { height: ROW_H, alignItems: "center", tw: `px-[${ROW_INSET}px]` }, [
-    h("Row", { height: ROW_H, alignItems: "center", tw: "pr-2", onClick: closeGroup }, [
-      TX({ t: back, size: 11, color: C.secondary, hover: C.text })
-    ]),
-    { type: "Spacer" },
-    TX({ t: title, size: 11, color: C.secondary })
-  ]);
-}
 function subView(v, group) {
   const options = v.filterOptions || {};
   const filters = v.filters || {};
@@ -2136,7 +2138,7 @@ function subView(v, group) {
   const selected = Array.isArray(filters[group.key]) ? filters[group.key] : [];
   const rows = list.length ? list.map((option) => optionRow(group.key, option, selected.indexOf(option.id) >= 0)) : [emptyRow()];
   const body = rows.length > LIST_ROWS ? [{ type: "Scroll", props: { maxHeight: LIST_MAX_H, scrollbars: false }, children: rows }] : rows;
-  return [subHeader(t(group.title)), ...body];
+  return body;
 }
 function dateRow(label, value, onChange) {
   return h("Row", { height: ROW_H, gap: ROW_GAP, alignItems: "center", tw: `px-[${ROW_INSET}px]` }, [
@@ -2156,6 +2158,7 @@ function applyCustom() {
 }
 function customRows() {
   return [
+    h("Box", { height: 2, shrink: 0 }),
     dateRow(t("filter.from"), pendingFrom, (value) => {
       pendingFrom = value;
       invalidate3();
@@ -2164,7 +2167,22 @@ function customRows() {
       pendingTo = value;
       invalidate3();
     }),
-    actionRow(t("filter.apply"), applyCustom)
+    divider(),
+    h("Row", { height: ACTION_H, alignItems: "center", justify: "end" }, [
+      // 主按钮：填充 chip 底、按下有 hover，视觉上从「一排文字」里立出来
+      h(
+        "Row",
+        {
+          height: 24,
+          alignItems: "center",
+          padding: [0, 12],
+          radius: 7,
+          tw: `bg-[${C.chip}] hover:bg-[${C.menuLine}]`,
+          onClick: applyCustom
+        },
+        [TX({ t: t("filter.apply"), size: 12, color: C.text })]
+      )
+    ])
   ];
 }
 function actionRow(label, onClick) {
@@ -2180,7 +2198,7 @@ function actionRow(label, onClick) {
   );
 }
 function divider() {
-  return h("Column", { tw: `px-[${ROW_INSET}px] py-[3px]` }, [Hairline({ color: C.menuLine })]);
+  return h("Column", { tw: `px-[${ROW_INSET}px] py-[5px]` }, [Hairline({ color: C.chipDivider })]);
 }
 function mainView(v) {
   const filters = v.filters || {};
@@ -2195,7 +2213,7 @@ function mainView(v) {
   if (v.custom) actions2.push(actionRow(t("filter.clearCustom"), clearCustomRange));
   return [...rows, divider(), ...customRows(v), ...actions2];
 }
-function FilterPage(v) {
+function FilterMenu(v) {
   if (!v || !v.filterOpen) {
     openGroup = null;
     wasOpen = false;
@@ -2208,21 +2226,27 @@ function FilterPage(v) {
   }
   const group = GROUPS.find((item) => item.key === openGroup) || null;
   if (!group) openGroup = null;
-  return h("Column", { gap: 0, fill: true, paddingX: 14, paddingTop: 4 }, [
-    pageHeader(group),
-    h("Column", { gap: 0, paddingTop: 2 }, group ? subView(v, group) : mainView(v))
-  ]);
+  return h(
+    "Modal",
+    {
+      open: true,
+      // 宿主表面跟随系统外观：透明化 + 去掉内边距，只留自己的深色底板
+      background: "transparent",
+      padding: 0,
+      onDismiss: () => toggleFilterMenu(false)
+    },
+    [shell([headerRow(group), group ? subView(v, group) : mainView(v)])]
+  );
 }
-function pageHeader(group) {
-  const title = group ? t(group.title) : t("filter.title");
-  return h("Row", { height: 26, alignItems: "center", gap: 4 }, [
-    group ? h("Row", { height: 26, alignItems: "center", gap: 2, onClick: closeGroup }, [
-      ICO({ name: "chevronLeft", size: 7.5 }),
-      TX({ t: title, size: 13, color: C.text })
-    ]) : TX({ t: title, size: 13, color: C.text }),
+function headerRow(group) {
+  const back = group ? t("filter.back") : t("filter.title");
+  return h("Row", { height: 24, gap: 6, alignItems: "center", tw: `pb-[2px]` }, [
+    h("Row", { height: 24, alignItems: "center", ...group ? { onClick: closeGroup } : {} }, [
+      TX({ t: back, size: group ? 11 : 13, color: group ? C.secondary : C.text, hover: C.text })
+    ]),
     { type: "Spacer" },
-    h("Row", { height: 22, alignItems: "center", padding: [0, 2], onClick: () => toggleFilterMenu(false) }, [
-      TX({ t: t("filter.done"), size: 11, color: C.strong, hover: C.text })
+    h("Row", { height: 22, alignItems: "center", onClick: () => toggleFilterMenu(false) }, [
+      TX({ t: t("filter.done"), size: 11, color: C.secondary, hover: C.text })
     ])
   ]);
 }
@@ -2911,7 +2935,7 @@ function panel(env) {
     type: "Column",
     props: {
       preferredWidth: L.panelWidth,
-      // 筛选是面板内的一页，不再需要为浮层额外加高
+      // 筛选浮层由宿主 Modal 绘制，不占面板高度
       preferredHeight: L.panelHeight + (expanded2 ? EXPANDED_HEIGHT : 0),
       background: C.panel,
       gap: 0,
@@ -2923,14 +2947,15 @@ function panel(env) {
     },
     children: [
       Header(),
-      // 筛选是面板内的一个页面（与 ai usage 的 home ↔ 详情页同一做法）：
-      // 打开时整块主内容换成筛选页，不叠浮层，因此不会被 flyout 高度裁掉。
-      v.filterOpen ? FilterPage(v) : h("Column", { paddingX: L.cardInset, paddingTop: L.headerGap, gap: L.cardSpacing }, [
+      // 卡片与展开区同属 paddingX 12 的列：标题下 4pt 空白 + 卡片间距 8
+      h("Column", { paddingX: L.cardInset, paddingTop: L.headerGap, gap: L.cardSpacing }, [
         RecentUsageCard(v),
         expanded2 ? Details(v) : null,
         expanded2 ? Heatmap(v) : null
       ]),
-      v.filterOpen ? null : Footer(v, env)
+      Footer(v, env),
+      // 筛选浮层：宿主 Modal 绘制，不参与面板布局
+      FilterMenu(v)
     ].filter(Boolean)
   };
 }

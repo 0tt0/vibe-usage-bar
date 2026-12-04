@@ -14,9 +14,11 @@ import {
 import { t } from "../i18n.js";
 import { C, Card, Hairline, ICO, TX, h } from "./theme.js";
 
-const MENU_WIDTH = 300;   // 名字列宽度的计算基准（筛选页里行会铺满面板宽度）
-const ROW_H = 26;
-const ACTION_H = 24;
+const MENU_WIDTH = 320;   // 浮层宽：够放「维度 + 数值 + chevron」，比之前 260 宽松
+const MENU_PAD = 12;
+const MENU_RADIUS = 12;
+const ROW_H = 28;
+const ACTION_H = 26;
 const ROW_INSET = 8;
 const ROW_RADIUS = 6;
 const ROW_GAP = 8;
@@ -36,7 +38,7 @@ const GROUPS = [
 
 // 名称列固定宽：菜单宽 − 内边距 − 行内边距 − 灯 − 灯前间隔。
 // 固定宽度而不是 flex-1：Text 的中间截断需要有界宽度，否则会撑破行。
-const NAME_W = MENU_WIDTH - ROW_INSET * 2 - LAMP - ROW_GAP;
+const NAME_W = MENU_WIDTH - MENU_PAD * 2 - ROW_INSET * 2 - LAMP - ROW_GAP;
 
 // 子视图状态：当前展开的维度（null = 主视图）。菜单关闭时重置。
 let openGroup = null;
@@ -68,6 +70,21 @@ function closeGroup() {
   if (openGroup === null) return;
   openGroup = null;
   invalidate();
+}
+
+/* ---------------- 浮层底板 ---------------- */
+
+// 宿主 Modal 的表面跟随系统外观（浅色系统下是白底），所以自身透明化、内边距归零，
+// 只保留我们自己的深色底板：圆角 12 + 纵向渐变 + 顶部高光 + 外描边 + 投影。
+function shell(children) {
+  return Card({
+    variant: "floating",
+    border: true,
+    radius: MENU_RADIUS,
+    pad: MENU_PAD,
+    width: MENU_WIDTH,
+    children,
+  });
 }
 
 /* ---------------- 主视图：四个维度入口 ---------------- */
@@ -139,18 +156,6 @@ function emptyRow() {
   ]);
 }
 
-// 子视图首行：左「‹ 返回」（整行高都是热区），右该维度标题
-function subHeader(title) {
-  const back = t("filter.back");
-  return h("Row", { height: ROW_H, alignItems: "center", tw: `px-[${ROW_INSET}px]` }, [
-    h("Row", { height: ROW_H, alignItems: "center", tw: "pr-2", onClick: closeGroup }, [
-      TX({ t: back, size: 11, color: C.secondary, hover: C.text }),
-    ]),
-    { type: "Spacer" },
-    TX({ t: title, size: 11, color: C.secondary }),
-  ]);
-}
-
 function subView(v, group) {
   const options = v.filterOptions || {};
   const filters = v.filters || {};
@@ -164,7 +169,7 @@ function subView(v, group) {
     rows.length > LIST_ROWS
       ? [{ type: "Scroll", props: { maxHeight: LIST_MAX_H, scrollbars: false }, children: rows }]
       : rows;
-  return [subHeader(t(group.title)), ...body];
+  return body;
 }
 
 /* ---------------- 自定义日期 ---------------- */
@@ -189,6 +194,7 @@ function applyCustom() {
 
 function customRows() {
   return [
+    h("Box", { height: 2, shrink: 0 }),
     dateRow(t("filter.from"), pendingFrom, (value) => {
       pendingFrom = value;
       invalidate();
@@ -197,7 +203,22 @@ function customRows() {
       pendingTo = value;
       invalidate();
     }),
-    actionRow(t("filter.apply"), applyCustom),
+    divider(),
+    h("Row", { height: ACTION_H, alignItems: "center", justify: "end" }, [
+      // 主按钮：填充 chip 底、按下有 hover，视觉上从「一排文字」里立出来
+      h(
+        "Row",
+        {
+          height: 24,
+          alignItems: "center",
+          padding: [0, 12],
+          radius: 7,
+          tw: `bg-[${C.chip}] hover:bg-[${C.menuLine}]`,
+          onClick: applyCustom,
+        },
+        [TX({ t: t("filter.apply"), size: 12, color: C.text })],
+      ),
+    ]),
   ];
 }
 
@@ -217,7 +238,7 @@ function actionRow(label, onClick) {
 }
 
 function divider() {
-  return h("Column", { tw: `px-[${ROW_INSET}px] py-[3px]` }, [Hairline({ color: C.menuLine })]);
+  return h("Column", { tw: `px-[${ROW_INSET}px] py-[5px]` }, [Hairline({ color: C.chipDivider })]);
 }
 
 /* ---------------- 主视图 ---------------- */
@@ -239,14 +260,11 @@ function mainView(v) {
   return [...rows, divider(), ...customRows(v), ...actions];
 }
 
-/* ---------------- 入口：面板内的「筛选页」 ---------------- */
+/* ---------------- 入口：宿主 Modal 里的筛选浮层 ---------------- */
 
-// 与 ai usage 的做法一致：筛选不是浮层，而是面板里的一个页面（home ↔ filter ↔ 子维度），
-// 打开时整块面板换成筛选页，关闭即回主页。这样不受 flyout 高度裁剪，也不需要宿主的
-// Modal 表面（那块表面跟随系统外观，浅色系统下会是白底）。
-export function FilterPage(v) {
+export function FilterMenu(v) {
   if (!v || !v.filterOpen) {
-    openGroup = null; // 页面关闭后下次从主视图开始
+    openGroup = null; // 关闭后下次从主视图开始
     wasOpen = false;
     return null;
   }
@@ -260,27 +278,29 @@ export function FilterPage(v) {
   const group = GROUPS.find((item) => item.key === openGroup) || null;
   if (!group) openGroup = null; // 未知维度回落到主视图
 
-  return h("Column", { gap: 0, fill: true, paddingX: 14, paddingTop: 4 }, [
-    pageHeader(group),
-    h("Column", { gap: 0, paddingTop: 2 }, group ? subView(v, group) : mainView(v)),
-  ]);
+  return h(
+    "Modal",
+    {
+      open: true,
+      // 宿主表面跟随系统外观：透明化 + 去掉内边距，只留自己的深色底板
+      background: "transparent",
+      padding: 0,
+      onDismiss: () => toggleFilterMenu(false),
+    },
+    [shell([headerRow(group), group ? subView(v, group) : mainView(v)])],
+  );
 }
 
-// 页面头部：子维度里左侧是「‹ 返回」，主视图是标题；右侧固定「完成」
-function pageHeader(group) {
-  const title = group ? t(group.title) : t("filter.title");
-  return h("Row", { height: 26, alignItems: "center", gap: 4 }, [
-    group
-      ? h("Row", { height: 26, alignItems: "center", gap: 2, onClick: closeGroup }, [
-          ICO({ name: "chevronLeft", size: 7.5 }),
-          TX({ t: title, size: 13, color: C.text }),
-        ])
-      : TX({ t: title, size: 13, color: C.text }),
+// 浮层头部：子维度里左侧是「‹ 返回」，主视图是标题；右侧固定「完成」
+function headerRow(group) {
+  const back = group ? t("filter.back") : t("filter.title");
+  return h("Row", { height: 24, gap: 6, alignItems: "center", tw: `pb-[2px]` }, [
+    h("Row", { height: 24, alignItems: "center", ...(group ? { onClick: closeGroup } : {}) }, [
+      TX({ t: back, size: group ? 11 : 13, color: group ? C.secondary : C.text, hover: C.text }),
+    ]),
     { type: "Spacer" },
-    h("Row", { height: 22, alignItems: "center", padding: [0, 2], onClick: () => toggleFilterMenu(false) }, [
-      TX({ t: t("filter.done"), size: 11, color: C.strong, hover: C.text }),
+    h("Row", { height: 22, alignItems: "center", onClick: () => toggleFilterMenu(false) }, [
+      TX({ t: t("filter.done"), size: 11, color: C.secondary, hover: C.text }),
     ]),
   ]);
 }
-/* ---------------- 入口 ---------------- */
-
