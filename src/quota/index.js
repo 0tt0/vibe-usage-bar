@@ -1,5 +1,5 @@
-// 配额数据层入口：并发读取五个产品，单个失败不影响其他；失败合并保留上一轮的窗口。
-// 产品清单固定（claude / codex / gemini / grok + cursor 占位），不做中转站。
+// 配额数据层入口：并发读取四个产品，单个失败不影响其他；失败合并保留上一轮的窗口。
+// 产品清单固定（claude / codex / gemini / grok），不做中转站。
 
 import { errorState } from "./http.js";
 import { PROVIDER_HINTS, PROVIDER_IDS, PROVIDER_NAMES, PROVIDER_URLS } from "./types.js";
@@ -14,20 +14,6 @@ const FETCHERS = {
   gemini: fetchGemini,
   grok: fetchGrok,
 };
-
-// Cursor 3.27 起把本机登录态加密，没有可读的凭据来源：固定显示「未登录」而不是假装在读。
-function cursorPlaceholder() {
-  return {
-    id: "cursor",
-    kind: "builtin",
-    name: PROVIDER_NAMES.cursor,
-    url: PROVIDER_URLS.cursor,
-    status: "missing",
-    windows: [],
-    error: { key: "quota.error.cursorLocked" },
-    hint: { key: PROVIDER_HINTS.cursor },
-  };
-}
 
 function providerError(id, error) {
   const state = errorState(error);
@@ -45,7 +31,6 @@ function providerError(id, error) {
 
 /** 单个产品：异常一律折成 error/missing 卡片，不向上抛。 */
 async function loadProvider(id, options = {}) {
-  if (id === "cursor") return cursorPlaceholder();
   try {
     return await FETCHERS[id](options);
   } catch (error) {

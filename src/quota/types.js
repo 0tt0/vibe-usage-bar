@@ -39,7 +39,7 @@ export const DAY = 86400e3;
 
 /**
  * @typedef {Object} ProviderUsage
- * @property {string} id        "claude" | "codex" | "gemini" | "grok" | "cursor"
+ * @property {string} id        "claude" | "codex" | "gemini" | "grok"
  * @property {"builtin"|"relay"} kind
  * @property {string} name      显示名（品牌名，不翻译）
  * @property {"ok"|"error"|"missing"|"loading"} status
@@ -66,8 +66,8 @@ export const DAY = 86400e3;
  * @property {number} atReset         按当前速度到重置时的已用百分比（0–100）
  */
 
-/** 产品清单：五个内置产品（cursor 是占位，取不到本机凭据）。 */
-export const PROVIDER_IDS = ["claude", "codex", "gemini", "grok", "cursor"];
+/** 产品清单：四个内置产品，顺序即 UI 行序。 */
+export const PROVIDER_IDS = ["claude", "codex", "gemini", "grok"];
 
 /** 品牌名不翻译。 */
 export const PROVIDER_NAMES = {
@@ -75,7 +75,6 @@ export const PROVIDER_NAMES = {
   codex: "Codex",
   gemini: "Gemini",
   grok: "Grok",
-  cursor: "Cursor",
 };
 
 /** 各产品用量页（行点击跳转）。 */
@@ -84,7 +83,6 @@ export const PROVIDER_URLS = {
   codex: "https://chatgpt.com/settings/usage?tab=overview",
   gemini: "https://gemini.google.com",
   grok: "https://grok.com",
-  cursor: "https://cursor.com/settings",
 };
 
 /** 未登录时的操作提示（i18n key）。 */
@@ -93,5 +91,4 @@ export const PROVIDER_HINTS = {
   codex: "quota.hint.codex",
   gemini: "quota.hint.gemini",
   grok: "quota.hint.grok",
-  cursor: "quota.hint.cursor",
 };

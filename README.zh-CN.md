@@ -45,7 +45,7 @@
 或者把这段粘到浏览器地址栏，从 CDN 直接导入：
 
 ```text
-metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fvibe-usage-bar%40v0.2.0%2Fvibe-usage.bar&sha256=84b02f08397172b68efe55527d7d6a4e5dc58ac7be96db7392045ee2d6adb44e
+metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fvibe-usage-bar%40v0.2.0%2Fvibe-usage.bar&sha256=da6ed11ecc767d0cb0e09ede45d5e28e3bb87986bffc18be5170b054e9dd5c2f
 ```
 
 GitHub 会过滤掉渲染后的自定义 scheme，所以上面是可复制的文本，不是可点的链接。
@@ -74,10 +74,10 @@ GitHub 会过滤掉渲染后的自定义 scheme，所以上面是可复制的文
 一致。费用、Token、活跃都走同一个接口，口径和网页版、App 相同。
 
 **它会读我别的东西吗？**
-只读 `~/.vibe-usage/config.json` 里的 Key，只向 `vibefriends.com` 发请求，没有别的文件权限。
+只读 `~/.vibe-usage/config.json` 里的 Key（或你在设置里粘的 Key），以及下面订阅配额要用的四个 CLI 凭据文件，没有别的文件权限。
 
-**为什么没有订阅配额（Codex / Claude 额度）？**
-那些数字在各家 CLI 的本机登录态里，Metrix.Bar 的看板读不到，所以没做这一块。
+**订阅配额的数字从哪来？**
+读各家 CLI 的本机登录态 —— Claude（`~/.claude/.credentials.json` 或 macOS 钥匙串）、Codex（`~/.codex/auth.json`）、Gemini（`~/.gemini/oauth_creds.json`）、Grok（`~/.grok/auth.json`），再直连各家自己的用量接口。不做 OAuth 刷新，登录失效就显示「请先登录」并给出该跑哪条命令。
 
 **请求失败了会怎样？**
 上一次的好数据会留在面板上，底部显示「同步出错」并可重试，下一次轮询会继续试。

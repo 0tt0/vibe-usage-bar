@@ -26,14 +26,16 @@ function face(selected) {
 
 function productButton(item) {
   const selected = !!item.selected;
+  const mark = MARKS[item.id];
   const layers = [
     { type: "Canvas", key: `quota-arc-${item.id}`, props: { width: L.quotaButton, height: L.quotaButton, commands: buttonCommands({ arc: item.arc, selected }) } },
     face(selected),
-    Center("", SvgIcon({ svg: MARKS[item.id] || MARKS.cursor, size: 13, color: selected ? "#FFFFFF" : C.text })),
+    // 没有授权图形的产品不画 mark（不要拿别的产品图标兜底）
+    mark ? Center("", SvgIcon({ svg: mark, size: 13, color: selected ? "#FFFFFF" : C.text })) : null,
   ];
   if (item.full) {
     // 额度用尽：12 点位置 2pt 红点
-    layers.push(Abs("left-[13.5px] top-[1.5px] w-[3px] h-[3px] rounded-full", null, { background: C.red }));
+    layers.push(Abs("left-[14px] top-[1px] w-[2px] h-[2px] rounded-full", null, { background: C.red }));
   }
   if (item.whiteDot) {
     // 注意点：右上角 9pt 底 + 5pt 白点，中心约 (26, 4)
@@ -60,15 +62,15 @@ function productButton(item) {
 
 // 「概览」灯：井里一颗小圆点，概览态点亮
 function overviewLamp(active) {
+  // 规格：概览前是一个单选圆点（选中实心、未选空心），不是两点的胶囊
   return h("Row", { height: 16, gap: 6, alignItems: "center", onClick: () => selectQuota(null) }, [
-    h("Box", { width: 22, height: 11, radius: 6, tw: `relative bg-[${C.quotaWell}]` }, [
-      Abs("left-[4px] top-[3.5px] w-[4px] h-[4px] rounded-full", null, {
-        background: active ? C.text : C.menuLine,
-      }),
-      Abs("left-[12px] top-[3.5px] w-[4px] h-[4px] rounded-full", null, {
-        background: active ? C.secondary : C.menuLine,
-      }),
-    ]),
+    h("Box", {
+      width: 7,
+      height: 7,
+      radius: 3.5,
+      shrink: 0,
+      ...(active ? { background: C.text } : { border: [1, C.menuLine] }),
+    }),
     TX({ t: t("quota.overview"), size: 13, color: active ? C.text : C.secondary, hover: C.text }),
   ]);
 }

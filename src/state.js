@@ -50,7 +50,7 @@ export const state = {
   custom: null,
   // 筛选覆盖层是否打开
   filterOpen: false,
-  // 订阅配额（quota/）：五个产品的最近一轮快照；selected 为 null 即概览态
+  // 订阅配额（quota/）：四个产品的最近一轮快照；selected 为 null 即概览态
   quotaItems: [],
   quotaStatus: "idle", // idle / loading / ready
   quotaSelected: null,

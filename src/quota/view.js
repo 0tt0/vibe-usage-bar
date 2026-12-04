@@ -1,7 +1,7 @@
 // 配额显示模型：把数据层的 ProviderUsage[] 折成 UI 直接可画的结构（文案已按当前语言翻译）。
 // 这里也是设计规格里所有阈值/取整/措辞的唯一出口：
 //   · 取整：0 保留、0<v<1 写「<1」、used≥99.5 写「>99」、其余 round()
-//   · 阈值：remaining<10 红；已过 15% 才判琥珀；提前 ≥15min 用完且（remaining<10 或 eta≤1h）红；lag>5 琥珀
+//   · 阈值：remaining<10 红；已过 15% 才出预测、才判琥珀；提前 ≥15min 用完且（remaining<10 或 eta≤1h）红；lag>5 琥珀
 //   · 措辞：超额 N% / 余量 N% / 进度正常 / 已用完 / 够了 / 够用到重置 / 约 N 后用完
 //   · 重置时间：<24h 写 HH:mm，否则写「N天后」
 
@@ -10,6 +10,9 @@ import { formatter, parts } from "../tz.js";
 import { forecast, isTrendable, sortByUrgency } from "./history.js";
 
 const QUOTA_MODE = { used: "used", remaining: "remaining" };
+
+// 周期过了 15% 才出预测（文案 +「预计」刻度），也才可能判琥珀（规格 §3）
+const FORECAST_MIN_ELAPSED = 0.15;
 
 /** 百分比取整（设计规格 §3）。 */
 function percentText(value) {
@@ -66,11 +69,12 @@ function windowView(item, window, { now, tz, mode }) {
   const elapsedRatio = trendable ? Math.max(0, Math.min(1, (now - start) / window.span)) : 0;
   const lag = trendable ? window.used - elapsedRatio * 100 : 0;
   const remaining = 100 - window.used;
+  const hasForecast = trendable && elapsedRatio >= FORECAST_MIN_ELAPSED;
 
   let level = "calm";
   if (window.used >= 99.5) level = "urgent";
   else if (remaining < 10) level = "urgent";
-  else if (trendable && elapsedRatio >= 0.15) {
+  else if (hasForecast) {
     if (fc && fc.runsOutAt) {
       const eta = fc.runsOutAt - now;
       const early = window.resetsAt - fc.runsOutAt; // 提前多久耗尽
@@ -89,7 +93,7 @@ function windowView(item, window, { now, tz, mode }) {
 
   // 预测文案：撑不到重置写「约 N 后用完」，否则「够用到重置」
   let forecastText = t("quota.comment.lasts");
-  if (fc && fc.runsOutAt) forecastText = t("quota.comment.runsOut", durationText(fc.runsOutAt - now));
+  if (hasForecast && fc && fc.runsOutAt) forecastText = t("quota.comment.runsOut", durationText(fc.runsOutAt - now));
 
   const value = mode === QUOTA_MODE.remaining ? remaining : window.used;
   return {
@@ -105,7 +109,7 @@ function windowView(item, window, { now, tz, mode }) {
     forecast: forecastText,
     reset: resetText(window.resetsAt, now, tz),
     trendable,
-    atReset: fc ? fc.atReset : undefined,
+    atReset: hasForecast && fc ? fc.atReset : undefined,
   };
 }
 
@@ -168,16 +172,20 @@ export function quotaView(items = [], options = {}) {
     };
   });
 
+  // 上游口径：total = 已启用订阅数（= 我们列出的产品数），attention = 红/琥珀计数；
+  // 行序按 tone 排序（红 → 琥珀 → 中性），同级保留固定顺序。
   const withData = views.filter((view) => view.status === "ok");
-  const urgent = withData.filter((view) => view.level === "urgent").length;
-  const brisk = withData.filter((view) => view.level === "brisk").length;
+  const urgent = views.filter((view) => view.level === "urgent").length;
+  const brisk = views.filter((view) => view.level === "brisk").length;
+  const rank = { urgent: 2, brisk: 1, neutral: 0 };
+  views.sort((a, b) => (rank[b.level] || 0) - (rank[a.level] || 0));
 
   return {
     status,
     mode,
     selected: views.some((view) => view.id === selected) ? selected : null,
     items: views,
-    counts: { total: withData.length, attention: urgent + brisk, urgent, brisk },
+    counts: { total: views.length, attention: urgent + brisk, urgent, brisk },
     hasData: withData.length > 0,
     hasError: views.some((view) => view.status === "error"),
     error: views.find((view) => view.status === "error") || null,
@@ -190,9 +198,6 @@ function messageFor(item, status) {
     return item.status === "ok" ? null : { kind: "loading", title: t("quota.loading"), hint: "", retry: false };
   }
   if (item.status === "ok") return null;
-  if (item.id === "cursor") {
-    return { kind: "missing", title: t("quota.error.cursorLocked"), hint: "", retry: false };
-  }
   if (item.status === "missing") {
     const errorKey = item.error && item.error.key;
     const title = errorKey === "quota.error.noCred" ? t("quota.login", item.name) : t(errorKey, ...(item.error.args || []));

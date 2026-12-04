@@ -61,7 +61,7 @@ export function dayLabel(date, tz)       // → "11/18"
 
 ## 订阅配额（`src/quota/` ↔ `src/ui/quota-*.js`）
 
-`loadAll({ claudeCredentials })` → `ProviderUsage[]`（顺序固定 = `claude / codex / gemini / grok / cursor`）；
+`loadAll({ claudeCredentials })` → `ProviderUsage[]`（顺序固定 = `claude / codex / gemini / grok`）；
 单个产品失败不抛异常，折成 `status:"error" | "missing"` 卡片。`mergeUsage(prev, next)` 在失败且有旧窗口时保留旧数据。
 
 `view().quota` 是 UI 唯一入口：
@@ -89,7 +89,7 @@ export function dayLabel(date, tz)       // → "11/18"
 ```
 
 `error` / `hint` 在数据层是 i18n key（`{key, args}`），译文只在 `quota/view.js` 里取。
-UI 组件：`QuotaRow(quota)`（概览行）、`QuotaCard(quota)`（卡）；Canvas 几何在 `quota-gauge.js`（`barCommands` / `ringCommands` / `buttonCommands`）。
+UI 组件：`QuotaRow(quota)`（概览行）、`QuotaCard(quota)`（卡）；Canvas 几何在 `quota-gauge.js`（`barCommands` / `buttonCommands`），单品态的环用宿主原生 `Chart(pie)`。
 
 ## `store.js` 导出
 

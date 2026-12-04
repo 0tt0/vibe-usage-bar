@@ -45,7 +45,7 @@ Open the link, then open the downloaded file — Metrix.Bar imports `.bar` files
 Or paste this into your browser's address bar to import straight from the CDN:
 
 ```text
-metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fvibe-usage-bar%40v0.2.0%2Fvibe-usage.bar&sha256=84b02f08397172b68efe55527d7d6a4e5dc58ac7be96db7392045ee2d6adb44e
+metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fvibe-usage-bar%40v0.2.0%2Fvibe-usage.bar&sha256=da6ed11ecc767d0cb0e09ede45d5e28e3bb87986bffc18be5170b054e9dd5c2f
 ```
 
 GitHub strips custom schemes from rendered Markdown, so that link is copyable text rather than a clickable anchor.
@@ -74,10 +74,10 @@ Your sync tool records the project as `unknown` (usually because “upload proje
 Yes. Cost, tokens and active time come from the same endpoints, with the same definitions as the web dashboard and the app.
 
 **What else does it read?**
-Only the key inside `~/.vibe-usage/config.json`, and it only talks to `vibefriends.com`. No other file access.
+The key inside `~/.vibe-usage/config.json` (or the one you paste in settings), plus the four CLI credential files listed below. Nothing else.
 
-**Why no subscription quotas (Codex / Claude)?**
-Those live in each vendor CLI's local login, which a Metrix.Bar dashboard cannot read.
+**Where do the subscription quotas come from?**
+The quota card reads each CLI's local login — Claude (`~/.claude/.credentials.json` or the macOS keychain), Codex (`~/.codex/auth.json`), Gemini (`~/.gemini/oauth_creds.json`), Grok (`~/.grok/auth.json`) — and calls that vendor's own usage endpoint. Tokens are never refreshed, so an expired login simply shows 「请先登录」with the command to fix it.
 
 **What happens when a request fails?**
 The last good numbers stay on screen, the footer shows 「同步出错」with a retry, and the next poll tries again.

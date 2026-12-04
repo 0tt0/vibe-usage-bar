@@ -437,12 +437,10 @@ var I18N = {
     "quota.error.failed": "\u8BFB\u53D6\u5931\u8D25",
     "quota.error.claudeExpired": "\u767B\u5F55\u5DF2\u5931\u6548",
     "quota.error.codexExpired": "Codex \u767B\u5F55\u5DF2\u8FC7\u671F",
-    "quota.error.cursorLocked": "Cursor 3.27 \u8D77\u52A0\u5BC6\u4E86\u672C\u673A\u767B\u5F55",
     "quota.hint.claude": "\u8FD0\u884C claude \u767B\u5F55\uFF0C\u6216\u5728\u8BBE\u7F6E\u91CC\u9009\u62E9\u51ED\u636E\u6587\u4EF6",
     "quota.hint.codex": "\u8FD0\u884C codex login",
     "quota.hint.gemini": "\u8FD0\u884C gemini \u767B\u5F55",
     "quota.hint.grok": "\u8FD0\u884C grok \u767B\u5F55",
-    "quota.hint.cursor": "\u53EA\u80FD\u5728 Cursor \u7F51\u9875\u7AEF\u67E5\u770B",
     "dist.models": "\u6A21\u578B\u5206\u5E03",
     "dist.composition": "Token \u6784\u6210",
     "dist.hostnames": "\u7EC8\u7AEF\u5206\u5E03",
@@ -578,12 +576,10 @@ var I18N = {
     "quota.error.failed": "Couldn't read quota",
     "quota.error.claudeExpired": "Sign-in expired",
     "quota.error.codexExpired": "Codex sign-in expired",
-    "quota.error.cursorLocked": "Cursor encrypts local sign-in since 3.27",
     "quota.hint.claude": "Run claude to sign in, or pick a credentials file in Settings",
     "quota.hint.codex": "Run codex login",
     "quota.hint.gemini": "Run gemini to sign in",
     "quota.hint.grok": "Run grok to sign in",
-    "quota.hint.cursor": "Only visible on the Cursor website",
     "dist.models": "Models",
     "dist.composition": "Token mix",
     "dist.hostnames": "Devices",
@@ -1083,27 +1079,24 @@ function writeExpanded(expanded2) {
 // src/quota/types.js
 var HOUR2 = 36e5;
 var DAY3 = 864e5;
-var PROVIDER_IDS = ["claude", "codex", "gemini", "grok", "cursor"];
+var PROVIDER_IDS = ["claude", "codex", "gemini", "grok"];
 var PROVIDER_NAMES = {
   claude: "Claude",
   codex: "Codex",
   gemini: "Gemini",
-  grok: "Grok",
-  cursor: "Cursor"
+  grok: "Grok"
 };
 var PROVIDER_URLS = {
   claude: "https://claude.ai/settings/usage",
   codex: "https://chatgpt.com/settings/usage?tab=overview",
   gemini: "https://gemini.google.com",
-  grok: "https://grok.com",
-  cursor: "https://cursor.com/settings"
+  grok: "https://grok.com"
 };
 var PROVIDER_HINTS = {
   claude: "quota.hint.claude",
   codex: "quota.hint.codex",
   gemini: "quota.hint.gemini",
-  grok: "quota.hint.grok",
-  cursor: "quota.hint.cursor"
+  grok: "quota.hint.grok"
 };
 
 // src/quota/history.js
@@ -1192,6 +1185,7 @@ function sortByUrgency(pairs, now = Date.now()) {
 
 // src/quota/view.js
 var QUOTA_MODE = { used: "used", remaining: "remaining" };
+var FORECAST_MIN_ELAPSED = 0.15;
 function percentText(value) {
   if (!Number.isFinite(value)) return "\u2014";
   if (value === 0) return "0";
@@ -1235,10 +1229,11 @@ function windowView(item, window, { now, tz, mode }) {
   const elapsedRatio = trendable ? Math.max(0, Math.min(1, (now - start) / window.span)) : 0;
   const lag = trendable ? window.used - elapsedRatio * 100 : 0;
   const remaining = 100 - window.used;
+  const hasForecast = trendable && elapsedRatio >= FORECAST_MIN_ELAPSED;
   let level = "calm";
   if (window.used >= 99.5) level = "urgent";
   else if (remaining < 10) level = "urgent";
-  else if (trendable && elapsedRatio >= 0.15) {
+  else if (hasForecast) {
     if (fc && fc.runsOutAt) {
       const eta = fc.runsOutAt - now;
       const early = window.resetsAt - fc.runsOutAt;
@@ -1253,7 +1248,7 @@ function windowView(item, window, { now, tz, mode }) {
   else comment = t("quota.comment.onTrack");
   const tone = level === "urgent" ? "danger" : level === "brisk" ? "warning" : "muted";
   let forecastText = t("quota.comment.lasts");
-  if (fc && fc.runsOutAt) forecastText = t("quota.comment.runsOut", durationText(fc.runsOutAt - now));
+  if (hasForecast && fc && fc.runsOutAt) forecastText = t("quota.comment.runsOut", durationText(fc.runsOutAt - now));
   const value = mode === QUOTA_MODE.remaining ? remaining : window.used;
   return {
     // 键必须把 span 与 name 都用上：Claude 的 seven_day / seven_day_opus 只差 name
@@ -1268,7 +1263,7 @@ function windowView(item, window, { now, tz, mode }) {
     forecast: forecastText,
     reset: resetText(window.resetsAt, now, tz),
     trendable,
-    atReset: fc ? fc.atReset : void 0
+    atReset: hasForecast && fc ? fc.atReset : void 0
   };
 }
 function chipsFor(windows, limit = 2) {
@@ -1320,14 +1315,16 @@ function quotaView(items = [], options = {}) {
     };
   });
   const withData = views.filter((view2) => view2.status === "ok");
-  const urgent = withData.filter((view2) => view2.level === "urgent").length;
-  const brisk = withData.filter((view2) => view2.level === "brisk").length;
+  const urgent = views.filter((view2) => view2.level === "urgent").length;
+  const brisk = views.filter((view2) => view2.level === "brisk").length;
+  const rank2 = { urgent: 2, brisk: 1, neutral: 0 };
+  views.sort((a, b) => (rank2[b.level] || 0) - (rank2[a.level] || 0));
   return {
     status,
     mode,
     selected: views.some((view2) => view2.id === selected) ? selected : null,
     items: views,
-    counts: { total: withData.length, attention: urgent + brisk, urgent, brisk },
+    counts: { total: views.length, attention: urgent + brisk, urgent, brisk },
     hasData: withData.length > 0,
     hasError: views.some((view2) => view2.status === "error"),
     error: views.find((view2) => view2.status === "error") || null
@@ -1338,9 +1335,6 @@ function messageFor(item, status) {
     return item.status === "ok" ? null : { kind: "loading", title: t("quota.loading"), hint: "", retry: false };
   }
   if (item.status === "ok") return null;
-  if (item.id === "cursor") {
-    return { kind: "missing", title: t("quota.error.cursorLocked"), hint: "", retry: false };
-  }
   if (item.status === "missing") {
     const errorKey = item.error && item.error.key;
     const title = errorKey === "quota.error.noCred" ? t("quota.login", item.name) : t(errorKey, ...item.error.args || []);
@@ -1403,7 +1397,7 @@ var state = {
   custom: null,
   // 筛选覆盖层是否打开
   filterOpen: false,
-  // 订阅配额（quota/）：五个产品的最近一轮快照；selected 为 null 即概览态
+  // 订阅配额（quota/）：四个产品的最近一轮快照；selected 为 null 即概览态
   quotaItems: [],
   quotaStatus: "idle",
   // idle / loading / ready
@@ -1992,18 +1986,6 @@ var FETCHERS = {
   gemini: fetchGemini,
   grok: fetchGrok
 };
-function cursorPlaceholder() {
-  return {
-    id: "cursor",
-    kind: "builtin",
-    name: PROVIDER_NAMES.cursor,
-    url: PROVIDER_URLS.cursor,
-    status: "missing",
-    windows: [],
-    error: { key: "quota.error.cursorLocked" },
-    hint: { key: PROVIDER_HINTS.cursor }
-  };
-}
 function providerError(id, error) {
   const state2 = errorState(error);
   return {
@@ -2018,7 +2000,6 @@ function providerError(id, error) {
   };
 }
 async function loadProvider(id, options = {}) {
-  if (id === "cursor") return cursorPlaceholder();
   try {
     return await FETCHERS[id](options);
   } catch (error) {
@@ -3850,9 +3831,7 @@ var MARKS = {
   claude: wrap("M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"),
   codex: wrap("M22.4 9.8C23 8.2 22.8 6.4 21.9 4.9 20.6 2.6 17.9 1.5 15.3 2 13.8 .4 11.6-.3 9.5 .1 7.3 .6 5.6 2.1 4.9 4.2 3.2 4.5 1.7 5.6 .8 7.1-.5 9.3-.2 12.2 1.6 14.2 1 15.8 1.2 17.6 2.1 19.1 3.4 21.3 6.1 22.5 8.7 21.9 9.9 23.2 11.5 24 13.3 24 15.9 24 18.3 22.3 19.1 19.8 20.8 19.4 22.3 18.4 23.2 16.9 24.5 14.6 24.2 11.7 22.4 9.8L22.4 9.8ZM13.3 22.4C12.2 22.4 11.2 22 10.4 21.3L10.5 21.3 15.3 18.5C15.6 18.4 15.7 18.1 15.7 17.8L15.7 11.1 17.8 12.3L17.8 17.9C17.8 20.4 15.8 22.4 13.3 22.4ZM3.5 18.3C2.9 17.4 2.8 16.3 2.9 15.3L3.1 15.3 7.9 18.1C8.2 18.2 8.5 18.2 8.7 18.1L14.6 14.7 14.6 17.1L9.7 19.9C7.5 21.2 4.7 20.4 3.5 18.3ZM2.2 7.9C2.7 7 3.6 6.3 4.6 5.9L4.6 11.6C4.6 11.9 4.8 12.1 5 12.3L10.9 15.6 8.8 16.8L3.9 14C1.7 12.7 1 10 2.2 7.9L2.2 7.9ZM19 11.7L13.1 8.3 15.2 7.2L20.1 10C21.7 10.8 22.5 12.5 22.4 14.2 22.2 16 21.1 17.5 19.4 18.1L19.4 12.4C19.4 12.1 19.3 11.9 19 11.7ZM21.1 8.7L20.9 8.6 16.1 5.9C15.8 5.7 15.5 5.7 15.3 5.9L9.4 9.2 9.4 6.9C9.4 6.9 9.4 6.8 9.4 6.8L14.3 4C15.8 3.2 17.7 3.3 19.2 4.3 20.6 5.2 21.4 7 21.1 8.7L21.1 8.7ZM8.3 12.8L6.2 11.7C6.2 11.7 6.2 11.6 6.2 11.6L6.2 6.1C6.2 4.3 7.2 2.7 8.8 2 10.4 1.3 12.3 1.5 13.6 2.6L13.5 2.7 8.7 5.4C8.4 5.6 8.3 5.8 8.3 6.1L8.3 12.8ZM9.4 10.5L12 9 14.6 10.5 14.6 13.5 12 15 9.4 13.5 9.4 10.5Z"),
   gemini: wrap("M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"),
-  grok: wrap("M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"),
-  // Cursor：一个指向右下的指针轮廓，示意「本机登录被加密、需网页查看」
-  cursor: wrap("M5 3.2 20.4 12 5 20.8V3.2Z")
+  grok: wrap("M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z")
 };
 
 // src/ui/quota-gauge.js
@@ -3929,11 +3908,14 @@ function barCommands({ used, atReset, tone }) {
       width: 0,
       color: C.ink70
     });
+    commands2.push({
+      op: "rect",
+      rect: { x: r23(x - 0.75), y: 11, width: 1.5, height: 5 },
+      color: C.ink70
+    });
   }
   return commands2;
 }
-var RING2 = L.quotaRingSize;
-var CENTER2 = RING2 / 2;
 var BUTTON = L.quotaButton;
 var ARC_R = 13.25;
 function buttonCommands({ arc, selected }) {
@@ -3955,7 +3937,10 @@ function buttonCommands({ arc, selected }) {
 
 // src/ui/quota-card.js
 var RIGHT_WIDTH = L.cardContentWidth - L.leadingColumnWidth;
+var LOADING_ROWS = 4;
+var LABEL_ADVANCE = 6.6;
 var toneColor = (tone) => tone === "danger" ? C.red : tone === "warning" ? C.amber : C.secondary;
+var ringColor = (tone) => tone === "danger" ? C.red : tone === "warning" ? C.amber : C.ink;
 function cardActions(quota) {
   if (quota.hasError) {
     return h(
@@ -3992,18 +3977,17 @@ function cardActions(quota) {
     [ICO({ name: "sync", size: 12, color: C.secondary })]
   );
 }
-function overviewLeft(quota) {
+function overviewLeft(quota, loading) {
   const counts = quota.counts || { total: 0, attention: 0, urgent: 0, brisk: 0 };
   const shown = counts.total > 0;
   const big = shown ? [
     TX({ t: String(counts.attention), size: 44, mono: true, weight: "light", tracking: -2.64, tw: "leading-none" }),
     TX({ t: `/${counts.total}`, size: 22, mono: true, weight: "light", color: C.secondary, tw: "leading-none mb-[7px] ml-[1px]" })
   ] : [TX({ t: "\u2014", size: 44, weight: "light", color: C.empty, tw: "leading-none" })];
+  const caption = shown ? t("quota.attention") : loading ? "" : t("quota.empty");
   return h("Column", { width: L.leadingColumnWidth, height: L.quotaBodyHeight, gap: 0 }, [
     h("Row", { height: 44, alignItems: "end" }, big),
-    h("Row", { height: 18, alignItems: "center" }, [
-      TX({ t: shown ? t("quota.attention") : t("quota.empty"), size: 11, color: C.secondary })
-    ]),
+    h("Row", { height: 18, alignItems: "center" }, [TX({ t: caption, size: 11, color: C.secondary })]),
     { type: "Spacer" },
     h("Row", { height: 18, gap: 10, alignItems: "center" }, [
       TX({ t: t("quota.fast"), size: 11, color: C.secondary, tw: "min-w-[36px]" }),
@@ -4028,7 +4012,7 @@ function percentChip(chip, key) {
 function barRow(item, quota) {
   const primary = item.primary;
   const used = quota.mode === "remaining" ? primary.remaining : primary.used;
-  const atReset = primary.trendable ? quota.mode === "remaining" ? 100 - primary.atReset : primary.atReset : void 0;
+  const atReset = Number.isFinite(primary.atReset) ? quota.mode === "remaining" ? 100 - primary.atReset : primary.atReset : void 0;
   return h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[3.5px]" }, [
     {
       type: "Canvas",
@@ -4062,8 +4046,10 @@ function messageRow(item) {
 }
 function productRow(item, quota) {
   const chips = (item.chips || []).map((chip, index) => percentChip(chip, `${item.id}-chip-${index}`));
+  const mark2 = MARKS[item.id];
   const nameLine = h("Row", { height: 18, alignItems: "center", tw: "mt-[1.5px]" }, [
-    SvgIcon({ svg: MARKS[item.id] || MARKS.cursor, size: 13, color: C.text, tw: "mr-[7px]" }),
+    // 没有授权图形的产品不画 mark，不要拿别的产品图标兜底
+    mark2 ? SvgIcon({ svg: mark2, size: 13, color: C.text, tw: "mr-[7px]" }) : null,
     TX({ t: item.name, size: 13, weight: "semibold", tracking: -0.13 }),
     item.plan ? TX({ t: item.plan, size: 11, color: C.secondary, tw: "pl-[7px]" }) : null,
     { type: "Spacer" },
@@ -4082,10 +4068,25 @@ function productRow(item, quota) {
     [nameLine, hasBar ? barRow(item, quota) : messageRow(item)]
   );
 }
+function placeholderRows() {
+  return Array.from(
+    { length: LOADING_ROWS },
+    (_, index) => h("Column", { key: `quota-placeholder-${index}`, height: L.quotaRowPitch, gap: 0, tw: "shrink-0" }, [
+      h("Row", { height: 18, alignItems: "center", tw: "mt-[1.5px]" }, [
+        h("Box", { width: 50, height: 10, radius: 3, tw: `bg-[${C.placeholder}]` })
+      ]),
+      h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[3.5px]" }, [
+        h("Box", { width: BAR.width, height: 5, radius: 2.5, tw: `bg-[${C.placeholder}]` })
+      ])
+    ])
+  );
+}
 function overviewBody(quota) {
-  const rows = (quota.items || []).map((item) => productRow(item, quota));
+  const items = quota.items || [];
+  const loading = !items.length && (quota.status === "loading" || quota.status === "idle");
+  const rows = items.length ? items.map((item) => productRow(item, quota)) : loading ? placeholderRows() : [];
   return h("Row", { height: L.quotaBodyHeight }, [
-    overviewLeft(quota),
+    overviewLeft(quota, loading),
     h("Scroll", { width: RIGHT_WIDTH, height: L.quotaBodyHeight }, h("Column", { gap: 0 }, rows))
   ]);
 }
@@ -4095,7 +4096,7 @@ function ringBlock2(item, quota) {
   const size = L.quotaRingSize;
   const caption = `${primary.label} ${t(quota.mode === "remaining" ? "quota.left" : "quota.used")}`;
   const tone = primary.comment.tone;
-  const shown = Math.max(1.5, Math.min(98.5, used));
+  const shown = used <= 0 ? 0 : used >= 100 ? 100 : Math.max(1.5, used);
   return h("Box", { width: size, height: size, tw: `relative ml-[-4px] mt-[${Math.round((L.quotaBodyHeight - size) / 2)}px]` }, [
     {
       type: "Chart",
@@ -4108,8 +4109,9 @@ function ringBlock2(item, quota) {
         legend: false,
         axes: false,
         data: [
-          { label: t("quota.used"), value: shown, color: toneColor(tone) },
-          { label: t("quota.left"), value: 100 - shown, color: inkAlpha(0.12) }
+          // 中性环用绘图墨色（ink），文字才用次级色；空轨是内弧的 ink 9%
+          { label: t("quota.used"), value: shown, color: ringColor(tone) },
+          { label: t("quota.left"), value: 100 - shown, color: inkAlpha(0.09) }
         ]
       }
     },
@@ -4127,14 +4129,14 @@ function ringBlock2(item, quota) {
 function resetBlock(view2) {
   if (!view2.reset) return null;
   return h("Row", { gap: 3, alignItems: "center" }, [
-    ICO({ name: "sync", size: 9, color: C.tertiary }),
+    ICO({ name: "sync", size: 10, color: C.tertiary }),
     TX({ t: view2.reset.text, size: 11, mono: true, color: C.tertiary })
   ]);
 }
-function windowRow(view2, index) {
+function windowRow(view2, index, labelWidth) {
   const children = [
     h("Row", { height: 30, gap: 8, alignItems: "center" }, [
-      TX({ t: view2.label, size: 11, mono: true, color: C.secondary, tw: "min-w-[36px]" }),
+      TX({ t: view2.label, size: 11, mono: true, color: C.secondary, tw: `w-[${labelWidth}px]` }),
       TX({ t: `${view2.valueText}%`, size: 13, mono: true, weight: "medium", tw: "w-[52px]" }),
       TX({ t: view2.forecast, size: 11, color: toneColor(view2.comment.tone) }),
       { type: "Spacer" },
@@ -4144,8 +4146,14 @@ function windowRow(view2, index) {
   if (index > 0) children.unshift({ type: "Box", props: { height: 1, tw: `bg-[${C.menuLine}]` } });
   return h("Column", { key: view2.key, height: L.quotaWinRowHeight, gap: 0, tw: "shrink-0" }, children);
 }
+function labelColumn(views) {
+  const widest = Math.max(0, ...views.map((view2) => Math.round(String(view2.label).length * LABEL_ADVANCE)));
+  return Math.max(28, widest + 7);
+}
 function singleBody(item, quota) {
-  const rows = (item.windows || []).map((view2, index) => windowRow(view2, index));
+  const views = item.windows || [];
+  const labelWidth = labelColumn(views);
+  const rows = views.map((view2, index) => windowRow(view2, index, labelWidth));
   return h("Row", { height: L.quotaBodyHeight }, [
     h("Box", { width: L.leadingColumnWidth, height: L.quotaBodyHeight }, [ringBlock2(item, quota)]),
     h("Scroll", { width: RIGHT_WIDTH, height: L.quotaBodyHeight }, h("Column", { gap: 0 }, rows))
@@ -4154,7 +4162,7 @@ function singleBody(item, quota) {
 function body(quota) {
   const selected = (quota.items || []).find((item) => item.id === quota.selected);
   if (!selected) return overviewBody(quota);
-  if (selected.status !== "ok" || !selected.primary) {
+  if (!selected.primary) {
     const message = selected.message || {};
     return h("Row", { height: L.quotaBodyHeight }, [
       h("Row", { width: L.leadingColumnWidth, height: L.quotaBodyHeight, tw: "items-center justify-center" }, [
@@ -4197,13 +4205,15 @@ function face(selected) {
 }
 function productButton(item) {
   const selected = !!item.selected;
+  const mark2 = MARKS[item.id];
   const layers = [
     { type: "Canvas", key: `quota-arc-${item.id}`, props: { width: L.quotaButton, height: L.quotaButton, commands: buttonCommands({ arc: item.arc, selected }) } },
     face(selected),
-    Center("", SvgIcon({ svg: MARKS[item.id] || MARKS.cursor, size: 13, color: selected ? "#FFFFFF" : C.text }))
+    // 没有授权图形的产品不画 mark（不要拿别的产品图标兜底）
+    mark2 ? Center("", SvgIcon({ svg: mark2, size: 13, color: selected ? "#FFFFFF" : C.text })) : null
   ];
   if (item.full) {
-    layers.push(Abs("left-[13.5px] top-[1.5px] w-[3px] h-[3px] rounded-full", null, { background: C.red }));
+    layers.push(Abs("left-[14px] top-[1px] w-[2px] h-[2px] rounded-full", null, { background: C.red }));
   }
   if (item.whiteDot) {
     layers.push(
@@ -4228,14 +4238,13 @@ function productButton(item) {
 }
 function overviewLamp(active) {
   return h("Row", { height: 16, gap: 6, alignItems: "center", onClick: () => selectQuota(null) }, [
-    h("Box", { width: 22, height: 11, radius: 6, tw: `relative bg-[${C.quotaWell}]` }, [
-      Abs("left-[4px] top-[3.5px] w-[4px] h-[4px] rounded-full", null, {
-        background: active ? C.text : C.menuLine
-      }),
-      Abs("left-[12px] top-[3.5px] w-[4px] h-[4px] rounded-full", null, {
-        background: active ? C.secondary : C.menuLine
-      })
-    ]),
+    h("Box", {
+      width: 7,
+      height: 7,
+      radius: 3.5,
+      shrink: 0,
+      ...active ? { background: C.text } : { border: [1, C.menuLine] }
+    }),
     TX({ t: t("quota.overview"), size: 13, color: active ? C.text : C.secondary, hover: C.text })
   ]);
 }

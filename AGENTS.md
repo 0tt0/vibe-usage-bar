@@ -88,7 +88,7 @@ src/
 
 ## 订阅配额（`src/quota/`）
 
-产品清单固定五个：`claude / codex / gemini / grok` + `cursor`（占位，`status:"missing"`，文案「Cursor 3.27 起加密了本机登录」）。**不做**中转站、Kimi、ZCode、AGY、OpenCode。
+产品清单固定四个：`claude / codex / gemini / grok`。**不做**中转站、Cursor（3.27 起加密了本机登录，读不到凭据）、Kimi、ZCode、AGY、OpenCode。
 
 | 产品 | 凭据 | 请求 | 映射 |
 | --- | --- | --- | --- |
@@ -112,7 +112,7 @@ src/
 
 | | vibe-usage-app | 本看板 | 原因 |
 | --- | --- | --- | --- |
-| 订阅配额卡 | Codex / Claude / Gemini / Grok 额度圆环 | 已包含（数据来自各家用量接口，无本机进程依赖） | Cursor 3.27 起加密本机登录，只能占位显示「需登录」；环 148→112、tick 96→72（520 宽 flyout 放不下 148 环与 160 左列） |
+| 订阅配额卡 | Codex / Claude / Gemini / Grok 额度圆环 | 已包含（数据来自各家用量接口，无本机进程依赖） | 环 148→112 并改用宿主原生 `Chart(pie)`：520 宽 flyout 放不下 148 环与 160 左列，自绘刻度环缩到 112 后像一圈虚线；Cursor 已移除（3.27 起加密本机登录） |
 | 产品 Tab 行 | 产品图标 + 齿轮 | 未包含 | 它只为选订阅服务，没有配额卡就没有意义 |
 | 字体 | Schibsted Grotesk + JetBrains Mono | 系统字体 + SF Mono | `.bar` 无法加载 Web 字体；字号/字重/字距用 `tw`（`text-[44px]`、`font-light`、`tracking-[-2.64px]`）还原 |
 | 分布环 | 72 根刻度线 | 实心分段环 | 用户明确要求「真实饼图」；`Canvas` 没有 `A` 命令，弧用 2° 折线逼近 |
