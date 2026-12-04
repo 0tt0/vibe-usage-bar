@@ -423,6 +423,8 @@ var I18N = {
     "quota.brisk": "\u504F\u5FEB",
     "quota.used": "\u5DF2\u7528",
     "quota.left": "\u5269\u4F59",
+    "quota.windowLen": "\u7A97\u53E3 {0}",
+    "quota.resetAt": "{0} \u91CD\u7F6E",
     "quota.window.quota": "\u989D\u5EA6",
     "quota.comment.over": "\u8D85\u989D {0}%",
     "quota.comment.spare": "\u4F59\u91CF {0}%",
@@ -562,6 +564,8 @@ var I18N = {
     "quota.brisk": "Too fast",
     "quota.used": "used",
     "quota.left": "left",
+    "quota.windowLen": "window {0}",
+    "quota.resetAt": "resets at {0}",
     "quota.window.quota": "Quota",
     "quota.comment.over": "Over {0}%",
     "quota.comment.spare": "Spare {0}%",
@@ -1278,6 +1282,12 @@ function windowView(item, window, { now, tz, mode }) {
     comment: { text: comment, tone },
     forecast: forecastText,
     reset: resetText(window.resetsAt, now, tz),
+    // 悬停补充：窗口时长 + 重置时刻（这一行本身只放得下标签、百分比、预测、重置）
+    tooltip: [
+      windowLabel(window),
+      Number.isFinite(window.span) ? t("quota.windowLen", durationText(window.span)) : "",
+      window.resetsAt ? t("quota.resetAt", hourMinute(window.resetsAt, tz)) : ""
+    ].filter(Boolean).join(" \xB7 "),
     trendable,
     atReset: hasForecast && fc ? fc.atReset : void 0
   };
@@ -4146,7 +4156,8 @@ function ringBlock2(item, quota) {
       }
     },
     h("Column", { tw: "absolute inset-0 items-center justify-center", gap: 2 }, [
-      h("Row", { height: 44, alignItems: "end" }, [
+      item.status === "loading" ? { type: "Spinner", props: { tw: `size-[22px] text-[${C.secondary}]` } } : null,
+      h("Row", { height: 44, alignItems: "end", ...item.status === "loading" ? { tw: "hidden" } : {} }, [
         TX({ t: primary.valueText, size: 44, mono: true, weight: "light", tracking: -2.64, tw: "leading-none" }),
         TX({ t: "%", size: 22, mono: true, weight: "light", color: C.secondary, tw: "leading-none mb-[7px]" })
       ]),
@@ -4165,7 +4176,13 @@ function resetBlock(view2) {
 }
 function windowRow(view2, index, labelWidth) {
   const children = [
-    h("Row", { height: 30, gap: 8, alignItems: "center" }, [
+    h("Row", {
+      height: 30,
+      gap: 8,
+      alignItems: "center",
+      // 悬停看细节：窗口时长 + 重置时刻（数字本身太小，靠 tooltip 补足「查看」信息）
+      ...view2.tooltip ? { tooltip: view2.tooltip } : {}
+    }, [
       TX({ t: view2.label, size: 11, mono: true, color: C.secondary, tw: `w-[${labelWidth}px]` }),
       TX({ t: `${view2.valueText}%`, size: 13, mono: true, weight: "medium", tw: "w-[52px]" }),
       TX({ t: view2.forecast, size: 11, color: toneColor(view2.comment.tone) }),

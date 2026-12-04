@@ -108,6 +108,12 @@ function windowView(item, window, { now, tz, mode }) {
     comment: { text: comment, tone },
     forecast: forecastText,
     reset: resetText(window.resetsAt, now, tz),
+    // 悬停补充：窗口时长 + 重置时刻（这一行本身只放得下标签、百分比、预测、重置）
+    tooltip: [
+      windowLabel(window),
+      Number.isFinite(window.span) ? t("quota.windowLen", durationText(window.span)) : "",
+      window.resetsAt ? t("quota.resetAt", hourMinute(window.resetsAt, tz)) : "",
+    ].filter(Boolean).join(" · "),
     trendable,
     atReset: hasForecast && fc ? fc.atReset : undefined,
   };

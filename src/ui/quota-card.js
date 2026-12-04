@@ -236,7 +236,10 @@ function ringBlock(item, quota) {
       },
     },
     h("Column", { tw: "absolute inset-0 items-center justify-center", gap: 2 }, [
-      h("Row", { height: 44, alignItems: "end" }, [
+      item.status === "loading"
+        ? { type: "Spinner", props: { tw: `size-[22px] text-[${C.secondary}]` } }
+        : null,
+      h("Row", { height: 44, alignItems: "end", ...(item.status === "loading" ? { tw: "hidden" } : {}) }, [
         TX({ t: primary.valueText, size: 44, mono: true, weight: "light", tracking: -2.64, tw: "leading-none" }),
         TX({ t: "%", size: 22, mono: true, weight: "light", color: C.secondary, tw: "leading-none mb-[7px]" }),
       ]),
@@ -257,7 +260,13 @@ function resetBlock(view) {
 
 function windowRow(view, index, labelWidth) {
   const children = [
-    h("Row", { height: 30, gap: 8, alignItems: "center" }, [
+    h("Row", {
+      height: 30,
+      gap: 8,
+      alignItems: "center",
+      // 悬停看细节：窗口时长 + 重置时刻（数字本身太小，靠 tooltip 补足「查看」信息）
+      ...(view.tooltip ? { tooltip: view.tooltip } : {}),
+    }, [
       TX({ t: view.label, size: 11, mono: true, color: C.secondary, tw: `w-[${labelWidth}px]` }),
       TX({ t: `${view.valueText}%`, size: 13, mono: true, weight: "medium", tw: "w-[52px]" }),
       TX({ t: view.forecast, size: 11, color: toneColor(view.comment.tone) }),
