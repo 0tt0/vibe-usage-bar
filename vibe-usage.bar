@@ -386,6 +386,8 @@ var I18N = {
     "filter.projects": "\u9879\u76EE",
     "filter.hostnames": "\u7EC8\u7AEF",
     "filter.back": "\u2039 \u8FD4\u56DE",
+    "filter.title": "\u7B5B\u9009",
+    "filter.done": "\u5B8C\u6210",
     "filter.from": "\u4ECE",
     "filter.to": "\u5230",
     "filter.apply": "\u5E94\u7528",
@@ -480,6 +482,8 @@ var I18N = {
     "filter.projects": "Projects",
     "filter.hostnames": "Devices",
     "filter.back": "\u2039 Back",
+    "filter.title": "Filters",
+    "filter.done": "Done",
     "filter.from": "From",
     "filter.to": "To",
     "filter.apply": "Apply",
@@ -2021,8 +2025,6 @@ function Details(v) {
 
 // src/ui/filters.js
 var MENU_WIDTH = 300;
-var MENU_PAD = 6;
-var MENU_RADIUS = 10;
 var ROW_H = 26;
 var ACTION_H = 24;
 var ROW_INSET = 8;
@@ -2038,7 +2040,7 @@ var GROUPS = [
   { key: "projects", title: "filter.projects" },
   { key: "hostnames", title: "filter.hostnames" }
 ];
-var NAME_W = MENU_WIDTH - MENU_PAD * 2 - ROW_INSET * 2 - LAMP - ROW_GAP;
+var NAME_W = MENU_WIDTH - ROW_INSET * 2 - LAMP - ROW_GAP;
 var openGroup = null;
 var pendingFrom = "";
 var pendingTo = "";
@@ -2060,16 +2062,6 @@ function closeGroup() {
   if (openGroup === null) return;
   openGroup = null;
   invalidate3();
-}
-function shell(children) {
-  return Card({
-    variant: "floating",
-    border: true,
-    radius: MENU_RADIUS,
-    pad: MENU_PAD,
-    width: MENU_WIDTH,
-    children
-  });
 }
 function groupRow(group, count) {
   const title = t(group.title);
@@ -2203,7 +2195,7 @@ function mainView(v) {
   if (v.custom) actions2.push(actionRow(t("filter.clearCustom"), clearCustomRange));
   return [...rows, divider(), ...customRows(v), ...actions2];
 }
-function FilterMenu(v) {
+function FilterPage(v) {
   if (!v || !v.filterOpen) {
     openGroup = null;
     wasOpen = false;
@@ -2216,18 +2208,23 @@ function FilterMenu(v) {
   }
   const group = GROUPS.find((item) => item.key === openGroup) || null;
   if (!group) openGroup = null;
-  return {
-    type: "Modal",
-    props: {
-      open: true,
-      // 宿主 Modal 的表面跟随系统外观（浅色系统下就是白底），而本看板面板是固定深色，
-      // 白底会套一层深色卡片。所以把 Modal 自身表面透明化、内边距归零，只留我们自己的深色卡。
-      background: "transparent",
-      padding: 0,
-      onDismiss: () => toggleFilterMenu(false)
-    },
-    children: [shell(group ? subView(v, group) : mainView(v))]
-  };
+  return h("Column", { gap: 0, fill: true, paddingX: 14, paddingTop: 4 }, [
+    pageHeader(group),
+    h("Column", { gap: 0, paddingTop: 2 }, group ? subView(v, group) : mainView(v))
+  ]);
+}
+function pageHeader(group) {
+  const title = group ? t(group.title) : t("filter.title");
+  return h("Row", { height: 26, alignItems: "center", gap: 4 }, [
+    group ? h("Row", { height: 26, alignItems: "center", gap: 2, onClick: closeGroup }, [
+      ICO({ name: "chevronLeft", size: 7.5 }),
+      TX({ t: title, size: 13, color: C.text })
+    ]) : TX({ t: title, size: 13, color: C.text }),
+    { type: "Spacer" },
+    h("Row", { height: 22, alignItems: "center", padding: [0, 2], onClick: () => toggleFilterMenu(false) }, [
+      TX({ t: t("filter.done"), size: 11, color: C.strong, hover: C.text })
+    ])
+  ]);
 }
 
 // src/ui/heatmap.js
@@ -2853,7 +2850,6 @@ function Header() {
 
 // src/ui/panel.js
 var EXPANDED_HEIGHT = DETAILS_HEIGHT + L.cardSpacing + HEATMAP_HEIGHT;
-var FILTER_MENU_HEIGHT = 0;
 function FilterButton(v) {
   const count = filterCount(v);
   const open = !!v.filterOpen;
@@ -2915,28 +2911,26 @@ function panel(env) {
     type: "Column",
     props: {
       preferredWidth: L.panelWidth,
-      // 筛选菜单是 Popover，但宿主按窗口高度裁剪：打开时把面板临时加高，菜单才有空间
-      preferredHeight: L.panelHeight + (expanded2 ? EXPANDED_HEIGHT : 0) + (v.filterOpen ? FILTER_MENU_HEIGHT : 0),
+      // 筛选是面板内的一页，不再需要为浮层额外加高
+      preferredHeight: L.panelHeight + (expanded2 ? EXPANDED_HEIGHT : 0),
       background: C.panel,
       gap: 0,
       fill: true,
       // 背景铺满内容区，避免边角露出宿主底色
       tw: "relative",
-      // 覆盖层（筛选菜单）锚点用，不影响布局
       // 与另三个仓一致：面板里 Cmd/Ctrl+R 手动刷新
       shortcuts: { "CmdOrCtrl+R": () => reload(env) }
     },
     children: [
       Header(),
-      // 卡片与展开区同属 paddingX 12 的列：标题下 4pt 空白 + 卡片间距 8
-      h("Column", { paddingX: L.cardInset, paddingTop: L.headerGap, gap: L.cardSpacing }, [
+      // 筛选是面板内的一个页面（与 ai usage 的 home ↔ 详情页同一做法）：
+      // 打开时整块主内容换成筛选页，不叠浮层，因此不会被 flyout 高度裁掉。
+      v.filterOpen ? FilterPage(v) : h("Column", { paddingX: L.cardInset, paddingTop: L.headerGap, gap: L.cardSpacing }, [
         RecentUsageCard(v),
         expanded2 ? Details(v) : null,
         expanded2 ? Heatmap(v) : null
       ]),
-      Footer(v, env),
-      // 筛选菜单：宿主绘制的覆盖层，不参与布局（高度仍是 290 / 986）
-      FilterMenu(v)
+      v.filterOpen ? null : Footer(v, env)
     ].filter(Boolean)
   };
 }

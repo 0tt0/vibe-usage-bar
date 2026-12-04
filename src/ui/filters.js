@@ -14,9 +14,7 @@ import {
 import { t } from "../i18n.js";
 import { C, Card, Hairline, ICO, TX, h } from "./theme.js";
 
-const MENU_WIDTH = 300;   // 居中模态里比吸附浮层宽松一点
-const MENU_PAD = 6;
-const MENU_RADIUS = 10;
+const MENU_WIDTH = 300;   // 名字列宽度的计算基准（筛选页里行会铺满面板宽度）
 const ROW_H = 26;
 const ACTION_H = 24;
 const ROW_INSET = 8;
@@ -38,7 +36,7 @@ const GROUPS = [
 
 // 名称列固定宽：菜单宽 − 内边距 − 行内边距 − 灯 − 灯前间隔。
 // 固定宽度而不是 flex-1：Text 的中间截断需要有界宽度，否则会撑破行。
-const NAME_W = MENU_WIDTH - MENU_PAD * 2 - ROW_INSET * 2 - LAMP - ROW_GAP;
+const NAME_W = MENU_WIDTH - ROW_INSET * 2 - LAMP - ROW_GAP;
 
 // 子视图状态：当前展开的维度（null = 主视图）。菜单关闭时重置。
 let openGroup = null;
@@ -70,20 +68,6 @@ function closeGroup() {
   if (openGroup === null) return;
   openGroup = null;
   invalidate();
-}
-
-/* ---------------- 底板 ---------------- */
-
-// 浮层底板：圆角 10、#2A2E34 → #22262B、顶部 1pt 白 8% 高光、外描边黑 45%、投影。
-function shell(children) {
-  return Card({
-    variant: "floating",
-    border: true,
-    radius: MENU_RADIUS,
-    pad: MENU_PAD,
-    width: MENU_WIDTH,
-    children,
-  });
 }
 
 /* ---------------- 主视图：四个维度入口 ---------------- */
@@ -255,11 +239,14 @@ function mainView(v) {
   return [...rows, divider(), ...customRows(v), ...actions];
 }
 
-/* ---------------- 入口 ---------------- */
+/* ---------------- 入口：面板内的「筛选页」 ---------------- */
 
-export function FilterMenu(v) {
+// 与 ai usage 的做法一致：筛选不是浮层，而是面板里的一个页面（home ↔ filter ↔ 子维度），
+// 打开时整块面板换成筛选页，关闭即回主页。这样不受 flyout 高度裁剪，也不需要宿主的
+// Modal 表面（那块表面跟随系统外观，浅色系统下会是白底）。
+export function FilterPage(v) {
   if (!v || !v.filterOpen) {
-    openGroup = null; // 菜单关闭后下次从主视图开始
+    openGroup = null; // 页面关闭后下次从主视图开始
     wasOpen = false;
     return null;
   }
@@ -273,19 +260,27 @@ export function FilterMenu(v) {
   const group = GROUPS.find((item) => item.key === openGroup) || null;
   if (!group) openGroup = null; // 未知维度回落到主视图
 
-  // 用宿主 Modal（居中模态 + backdrop）而不是锚定 Popover：
-  // 筛选层含自定义日期区间，高度会超出 flyout 可视范围，锚定浮层会被裁；
-  // Modal 由宿主作为独立浮层居中呈现，点外部或按 Esc 关闭（走 onDismiss）。
-  return {
-    type: "Modal",
-    props: {
-      open: true,
-      // 宿主 Modal 的表面跟随系统外观（浅色系统下就是白底），而本看板面板是固定深色，
-      // 白底会套一层深色卡片。所以把 Modal 自身表面透明化、内边距归零，只留我们自己的深色卡。
-      background: "transparent",
-      padding: 0,
-      onDismiss: () => toggleFilterMenu(false),
-    },
-    children: [shell(group ? subView(v, group) : mainView(v))],
-  };
+  return h("Column", { gap: 0, fill: true, paddingX: 14, paddingTop: 4 }, [
+    pageHeader(group),
+    h("Column", { gap: 0, paddingTop: 2 }, group ? subView(v, group) : mainView(v)),
+  ]);
 }
+
+// 页面头部：子维度里左侧是「‹ 返回」，主视图是标题；右侧固定「完成」
+function pageHeader(group) {
+  const title = group ? t(group.title) : t("filter.title");
+  return h("Row", { height: 26, alignItems: "center", gap: 4 }, [
+    group
+      ? h("Row", { height: 26, alignItems: "center", gap: 2, onClick: closeGroup }, [
+          ICO({ name: "chevronLeft", size: 7.5 }),
+          TX({ t: title, size: 13, color: C.text }),
+        ])
+      : TX({ t: title, size: 13, color: C.text }),
+    { type: "Spacer" },
+    h("Row", { height: 22, alignItems: "center", padding: [0, 2], onClick: () => toggleFilterMenu(false) }, [
+      TX({ t: t("filter.done"), size: 11, color: C.strong, hover: C.text }),
+    ]),
+  ]);
+}
+/* ---------------- 入口 ---------------- */
+
