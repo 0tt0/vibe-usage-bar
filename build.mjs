@@ -154,6 +154,17 @@ function auditApis(apis = APIS) {
   return { missing, unused, used };
 }
 
+// <permissions> 侧的核对：调度里用到的本机文件必须真的在模板里授过权，
+// 否则 --check 通过、真机却静默读不到（readFileText 返回 null）。
+function auditPermissions(barSource) {
+  const js = readFileSync("src/host.js", "utf8");
+  const needsFile = /metrix\.readFile\s*\(/.test(js) || /\$metrix\.readFile\s*\(/.test(js);
+  if (needsFile && !/<file\s+path=/.test(barSource)) {
+    throw new Error("apis 审计未通过：src 用了 $metrix.readFile，但 .bar 模板里没有 <file path=\"…\" /> 授权");
+  }
+  console.log(`permissions 审计：<file> ${/<file\s+path=/.test(barSource) ? "已声明" : "未声明"}（readFile ${needsFile ? "在用" : "未用"}）`);
+}
+
 function reportApis() {
   const { missing, unused, used } = auditApis();
   if (missing.length) {
@@ -188,6 +199,7 @@ function validate(path) {
   writeFileSync(file, js);
   execFileSync(process.execPath, ["--check", file], { stdio: "pipe" });
   reportApis();
+  auditPermissions(src);
   return js;
 }
 

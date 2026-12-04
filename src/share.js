@@ -119,7 +119,10 @@ export async function saveCard() {
 
   let opened = false;
   try {
-    opened = (await canIUse("html.render")) && (await panelOpen(metrix));
+    // panel.open() 需要在原生点击激活里尽早发起：先同步发起、再等 caniuse，
+    // 否则多一次 await 之后可能已经丢掉激活，右键菜单里点「保存分享卡」会静默失败。
+    const opening = Promise.resolve(panelOpen(metrix)).catch(() => false);
+    opened = (await canIUse("html.render")) && (await opening);
   } catch {
     opened = false;
   }

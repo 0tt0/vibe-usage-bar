@@ -14,8 +14,25 @@ const SYNC_FAIL_LIMIT = 3;
 const ACTIVITY_MS = 30 * 60e3;
 const TAGS = { cost: "cost-alert", tokens: "token-alert", sync: "sync-failed" };
 
-// 上次是否已越过：true → 已经提醒过，只有回落后再越线才重新发
-const over = { cost: false, tokens: false, sync: false };
+// 上次是否已越过：true → 已经提醒过，只有回落后再越线才重新发。
+// 必须落盘并按天重置：宿主重建 Worker（重装/重载/重启）后内存状态会丢，
+// 若当天花费仍在阈值上，会再提醒一次，与 README「越线只通知一次」不符。
+const OVER_KEY = "vibe-usage:v1:over";
+const today = () => new Date().toISOString().slice(0, 10);
+
+function loadOver() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(OVER_KEY));
+    if (raw && raw.date === today()) return { cost: !!raw.cost, tokens: !!raw.tokens, sync: !!raw.sync };
+  } catch { /* 读不到就从头算 */ }
+  return { cost: false, tokens: false, sync: false };
+}
+
+function saveOver() {
+  try { localStorage.setItem(OVER_KEY, JSON.stringify({ date: today(), ...over })); } catch { /* 忽略 */ }
+}
+
+const over = loadOver();
 
 let supported = false;
 
@@ -36,7 +53,10 @@ function threshold(name) {
 function crossing(key, limit, value) {
   const on = limit > 0 && value >= limit;
   const changed = on && !over[key];
-  over[key] = on;
+  if (over[key] !== on) {
+    over[key] = on;
+    saveOver();
+  }
   return changed;
 }
 

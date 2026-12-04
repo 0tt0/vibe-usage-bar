@@ -655,13 +655,13 @@ function scan(usage, { grid = null, tz, filters = null, heat = false } = {}) {
   const dist = { models: /* @__PURE__ */ new Map(), sources: /* @__PURE__ */ new Map(), projects: /* @__PURE__ */ new Map(), hostnames: /* @__PURE__ */ new Map() };
   const options = { models: /* @__PURE__ */ new Map(), sources: /* @__PURE__ */ new Map(), projects: /* @__PURE__ */ new Map(), hostnames: /* @__PURE__ */ new Map() };
   const composition = { input: 0, output: 0, cached: 0 };
-  const today = { cost: 0, tokens: 0 };
+  const today2 = { cost: 0, tokens: 0 };
   const byDay = heat ? /* @__PURE__ */ new Map() : null;
   for (const bucket of buckets) {
     const part = bucketTokens(bucket);
     const total = part.input + part.output + part.cached;
-    today.cost += part.cost;
-    today.tokens += total;
+    today2.cost += part.cost;
+    today2.tokens += total;
     if (byDay) {
       const key = localDayKey(new Date(bucket.bucketStart), tz);
       byDay.set(key, (byDay.get(key) || 0) + total);
@@ -683,7 +683,7 @@ function scan(usage, { grid = null, tz, filters = null, heat = false } = {}) {
       addDist(dist[dimension], displayName(dimension, bucket, names), total, part.cost);
     }
   }
-  return { usage: usage || null, count: buckets.length, dist, composition, options, today, byDay };
+  return { usage: usage || null, count: buckets.length, dist, composition, options, today: today2, byDay };
 }
 function aggregate(grid, activity, tz) {
   if (activity && Array.isArray(activity.series)) {
@@ -1253,7 +1253,23 @@ var GROUP = "vibe-usage";
 var SYNC_FAIL_LIMIT = 3;
 var ACTIVITY_MS = 30 * 6e4;
 var TAGS = { cost: "cost-alert", tokens: "token-alert", sync: "sync-failed" };
-var over = { cost: false, tokens: false, sync: false };
+var OVER_KEY = "vibe-usage:v1:over";
+var today = () => (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+function loadOver() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(OVER_KEY));
+    if (raw && raw.date === today()) return { cost: !!raw.cost, tokens: !!raw.tokens, sync: !!raw.sync };
+  } catch {
+  }
+  return { cost: false, tokens: false, sync: false };
+}
+function saveOver() {
+  try {
+    localStorage.setItem(OVER_KEY, JSON.stringify({ date: today(), ...over }));
+  } catch {
+  }
+}
+var over = loadOver();
 var supported = false;
 async function detectNotification() {
   supported = typeof Notification === "function" && await canIUse("notification");
@@ -1267,7 +1283,10 @@ function threshold(name) {
 function crossing(key, limit, value) {
   const on = limit > 0 && value >= limit;
   const changed = on && !over[key];
-  over[key] = on;
+  if (over[key] !== on) {
+    over[key] = on;
+    saveOver();
+  }
   return changed;
 }
 function notify(tag, subtitle, body, { range = null, activity = false } = {}) {
@@ -1287,17 +1306,17 @@ function openAlert({ range }) {
   invalidate();
 }
 function syncAlerts() {
-  const today = view().today;
+  const today2 = view().today;
   const costLimit = threshold("costAlert");
   const tokenLimit = threshold("tokenAlert");
-  if (crossing("cost", costLimit, today.costValue)) {
-    notify(TAGS.cost, t("alert.cost.title"), t("alert.cost.body", money(today.costValue), money(costLimit)), {
+  if (crossing("cost", costLimit, today2.costValue)) {
+    notify(TAGS.cost, t("alert.cost.title"), t("alert.cost.body", money(today2.costValue), money(costLimit)), {
       range: "today",
       activity: true
     });
   }
-  if (crossing("tokens", tokenLimit, today.tokenValue)) {
-    notify(TAGS.tokens, t("alert.tokens.title"), t("alert.tokens.body", tokens(today.tokenValue), tokens(tokenLimit)), {
+  if (crossing("tokens", tokenLimit, today2.tokenValue)) {
+    notify(TAGS.tokens, t("alert.tokens.title"), t("alert.tokens.body", tokens(today2.tokenValue), tokens(tokenLimit)), {
       range: "today",
       activity: true
     });
@@ -2743,7 +2762,8 @@ async function saveCard() {
   };
   let opened = false;
   try {
-    opened = await canIUse("html.render") && await panelOpen(metrix);
+    const opening = Promise.resolve(panelOpen(metrix)).catch(() => false);
+    opened = await canIUse("html.render") && await opening;
   } catch {
     opened = false;
   }
