@@ -23,6 +23,9 @@ const ROW_INSET = 8;
 const ROW_RADIUS = 6;
 const ROW_GAP = 8;
 const LAMP = 12;
+// 筛选模态宽度：够放「维度 + 数值 + 占比」三列，又不至于在 520 宽面板里显得松散
+const FILTER_MODAL_WIDTH = 360;
+
 const LABEL_W = 30; // 日期行标签列（「从 / 到」与英文 From / To 都要放得下）
 const LIST_ROWS = 6; // 子视图选项超过 6 行时整块限高滚动
 const LIST_MAX_H = ROW_H * LIST_ROWS; // 156
@@ -272,11 +275,14 @@ export function FilterMenu(v) {
   const group = GROUPS.find((item) => item.key === openGroup) || null;
   if (!group) openGroup = null; // 未知维度回落到主视图
 
+  // 用宿主 Modal（居中模态 + backdrop）而不是锚定 Popover：
+  // 筛选层含自定义日期区间，高度会超出 flyout 可视范围，锚定浮层会被裁；
+  // Modal 由宿主作为独立浮层居中呈现，点外部或按 Esc 关闭（走 onDismiss）。
   return {
-    type: "Popover",
+    type: "Modal",
     props: {
       open: true,
-      anchor: "filter-button",
+      tw: `w-[${FILTER_MODAL_WIDTH}px]`,
       onDismiss: () => toggleFilterMenu(false),
     },
     children: [shell(group ? subView(v, group) : mainView(v))],

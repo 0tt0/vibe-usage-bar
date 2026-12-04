@@ -17,8 +17,9 @@ import { Header } from "./header.js";
 
 // 展开区总高：分布卡 520 + 间距 8 + 热力图 160 = 688
 const EXPANDED_HEIGHT = DETAILS_HEIGHT + L.cardSpacing + HEATMAP_HEIGHT;
-// 两级筛选菜单最坏高度：主视图 12 + 3×26 + 7 + 2×26 + 24 ≈ 180，子视图 12 + 26 + 6×26 ≈ 194，
-// 从筛选按钮下方 85 起算都在 290 面板内，所以不再加高窗口（加高会在底部露出宿主浅色底）。
+// 筛选层已改为宿主 Modal（居中浮层 + 背板，见 ui/filters.js），不再是吸附在按钮下方、
+// 会超出 flyout 底边的锚定 Popover；Modal 由宿主在面板内居中呈现，实测内容高约 230、
+// 面板高约 330，两侧各留余量，所以无需再为它加高窗口。
 const FILTER_MENU_HEIGHT = 0;
 
 /* ---------------- 卡片：标题行 + chip 行 ---------------- */

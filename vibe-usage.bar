@@ -2029,6 +2029,7 @@ var ROW_INSET = 8;
 var ROW_RADIUS = 6;
 var ROW_GAP = 8;
 var LAMP = 12;
+var FILTER_MODAL_WIDTH = 360;
 var LABEL_W = 30;
 var LIST_ROWS = 6;
 var LIST_MAX_H = ROW_H * LIST_ROWS;
@@ -2217,10 +2218,10 @@ function FilterMenu(v) {
   const group = GROUPS.find((item) => item.key === openGroup) || null;
   if (!group) openGroup = null;
   return {
-    type: "Popover",
+    type: "Modal",
     props: {
       open: true,
-      anchor: "filter-button",
+      tw: `w-[${FILTER_MODAL_WIDTH}px]`,
       onDismiss: () => toggleFilterMenu(false)
     },
     children: [shell(group ? subView(v, group) : mainView(v))]
