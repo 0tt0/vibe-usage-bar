@@ -43,7 +43,8 @@ async function loadProvider(id, options = {}) {
  * @param {{claudeCredentials?: string, codexAuth?: string}} [options]
  */
 export async function loadAll(options = {}) {
-  return Promise.all(PROVIDER_IDS.map((id) => loadProvider(id, options)));
+  const ids = Array.isArray(options.enabled) ? PROVIDER_IDS.filter((id) => options.enabled.includes(id)) : PROVIDER_IDS;
+  return Promise.all(ids.map((id) => loadProvider(id, options)));
 }
 
 /**

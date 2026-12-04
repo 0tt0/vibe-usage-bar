@@ -102,7 +102,7 @@ function percentChip(chip, key) {
     { key, height: 16, gap: 3, alignItems: "center", tw: `rounded-full px-[6px] bg-[${C.chip}]` },
     [
       TX({ t: chip.label, size: 11, mono: true, color: C.secondary }),
-      TX({ t: chip.pct, size: 11, mono: true, color: C.text }),
+      TX({ t: `${chip.pct}%`, size: 11, mono: true, color: C.text }),
     ],
   );
 }
@@ -116,7 +116,7 @@ function barRow(item, quota) {
       ? 100 - primary.atReset
       : primary.atReset
     : undefined;
-  return h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[3.5px]" }, [
+  return h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[2px]" }, [
     {
       type: "Canvas",
       key: `quota-bar-${item.id}`,
@@ -136,16 +136,19 @@ function barRow(item, quota) {
   ]);
 }
 
-// 取不到额度时：原因取代进度条，右侧不写评论（规格 §5「非订阅登录」一行）
+// 取不到额度时：进度条位置留空轨道，原因文字放到右侧评论列（与「余量 15%」同一列）。
+// 上游是把原因画在条位置（规格 §5），这里按实际观感调整：右侧一列更整齐，也不挤掉产品名。
 function messageRow(item) {
   const message = item.message || {};
-  return h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[3.5px]" }, [
+  return h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[2px]" }, [
+    { type: "Spacer" },
     TX({
       t: message.title || "",
       size: 11,
       color: message.kind === "error" ? C.red : C.secondary,
+      singleLine: true,
+      tw: `w-[${RIGHT_WIDTH}px] text-right`,
       tooltip: [message.title, message.reason, message.hint].filter(Boolean).join(" · "),
-      tw: `w-[${RIGHT_WIDTH}px]`,
     }),
   ]);
 }
@@ -183,7 +186,7 @@ function placeholderRows() {
       h("Row", { height: 18, alignItems: "center", tw: "mt-[1.5px]" }, [
         h("Box", { width: 50, height: 10, radius: 3, tw: `bg-[${C.placeholder}]` }),
       ]),
-      h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[3.5px]" }, [
+      h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[2px]" }, [
         h("Box", { width: BAR.width, height: 5, radius: 2.5, tw: `bg-[${C.placeholder}]` }),
       ]),
     ]),

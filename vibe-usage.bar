@@ -69,6 +69,22 @@
            help="Only used for the quota card. Leave empty to try the default path, then the macOS keychain.">
       <locale lang="zh-Hans" label="Claude 凭据" help="只给订阅配额卡用。留空则先读默认路径，再读 macOS 钥匙串。" />
     </input>
+    <input name="quotaClaude" type="bool" default="true" label="Quota: Claude"
+           help="Show the Claude subscription on the quota card.">
+      <locale lang="zh-Hans" label="配额：Claude" help="在订阅配额卡里显示 Claude。" />
+    </input>
+    <input name="quotaCodex" type="bool" default="true" label="Quota: Codex"
+           help="Show the Codex subscription on the quota card.">
+      <locale lang="zh-Hans" label="配额：Codex" help="在订阅配额卡里显示 Codex。" />
+    </input>
+    <input name="quotaGemini" type="bool" default="true" label="Quota: Gemini"
+           help="Show the Gemini subscription on the quota card.">
+      <locale lang="zh-Hans" label="配额：Gemini" help="在订阅配额卡里显示 Gemini。" />
+    </input>
+    <input name="quotaGrok" type="bool" default="true" label="Quota: Grok"
+           help="Show the Grok subscription on the quota card.">
+      <locale lang="zh-Hans" label="配额：Grok" help="在订阅配额卡里显示 Grok。" />
+    </input>
     <input name="quotaRemaining"
            type="bool"
            default="false"
@@ -2007,7 +2023,8 @@ async function loadProvider(id, options = {}) {
   }
 }
 async function loadAll(options = {}) {
-  return Promise.all(PROVIDER_IDS.map((id) => loadProvider(id, options)));
+  const ids = Array.isArray(options.enabled) ? PROVIDER_IDS.filter((id) => options.enabled.includes(id)) : PROVIDER_IDS;
+  return Promise.all(ids.map((id) => loadProvider(id, options)));
 }
 function mergeUsage(previous, next) {
   if (next.status === "ok") return { ...next, updatedAt: Date.now() };
@@ -2065,7 +2082,10 @@ function reloadQuota(force = false) {
   quotaInflight = (async () => {
     const inputs = state.inputs || {};
     try {
-      const next = await loadAll({ claudeCredentials: inputs.claudeCredentials || "" });
+      const next = await loadAll({
+        claudeCredentials: inputs.claudeCredentials || "",
+        enabled: enabledProviders(inputs)
+      });
       const previous = new Map(state.quotaItems.map((item) => [item.id, item]));
       state.quotaItems = next.map((item) => mergeUsage(previous.get(item.id), item));
       state.quotaStatus = "ready";
@@ -2078,6 +2098,16 @@ function reloadQuota(force = false) {
     }
   })();
   return quotaInflight;
+}
+var QUOTA_TOGGLES = {
+  claude: "quotaClaude",
+  codex: "quotaCodex",
+  gemini: "quotaGemini",
+  grok: "quotaGrok"
+};
+function enabledProviders(inputs) {
+  const source = inputs || {};
+  return Object.keys(QUOTA_TOGGLES).filter((id) => source[QUOTA_TOGGLES[id]] !== false);
 }
 async function fetchAll(env, range) {
   const tz = timeZone();
@@ -2502,8 +2532,8 @@ var L = {
   // 卡 body 固定高（与近期消耗卡同高，内容超了走 Scroll）
   quotaRingSize: 112,
   // 规格 148 在 flyout 里偏大，按 §6 允许的 104–112 压缩
-  quotaRowPitch: 42.5,
-  // 概览行 pitch（≥4 行时 38.5，这里统一 42.5）
+  quotaRowPitch: 36.5,
+  // 概览行 pitch：4 行必须塞进 148 的 body（4×36.5=146），否则第 4 行的说明会被裁掉
   quotaBarWidth: 242,
   // 概览条宽（右列 304 = 242 + 评论 50 + 12）
   quotaCommentWidth: 50,
@@ -4003,7 +4033,7 @@ function percentChip(chip, key) {
     { key, height: 16, gap: 3, alignItems: "center", tw: `rounded-full px-[6px] bg-[${C.chip}]` },
     [
       TX({ t: chip.label, size: 11, mono: true, color: C.secondary }),
-      TX({ t: chip.pct, size: 11, mono: true, color: C.text })
+      TX({ t: `${chip.pct}%`, size: 11, mono: true, color: C.text })
     ]
   );
 }
@@ -4011,7 +4041,7 @@ function barRow(item, quota) {
   const primary = item.primary;
   const used = quota.mode === "remaining" ? primary.remaining : primary.used;
   const atReset = Number.isFinite(primary.atReset) ? quota.mode === "remaining" ? 100 - primary.atReset : primary.atReset : void 0;
-  return h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[3.5px]" }, [
+  return h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[2px]" }, [
     {
       type: "Canvas",
       key: `quota-bar-${item.id}`,
@@ -4032,13 +4062,15 @@ function barRow(item, quota) {
 }
 function messageRow(item) {
   const message = item.message || {};
-  return h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[3.5px]" }, [
+  return h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[2px]" }, [
+    { type: "Spacer" },
     TX({
       t: message.title || "",
       size: 11,
       color: message.kind === "error" ? C.red : C.secondary,
-      tooltip: [message.title, message.reason, message.hint].filter(Boolean).join(" \xB7 "),
-      tw: `w-[${RIGHT_WIDTH}px]`
+      singleLine: true,
+      tw: `w-[${RIGHT_WIDTH}px] text-right`,
+      tooltip: [message.title, message.reason, message.hint].filter(Boolean).join(" \xB7 ")
     })
   ]);
 }
@@ -4073,7 +4105,7 @@ function placeholderRows() {
       h("Row", { height: 18, alignItems: "center", tw: "mt-[1.5px]" }, [
         h("Box", { width: 50, height: 10, radius: 3, tw: `bg-[${C.placeholder}]` })
       ]),
-      h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[3.5px]" }, [
+      h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[2px]" }, [
         h("Box", { width: BAR.width, height: 5, radius: 2.5, tw: `bg-[${C.placeholder}]` })
       ])
     ])
@@ -4246,19 +4278,6 @@ function overviewLamp(active) {
     TX({ t: t("quota.overview"), size: 13, color: active ? C.text : C.secondary, hover: C.text })
   ]);
 }
-function gearButton() {
-  return h(
-    "Row",
-    {
-      key: "quota-settings",
-      width: 14,
-      height: 14,
-      tw: "items-center justify-center",
-      onClick: () => openInputsSettings()
-    },
-    [ICO({ name: "gear", size: 13, color: C.secondary })]
-  );
-}
 function QuotaRow(quota) {
   const items = quota && quota.items || [];
   return h(
@@ -4274,9 +4293,7 @@ function QuotaRow(quota) {
       h("Box", { width: 12 }),
       { type: "Box", props: { width: 1, height: 16, tw: `bg-[${C.menuLine}]` } },
       h("Box", { width: 12 }),
-      h("Row", { height: L.quotaButton, gap: L.quotaButtonGap, alignItems: "center" }, items.map(productButton)),
-      { type: "Spacer" },
-      gearButton()
+      h("Row", { height: L.quotaButton, gap: L.quotaButtonGap, alignItems: "center" }, items.map(productButton))
     ]
   );
 }

@@ -118,7 +118,7 @@ export const L = {
   quotaButtonGap: 6, // 按钮间距
   quotaBodyHeight: 148, // 卡 body 固定高（与近期消耗卡同高，内容超了走 Scroll）
   quotaRingSize: 112, // 规格 148 在 flyout 里偏大，按 §6 允许的 104–112 压缩
-  quotaRowPitch: 42.5, // 概览行 pitch（≥4 行时 38.5，这里统一 42.5）
+  quotaRowPitch: 36.5, // 概览行 pitch：4 行必须塞进 148 的 body（4×36.5=146），否则第 4 行的说明会被裁掉
   quotaBarWidth: 242, // 概览条宽（右列 304 = 242 + 评论 50 + 12）
   quotaCommentWidth: 50,
   quotaWinRowHeight: 31, // 单品态额度行高

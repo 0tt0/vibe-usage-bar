@@ -103,6 +103,22 @@ const template = js => `<bar protocol-version="0"
            help="Only used for the quota card. Leave empty to try the default path, then the macOS keychain.">
       <locale lang="zh-Hans" label="Claude 凭据" help="只给订阅配额卡用。留空则先读默认路径，再读 macOS 钥匙串。" />
     </input>
+    <input name="quotaClaude" type="bool" default="true" label="Quota: Claude"
+           help="Show the Claude subscription on the quota card.">
+      <locale lang="zh-Hans" label="配额：Claude" help="在订阅配额卡里显示 Claude。" />
+    </input>
+    <input name="quotaCodex" type="bool" default="true" label="Quota: Codex"
+           help="Show the Codex subscription on the quota card.">
+      <locale lang="zh-Hans" label="配额：Codex" help="在订阅配额卡里显示 Codex。" />
+    </input>
+    <input name="quotaGemini" type="bool" default="true" label="Quota: Gemini"
+           help="Show the Gemini subscription on the quota card.">
+      <locale lang="zh-Hans" label="配额：Gemini" help="在订阅配额卡里显示 Gemini。" />
+    </input>
+    <input name="quotaGrok" type="bool" default="true" label="Quota: Grok"
+           help="Show the Grok subscription on the quota card.">
+      <locale lang="zh-Hans" label="配额：Grok" help="在订阅配额卡里显示 Grok。" />
+    </input>
     <input name="quotaRemaining"
            type="bool"
            default="false"

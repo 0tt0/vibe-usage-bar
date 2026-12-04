@@ -2,7 +2,6 @@
 // 高 34、左右 28、下边距 12；圆按钮 = 井 #121518 r15 + 进度弧 + 21pt 面渐变 + 厂商 mark，
 // 额度用尽画 12 点红点，取不到数据画右上角白点（新版是白点，不是经典 tab 条的琥珀点）。
 
-import { openInputsSettings } from "../host.js";
 import { t } from "../i18n.js";
 import { selectQuota } from "../store.js";
 import { MARKS } from "./quota-brand.js";
@@ -75,19 +74,6 @@ function overviewLamp(active) {
   ]);
 }
 
-function gearButton() {
-  return h(
-    "Row",
-    {
-      key: "quota-settings",
-      width: 14,
-      height: 14,
-      tw: "items-center justify-center",
-      onClick: () => openInputsSettings(),
-    },
-    [ICO({ name: "gear", size: 13, color: C.secondary })],
-  );
-}
 
 export function QuotaRow(quota) {
   const items = (quota && quota.items) || [];
@@ -105,8 +91,6 @@ export function QuotaRow(quota) {
       { type: "Box", props: { width: 1, height: 16, tw: `bg-[${C.menuLine}]` } },
       h("Box", { width: 12 }),
       h("Row", { height: L.quotaButton, gap: L.quotaButtonGap, alignItems: "center" }, items.map(productButton)),
-      { type: "Spacer" },
-      gearButton(),
     ],
   );
 }

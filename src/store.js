@@ -80,7 +80,10 @@ export function reloadQuota(force = false) {
   quotaInflight = (async () => {
     const inputs = state.inputs || {};
     try {
-      const next = await loadAll({ claudeCredentials: inputs.claudeCredentials || "" });
+      const next = await loadAll({
+        claudeCredentials: inputs.claudeCredentials || "",
+        enabled: enabledProviders(inputs),
+      });
       // 失败合并：error 且上一轮有窗口时保留旧数据，只换文案（quota/index.js mergeUsage）
       const previous = new Map(state.quotaItems.map((item) => [item.id, item]));
       state.quotaItems = next.map((item) => mergeUsage(previous.get(item.id), item));
@@ -94,6 +97,19 @@ export function reloadQuota(force = false) {
     }
   })();
   return quotaInflight;
+}
+
+// 用户在设置里选的产品：四个 bool 输入，默认全开；全关时配额卡显示空态
+const QUOTA_TOGGLES = {
+  claude: "quotaClaude",
+  codex: "quotaCodex",
+  gemini: "quotaGemini",
+  grok: "quotaGrok",
+};
+
+function enabledProviders(inputs) {
+  const source = inputs || {};
+  return Object.keys(QUOTA_TOGGLES).filter((id) => source[QUOTA_TOGGLES[id]] !== false);
 }
 
 async function fetchAll(env, range) {

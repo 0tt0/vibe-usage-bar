@@ -45,7 +45,7 @@
 或者把这段粘到浏览器地址栏，从 CDN 直接导入：
 
 ```text
-metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fvibe-usage-bar%40v0.2.0%2Fvibe-usage.bar&sha256=194123619100d86cba2fc3179d8c560a1a66c35a64c41cbb16e4e97325f4dfc9
+metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fvibe-usage-bar%40v0.2.0%2Fvibe-usage.bar&sha256=834fce06729d9314f7a500b2919b8ddbd7ec105e7f4aa2d2c3ae088b3413cfdc
 ```
 
 GitHub 会过滤掉渲染后的自定义 scheme，所以上面是可复制的文本，不是可点的链接。
