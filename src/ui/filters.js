@@ -12,7 +12,7 @@ import {
   toggleFilterMenu,
 } from "../store.js";
 import { t } from "../i18n.js";
-import { C, Card, Hairline, ICO, TX, h } from "./theme.js";
+import { C, Card, Hairline, ICO, TX, currentTheme, h } from "./theme.js";
 
 const MENU_WIDTH = 320;   // 浮层宽：够放「维度 + 数值 + chevron」，比之前 260 宽松
 const MENU_PAD = 12;
@@ -75,7 +75,8 @@ function closeGroup() {
 /* ---------------- 浮层底板 ---------------- */
 
 // 宿主 Modal 的表面跟随系统外观（浅色系统下是白底），所以自身透明化、内边距归零，
-// 只保留我们自己的深色底板：圆角 12 + 纵向渐变 + 顶部高光 + 外描边 + 投影。
+// 只保留我们自己的底板（深色是深灰渐变，亮色是近白渐变，见 theme.js 的 blockTop/blockBottom）：
+// 圆角 12 + 纵向渐变 + 顶部高光 + 外描边 + 投影。
 function shell(children) {
   return Card({
     variant: "floating",
@@ -177,8 +178,8 @@ function subView(v, group) {
 function dateRow(label, value, onChange) {
   return h("Row", { height: ROW_H, gap: ROW_GAP, alignItems: "center", tw: `px-[${ROW_INSET}px]` }, [
     TX({ t: label, size: 11, color: C.secondary, tw: `w-[${LABEL_W}px]` }),
-    // DateInput 是原生控件，不跟随面板的深色；用 Themed 作用域单独压成深色
-    h("Themed", { theme: "dark", gap: 0, tw: "flex-1" }, [
+    // DateInput 是原生控件，不跟随面板外观；用 Themed 作用域把原生控件压成与面板同一套深/浅色
+    h("Themed", { theme: currentTheme(), gap: 0, tw: "flex-1" }, [
       { type: "DateInput", props: { value: value || "", onChange, tw: "flex-1" } },
     ]),
   ]);

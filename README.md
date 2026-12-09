@@ -4,20 +4,22 @@
 
 Your AI spend and token burn, in the menu bar.
 
-<img src="docs/screenshot-en.webp" width="520" alt="Today: cost, tokens and the trend curve">
+<img src="docs/screenshot-en.webp" width="520" alt="Last 7 days: estimated cost, total tokens, cached tokens, active time and the trend curve">
 
-A menu bar dashboard for [Metrix.Bar](https://metrix.bar) that reads your own [vibefriends.com](https://vibefriends.com) account and shows what today — and the last 90 days — actually cost. The panel follows the macOS app [Vibe Usage](https://github.com/vibe-cafe/vibe-usage-app): dark, quiet, readable at a glance.
+<img src="docs/screenshot-en-light.webp" width="520" alt="Light panel: follows the system appearance">
+
+A menu bar dashboard for [Metrix.Bar](https://metrix.bar) that reads your own [vibefriends.com](https://vibefriends.com) account and shows what today — and the last 90 days — actually cost. The panel follows the macOS app [Vibe Usage](https://github.com/vibe-cafe/vibe-usage-app), in dark or light, following the system appearance.
 
 ## Install
 
 Open the link, then open the downloaded file — Metrix.Bar imports `.bar` dashboards directly.
 
-- [`vibe-usage.bar`](https://cdn.jsdelivr.net/gh/0tt0/vibe-usage-bar@v0.2.0/vibe-usage.bar)
+- [`vibe-usage.bar`](https://cdn.jsdelivr.net/gh/0tt0/vibe-usage-bar@v0.3.0/vibe-usage.bar)
 
 Or paste this into your browser's address bar to import straight from the CDN:
 
 ```text
-metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fvibe-usage-bar%40v0.2.0%2Fvibe-usage.bar&sha256=af854ff797f759b23abfe02d683e01245d039665fff0aa23a74a29d86c185527
+metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fvibe-usage-bar%40v0.3.0%2Fvibe-usage.bar&sha256=5bf4a961514199295da8b637533e1c68b66fc6644c803d2e7f739b05d8b1d971
 ```
 
 GitHub strips custom schemes from rendered Markdown, so that link is copyable text rather than a clickable anchor.
@@ -33,11 +35,11 @@ Get a key at [vibefriends.com/usage/setup](https://vibefriends.com/usage/setup),
 
 ## What you get
 
-**One card, the whole day** — estimated cost (click it to switch to tokens or active time), how it compares with the previous period, and a trend curve with peak, end dot and time ticks. Tokens, active time and AI work time sit underneath.
+**One card, the whole picture** — estimated cost, total tokens, cached tokens and active time sit side by side; click any figure to switch the curve below to that metric. The curve keeps its peak label, end dot and time ticks.
 
 **Periods** — today, 24H, 7D, 30D, 90D, or your own date range from the filter.
 
-**Expanded details** — model mix and token composition, device mix and tool mix, each card toggling between tokens and cost, plus a 13-week activity heatmap.
+**Expanded details** — AI work time, model mix and token composition, device mix and tool mix, each card toggling between tokens and cost, plus a 13-week activity heatmap. When the content outgrows the panel it scrolls inside the card column and the quota card steps aside.
 
 **Subscription quotas** — one card per CLI whose login is on this machine: Claude, Codex, Gemini and Grok. It shows the 5-hour and weekly windows with used percentage and reset countdown, read from that vendor's own usage endpoint.
 
@@ -50,7 +52,9 @@ Get a key at [vibefriends.com/usage/setup](https://vibefriends.com/usage/setup),
 
 **Alerts** — set a daily cost or token limit in settings and get one notification when it is crossed (and one after three failed syncs in a row).
 
-<img src="docs/screenshot-en-details.webp" width="520" alt="Expanded: model, token composition, device and tool breakdowns">
+The footer always shows when the last sync happened; **Update** on the right refreshes usage and every enabled quota in one go — disabled and dimmed while syncing, retitled **Retry update** when it failed.
+
+<img src="docs/screenshot-en-details.webp" width="520" alt="Expanded: AI work time, model mix and token composition">
 
 <img src="docs/screenshot-en-filter.webp" width="520" alt="Filter menu">
 

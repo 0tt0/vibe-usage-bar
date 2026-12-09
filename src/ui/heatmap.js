@@ -6,7 +6,7 @@
 // 91 个 rect 用原生节点太碎，整块交给一个 Canvas 画完。
 
 import { t } from "../i18n.js";
-import { C, Card, CardTitle, L, TX, h, inkAlpha } from "./theme.js";
+import { C, Card, CardTitle, L, TX, h, textAlpha } from "./theme.js";
 
 /* ---------------- 尺寸 ---------------- */
 
@@ -26,9 +26,10 @@ const TITLE_GAP = L.cardSpacing;
 // 详情区新增高度（panel.js 用来算 preferredHeight）
 export const HEATMAP_HEIGHT = L.cardPadding * 2 + L.titleRowHeight + TITLE_GAP + GRID_H; // 160
 
-/* ---------------- 颜色（5 档：0 = 无用量，1–4 = 墨色 16/28/42/58%） ---------------- */
+/* ---------------- 颜色（5 档：0 = 无用量，1–4 = 文本色 16/28/42/58%） ---------------- */
 
-const LEVELS = ["#E7EBEE12", inkAlpha(0.16), inkAlpha(0.28), inkAlpha(0.42), inkAlpha(0.58)];
+// 每次绘制都按当前主题的 text 现算：模块级缓存会在切主题后停在旧色。
+const levels = () => [textAlpha(0.12), textAlpha(0.16), textAlpha(0.28), textAlpha(0.42), textAlpha(0.58)];
 
 /* ---------------- 数据 → 网格 ---------------- */
 
@@ -69,6 +70,7 @@ function blankCells() {
 }
 
 function commands(cells) {
+  const shades = levels();
   return cells.map((cell) => ({
     op: "rect",
     rect: {
@@ -78,7 +80,7 @@ function commands(cells) {
       height: CELL_H,
     },
     radius: CELL_RADIUS,
-    color: LEVELS[cell.level],
+    color: shades[cell.level],
   }));
 }
 

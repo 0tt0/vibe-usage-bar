@@ -1,7 +1,7 @@
 // 聚合层：一遍遍历 usage.buckets，同时算出槽位累加、四维分布、筛选可选项、今日总量、按日热力。
 // Token 口径只在 bucketTokens 里写一次。
 
-import { money, num, tokens } from "./format.js";
+import { addCost, money, num, tokens } from "./format.js";
 import { slotIndex } from "./grid.js";
 import { t } from "./i18n.js";
 import { localDayKey, startOfLocalDay } from "./tz.js";
@@ -54,7 +54,7 @@ export function scan(usage, { grid = null, tz, filters = null, heat = false } = 
   for (const bucket of buckets) {
     const part = bucketTokens(bucket);
     const total = part.input + part.output + part.cached;
-    today.cost += part.cost;
+    today.cost = addCost(today.cost, part.cost);
     today.tokens += total;
     if (byDay) {
       const key = localDayKey(new Date(bucket.bucketStart), tz);
@@ -70,7 +70,7 @@ export function scan(usage, { grid = null, tz, filters = null, heat = false } = 
     slot.input += part.input;
     slot.output += part.output;
     slot.cached += part.cached;
-    slot.cost += part.cost;
+    slot.cost = addCost(slot.cost, part.cost);
     composition.input += part.input;
     composition.output += part.output;
     composition.cached += part.cached;
@@ -93,10 +93,11 @@ export function aggregate(grid, activity, tz) {
     }
   }
 
-  let cost = 0, tokenTotal = 0, active = 0, work = 0;
+  let cost = 0, tokenTotal = 0, cachedTotal = 0, active = 0, work = 0;
   for (const slot of grid.slots) {
-    cost += slot.cost;
+    cost = addCost(cost, slot.cost);
     tokenTotal += slot.input + slot.output + slot.cached;
+    cachedTotal += slot.cached;
     active += slot.active;
     work += slot.work;
   }
@@ -105,7 +106,10 @@ export function aggregate(grid, activity, tz) {
   const root = { active: num(activity && activity.activeSeconds), work: num(activity && activity.workSeconds) };
   return {
     cost,
+    // 总 Token = 输入（含 5m/1h 缓存写入）+ 输出（含推理）+ 缓存读
     tokens: tokenTotal,
+    // 缓存只算读取（cachedInputTokens），不含上面输入里的缓存写入
+    cached: cachedTotal,
     // 活跃时长只有 activity 有去重口径；sessions 的 activeSeconds 是并发累加值
     // （实测 90 天合计 2237h，超过墙钟），用它回退会得到荒谬数字，所以缺失时置 null。
     active: hasSeries ? (root.active > 0 ? root.active : active) : null,
@@ -170,6 +174,7 @@ export function compareView(prevUsage, currentCost) {
 export function seriesValues(grid, metric) {
   return grid.slots.map(slot => {
     if (metric === "tokens") return slot.input + slot.output + slot.cached;
+    if (metric === "cached") return slot.cached;
     if (metric === "active") return slot.active;
     return slot.cost;
   });

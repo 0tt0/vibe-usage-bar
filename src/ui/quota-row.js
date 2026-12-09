@@ -30,7 +30,7 @@ function productButton(item) {
     { type: "Canvas", key: `quota-arc-${item.id}`, props: { width: L.quotaButton, height: L.quotaButton, commands: buttonCommands({ arc: item.arc, selected }) } },
     face(selected),
     // 没有授权图形的产品不画 mark（不要拿别的产品图标兜底）
-    mark ? Center("", SvgIcon({ svg: mark, size: 13, color: selected ? "#FFFFFF" : C.text })) : null,
+    mark ? Center("", SvgIcon({ svg: mark, size: 13, color: selected ? C.markOn : C.text })) : null,
   ];
   if (item.full) {
     // 额度用尽：12 点位置 2pt 红点

@@ -4,20 +4,22 @@
 
 你的 AI 花费与 Token 消耗，就在菜单栏。
 
-<img src="docs/screenshot.webp" width="520" alt="今天：费用、Token 与趋势曲线">
+<img src="docs/screenshot.webp" width="520" alt="近 7 天：预估费用、总 Token、缓存 Token、活跃时长与趋势曲线">
 
-[Metrix.Bar](https://metrix.bar) 的菜单栏看板：读取你自己的 [vibefriends.com](https://vibefriends.com) 账号，显示今天——以及最近 90 天——到底花了多少。面板照着 macOS App [Vibe Usage](https://github.com/vibe-cafe/vibe-usage-app) 做：深色、安静、一眼看清。
+<img src="docs/screenshot-light.webp" width="520" alt="浅色面板：跟随系统外观自动切换">
+
+[Metrix.Bar](https://metrix.bar) 的菜单栏看板：读取你自己的 [vibefriends.com](https://vibefriends.com) 账号，显示今天——以及最近 90 天——到底花了多少。面板照着 macOS App [Vibe Usage](https://github.com/vibe-cafe/vibe-usage-app) 做，深色与浅色跟随系统外观。
 
 ## 安装
 
 打开下面的链接，再打开下载到的文件即可——Metrix.Bar 能直接导入 `.bar` 看板。
 
-- [`vibe-usage.bar`](https://cdn.jsdelivr.net/gh/0tt0/vibe-usage-bar@v0.2.0/vibe-usage.bar)
+- [`vibe-usage.bar`](https://cdn.jsdelivr.net/gh/0tt0/vibe-usage-bar@v0.3.0/vibe-usage.bar)
 
 或者把下面这串粘到浏览器地址栏，直接从 CDN 导入：
 
 ```text
-metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fvibe-usage-bar%40v0.2.0%2Fvibe-usage.bar&sha256=af854ff797f759b23abfe02d683e01245d039665fff0aa23a74a29d86c185527
+metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fvibe-usage-bar%40v0.3.0%2Fvibe-usage.bar&sha256=5bf4a961514199295da8b637533e1c68b66fc6644c803d2e7f739b05d8b1d971
 ```
 
 GitHub 会过滤掉 Markdown 里的自定义 scheme，所以这行是待复制的文本而不是可点的链接。
@@ -33,11 +35,11 @@ Key 在 [vibefriends.com/usage/setup](https://vibefriends.com/usage/setup) 获�
 
 ## 能做什么
 
-**一张卡看完今天**——估算费用（点一下可在费用、Token、活跃时间之间切换）、与前一周期的对比、带峰值与端点、时间刻度的趋势曲线；下面是 Token、活跃时间与 AI 工时。
+**一张卡看完用量**——预估费用、总 Token、缓存 Token、活跃时长四个数字并排，点任一格就把下面的曲线切成那个指标；曲线带峰值标注、端点与时间刻度。
 
 **周期**——今天、24H、7D、30D、90D，或者用筛选器自己选日期范围。
 
-**展开详情**——模型构成与 Token 构成、设备分布与工具分布，每张卡都能在 Token 和费用之间切换，还有 13 周活跃热力图。
+**展开详情**——AI 工时、模型构成与 Token 构成、设备分布与工具分布，每张卡都能在 Token 和费用之间切换，还有 13 周活跃热力图；内容超出面板时在卡片列内滚动，配额卡临时让位。
 
 **订阅配额**——本机登录过的 CLI 各一张卡：Claude、Codex、Gemini、Grok。显示 5 小时窗口与每周窗口的已用百分比和重置倒计时，数据来自各家自己的用量接口。
 
@@ -50,7 +52,9 @@ Key 在 [vibefriends.com/usage/setup](https://vibefriends.com/usage/setup) 获�
 
 **提醒**——在设置里设今天的费用或 Token 上限，越线时通知一次（连续三次同步失败也会通知一次）。
 
-<img src="docs/screenshot-details.webp" width="520" alt="展开详情：模型、Token 构成、终端与工具分布">
+底部栏常驻上次同步时间，右侧「更新数据」一次同时刷新用量与全部订阅额度；同步中会禁用并降透明度，出错时标题变成「重试更新」。
+
+<img src="docs/screenshot-details.webp" width="520" alt="展开详情：AI 工时、模型分布与 Token 构成">
 
 <img src="docs/screenshot-filter.webp" width="520" alt="筛选菜单">
 

@@ -1,15 +1,24 @@
 // 派生层：把 state 折算成 view()。纯读，不发起请求、不写 state（除调用方赋值的 state.view）。
 
 import { aggregate, aggregateDist, compareView, heatView, scan, seriesValues, todayView } from "./aggregate.js";
-import { axisValue, bigMoney, clockLabel, dayLabel, duration, money, relativeTime, tokens } from "./format.js";
+import {
+  axisValue,
+  bigMoney,
+  clockLabel,
+  dayLabel,
+  duration,
+  figureCost,
+  figureDuration,
+  figureTokens,
+  money,
+  relativeTime,
+  tokens,
+} from "./format.js";
 import { buildGrid } from "./grid.js";
 import { timeZone } from "./host.js";
-import { t } from "./i18n.js";
+import { LANG, t } from "./i18n.js";
 import { quotaView } from "./quota/view.js";
 import { state } from "./state.js";
-
-// 峰值虚线在曲线区的固定像素 y（曲线区高 128，见 CONTRACT 的 peak.y）
-const PEAK_Y = 18.5;
 
 // phase → view().status：UI 只认 idle / loading / ready / error 这四个值
 const STATUS = { boot: "idle", loading: "loading", stale: "loading", ready: "ready", empty: "ready", error: "error" };
@@ -19,7 +28,8 @@ export function buildView() {
   const grid = buildGrid(state.range, state.custom, tz, Date.now());
   const main = scan(state.usage, { grid, tz, filters: state.filters });
   const totals = aggregate(grid, state.activity, tz);
-  const hasData = totals.cost > 0 || totals.tokens > 0 || totals.active > 0 || (totals.work || 0) > 0;
+  const hasData =
+    totals.cost > 0 || totals.tokens > 0 || totals.cached > 0 || totals.active > 0 || (totals.work || 0) > 0;
   const status = STATUS[state.phase] || "idle";
 
   const shown = (value, format) => (hasData ? format(value) : "—");
@@ -30,15 +40,43 @@ export function buildView() {
   };
   const workText = totals.work === null ? "—" : shown(totals.work, duration);
 
-  const values = seriesValues(grid, "cost");
-  const max = values.reduce((a, b) => Math.max(a, b), 0);
+  // 四格数字条的四项：费用 / 总 Token / 缓存 Token / 活跃时长，一律 figure*（一位小数）。
+  // 变淡各格自己回答自己：费用 / Token / 缓存在区间无用量时变淡，活跃只在「读到了 0」时变淡。
+  const usageEmpty = !hasData;
+  const activeEmpty = hasData && totals.active === 0;
+  const lang = LANG();
+  const figureText = (metric) => {
+    if (!hasData) return "—";
+    if (metric === "cost") return figureCost(totals.cost);
+    if (metric === "tokens") return figureTokens(totals.tokens, lang);
+    if (metric === "cached") return figureTokens(totals.cached, lang);
+    return totals.active === null ? "—" : figureDuration(totals.active);
+  };
+  // 缺活跃时长（无 activity 系列）时活跃格永远是「—」，但它不是「读到 0」，所以不变淡
+  const figureEntry = (metric) => ({ text: figureText(metric), muted: metric === "active" ? activeEmpty : usageEmpty });
+  const figures = {
+    cost: figureEntry("cost"),
+    tokens: figureEntry("tokens"),
+    cached: figureEntry("cached"),
+    active: figureEntry("active"),
+  };
+
+  // 曲线跟随选中的指标（state.figure）：cost / tokens / cached / active 各自一条
+  const values = seriesValues(grid, state.figure);
   // 槽位映射：普通槽在中点，最后一个槽固定在右缘 x=1（规格 4.1 / 4.7）；
   // 固定起始区间（今天 / 7D / 30D / 90D）额外从 x=0、value=0 起，滚动 24H 从第一个值起（规格 4.5）。
   const n = values.length;
-  const points = values.map((y, i) => ({ x: i === n - 1 ? 1 : (i + 0.5) / n, y }));
+  const slotX = (index) => (index === n - 1 ? 1 : (index + 0.5) / n);
+  const points = values.map((y, i) => ({ x: slotX(i), y }));
   if (points.length) points.unshift({ x: 0, y: state.range === "24h" ? points[0].y : 0 });
   const series = hasData ? points : [];
-  const peak = hasData && max > 0 ? { value: max, label: axisValue("cost", max), y: PEAK_Y } : null;
+  // 峰值 = 第一个最大的槽：value 取它，x 取它的横坐标（与 points 同一坐标系）
+  let peakSlot = -1;
+  for (let i = 0; i < values.length; i += 1) {
+    if (peakSlot < 0 || values[i] > values[peakSlot]) peakSlot = i;
+  }
+  const max = peakSlot < 0 ? 0 : values[peakSlot];
+  const peak = hasData && max > 0 ? { value: max, label: axisValue(state.figure, max), x: slotX(peakSlot) } : null;
 
   // 左列固定三段（App 版式）：Token / 活跃 / AI 工时；费用是大数字，不再进列表
   const rows = [
@@ -63,6 +101,11 @@ export function buildView() {
     tokens: { text: text.tokens },
     active: { text: text.active },
     work: { text: workText },
+    // 四格数字条：figure 是选中的指标，figures 是四格的文案 + 变淡，usageEmpty / activeEmpty 是变淡的两条依据
+    figure: state.figure,
+    figures,
+    usageEmpty,
+    activeEmpty,
     rows,
     series,
     axis: hasData ? buildAxis(grid, tz) : { start: "", ticks: [], end: "" },

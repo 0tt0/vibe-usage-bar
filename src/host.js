@@ -30,6 +30,47 @@ export function invalidate() {
   if (metrix && typeof metrix.invalidate === "function") metrix.invalidate();
 }
 
+/* ---------------- 外观 ---------------- */
+
+// 面板外观跟随系统深色模式：需要 <script apis="match-media">（build.mjs 的 APIS）。
+// render 是同步的，所以这里只读缓存的 MediaQueryList；系统切换时 invalidate() 让 Worker
+// 重渲染一次，下次 render 再读 matches。未声明 / 旧宿主 / matchMedia 抛错一律降级到 "dark"。
+const DARK_QUERY = "(prefers-color-scheme: dark)";
+
+let scheme; // MediaQueryList；null = 宿主不支持
+let probed = false; // 探测过（成功或失败）就不再重试
+let watching = false; // change 监听已尝试过挂（挂不上也只读启动时的一次）
+
+function probeScheme() {
+  probed = true;
+  try {
+    if (typeof matchMedia !== "function") return null;
+    const query = matchMedia(DARK_QUERY);
+    return query && typeof query.matches === "boolean" ? query : null;
+  } catch {
+    return null;
+  }
+}
+
+function watchScheme(query) {
+  try {
+    if (typeof query.addEventListener === "function") query.addEventListener("change", invalidate);
+    else if (typeof query.addListener === "function") query.addListener(invalidate);
+  } catch {
+    // 挂不上监听就只在每次 render 时读 matches
+  }
+}
+
+export function appearance() {
+  if (!probed) scheme = probeScheme();
+  if (!scheme) return "dark";
+  if (!watching) {
+    watching = true;
+    watchScheme(scheme);
+  }
+  return scheme.matches ? "dark" : "light";
+}
+
 // caniuse 覆盖可选能力（render.notch / html.render / settings.open …）与宿主路径；
 // 未声明、旧宿主、staging 都返回 false，不需要额外声明
 export async function canIUse(name) {

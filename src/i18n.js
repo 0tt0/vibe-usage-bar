@@ -30,6 +30,12 @@ const I18N = {
     "footer.collapse": "收起详情",
     "footer.retry": "重试",
     "footer.syncTooltip": "同步用量",
+    "footer.update": "更新数据",
+    "footer.retryUpdate": "重试更新",
+    "footer.quit": "退出",
+    "footer.syncing": "同步中",
+    "footer.never": "还没同步过",
+    "footer.syncError": "同步出错",
 
     "metric.cost": "预估费用",
     "metric.tokens": "总 Token",
@@ -40,6 +46,13 @@ const I18N = {
   "环比": "环比",
     "metric.work": "AI 工时",
     "compare.flat": "持平",
+
+    "figure.cost": "预估费用",
+    "figure.tokens": "总 Token",
+    "figure.cached": "缓存 Token",
+    "figure.cachedHint": "缓存读取，不含缓存写入",
+    "figure.active": "活跃时长",
+    "details.toggle": "详情",
 
     "range.today": "今天",
     "range.24h": "24H",
@@ -186,6 +199,12 @@ const I18N = {
     "footer.collapse": "Hide details",
     "footer.retry": "Retry",
     "footer.syncTooltip": "Sync usage",
+    "footer.update": "Update",
+    "footer.retryUpdate": "Retry update",
+    "footer.quit": "Quit",
+    "footer.syncing": "Syncing",
+    "footer.never": "Not synced yet",
+    "footer.syncError": "Sync failed",
 
     "metric.cost": "Est. cost",
     "metric.tokens": "Total tokens",
@@ -196,6 +215,13 @@ const I18N = {
   "环比": "vs prev",
     "metric.work": "AI time",
     "compare.flat": "Flat",
+
+    "figure.cost": "Est. cost",
+    "figure.tokens": "Total tokens",
+    "figure.cached": "Cached tokens",
+    "figure.cachedHint": "Cache reads only, no cache writes",
+    "figure.active": "Active time",
+    "details.toggle": "Details",
 
     "range.today": "Today",
     "range.24h": "24H",

@@ -9,10 +9,11 @@ import { join } from "node:path";
 import { ICON } from "./src/brand.js";
 
 const OUT = "vibe-usage.bar";
-const VERSION = "0.2.0";
+const VERSION = "0.3.0";
 
 // 声明的宿主能力（<script apis>）。build 时注入模板，check 时拿它和 src/ 的调用点比对。
-const APIS = ["intl", "clipboard", "screenshot", "dialog", "shell", "notification", "html", "localStorage"];
+// match-media 给 host.appearance() 用（面板跟随系统深浅色）。
+const APIS = ["intl", "clipboard", "screenshot", "dialog", "shell", "notification", "html", "localStorage", "match-media"];
 
 async function bundle() {
   const result = await build({

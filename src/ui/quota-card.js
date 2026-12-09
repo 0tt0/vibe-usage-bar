@@ -13,7 +13,7 @@ import { t } from "../i18n.js";
 import { retryQuota, selectQuota } from "../store.js";
 import { MARKS } from "./quota-brand.js";
 import { BAR, barCommands } from "./quota-gauge.js";
-import { C, Card, CardTitle, ICO, L, SvgIcon, TX, h, inkAlpha } from "./theme.js";
+import { C, Card, CardTitle, ICO, L, SvgIcon, TX, figureWeight, h, inkAlpha } from "./theme.js";
 
 const RIGHT_WIDTH = L.cardContentWidth - L.leadingColumnWidth; // 464 − 160 = 304
 
@@ -21,6 +21,8 @@ const RIGHT_WIDTH = L.cardContentWidth - L.leadingColumnWidth; // 464 − 160 = 
 const LOADING_ROWS = 4;
 // 额度行标签列：11pt mono 的实测字步 6.6（规格示例「Fable」= 5 × 6.6 + 7 = 40）
 const LABEL_ADVANCE = 6.6;
+// 单品态一个额度窗口占的高度：24（标签 + 20pt 百分比 + 预测）+ 4 + 5（额度条）+ 4 + 16（重置）
+const WINDOW_BLOCK_HEIGHT = 57;
 
 const toneColor = (tone) => (tone === "danger" ? C.red : tone === "warning" ? C.amber : C.secondary);
 // 环/条用绘图墨色（中性 ink），文字才用次级色：同一个 tone 两套颜色
@@ -34,7 +36,9 @@ function cardActions(quota) {
       "Row",
       {
         key: "quota-retry",
-        height: 22,
+        // 高 20（原值 22）：标题行只有 20（L.titleRowHeight），22 会在行外上下各溢 1pt，
+        // 同一行右侧的刷新按钮与其它 chip（Chip / 筛选按钮）也都是 20。
+        height: 20,
         gap: 4,
         alignItems: "center",
         tw: `rounded-full px-2 bg-[${C.chip}]`,
@@ -60,8 +64,9 @@ function cardActions(quota) {
       height: 20,
       tw: "items-center justify-center",
       onClick: () => retryQuota(),
+      tooltip: t("quota.refresh"),
     },
-    [ICO({ name: "sync", size: 12, color: C.secondary })],
+    [ICO({ name: "refresh", size: 12, color: C.secondary, tw: `hover:text-[${C.text}]` })],
   );
 }
 
@@ -73,10 +78,10 @@ function overviewLeft(quota, loading) {
   const shown = counts.total > 0;
   const big = shown
     ? [
-        TX({ t: String(counts.attention), size: 44, mono: true, weight: "light", tracking: -2.64, tw: "leading-none" }),
-        TX({ t: `/${counts.total}`, size: 22, mono: true, weight: "light", color: C.secondary, tw: "leading-none mb-[7px] ml-[1px]" }),
+        TX({ t: String(counts.attention), size: 44, mono: true, weight: figureWeight(), tracking: -2.64, tw: "leading-none" }),
+        TX({ t: `/${counts.total}`, size: 22, mono: true, weight: figureWeight(), color: C.secondary, tw: "leading-none mb-[7px] ml-[1px]" }),
       ]
-    : [TX({ t: "—", size: 44, weight: "light", color: C.empty, tw: "leading-none" })];
+    : [TX({ t: "—", size: 44, weight: figureWeight(), color: C.empty, tw: "leading-none" })];
   // 读取中不写「还没有要看的订阅」：那是否定结论，不是未定
   const caption = shown ? t("quota.attention") : loading ? "" : t("quota.empty");
 
@@ -116,7 +121,9 @@ function barRow(item, quota) {
       ? 100 - primary.atReset
       : primary.atReset
     : undefined;
-  return h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[2px]" }, [
+  // 条的上缝 1（原值 2）：名称行 18 + 1.5 + 条 16 + 1 = pitch 36.5，与 messageLine 的 mt 1 一致；
+  // 取 2 时每行实际 37.5，四行共 150 > body 148，末行底部被 Scroll 裁掉 2pt。
+  return h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[1px]" }, [
     {
       type: "Canvas",
       key: `quota-bar-${item.id}`,
@@ -136,18 +143,17 @@ function barRow(item, quota) {
   ]);
 }
 
-// 取不到额度时：进度条位置留空轨道，原因文字放到右侧评论列（与「余量 15%」同一列）。
-// 上游是把原因画在条位置（规格 §5），这里按实际观感调整：右侧一列更整齐，也不挤掉产品名。
-function messageRow(item) {
+// 取不到额度时：原因写在**产品名称下面**（左对齐，与名称文字对齐），
+// 不再占右侧评论列——那里一右对齐就贴到卡片边，和名称也对不上。
+// 工具有 mark 时名称缩进 20（13 + 7），没有 mark 就从左缘起。
+function messageLine(item, indented) {
   const message = item.message || {};
-  return h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[2px]" }, [
-    { type: "Spacer" },
+  return h("Row", { height: 16, alignItems: "center", tw: indented ? "pl-[20px] mt-[1px]" : "mt-[1px]" }, [
     TX({
       t: message.title || "",
       size: 11,
       color: message.kind === "error" ? C.red : C.secondary,
       singleLine: true,
-      tw: `w-[${RIGHT_WIDTH}px] text-right`,
       tooltip: [message.title, message.reason, message.hint].filter(Boolean).join(" · "),
     }),
   ]);
@@ -175,7 +181,7 @@ function productRow(item, quota) {
       tw: "shrink-0",
       onClick: () => selectQuota(item.id),
     },
-    [nameLine, hasBar ? barRow(item, quota) : messageRow(item)],
+    [nameLine, hasBar ? barRow(item, quota) : messageLine(item, Boolean(mark))],
   );
 }
 
@@ -186,7 +192,7 @@ function placeholderRows() {
       h("Row", { height: 18, alignItems: "center", tw: "mt-[1.5px]" }, [
         h("Box", { width: 50, height: 10, radius: 3, tw: `bg-[${C.placeholder}]` }),
       ]),
-      h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[2px]" }, [
+      h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[1px]" }, [
         h("Box", { width: BAR.width, height: 5, radius: 2.5, tw: `bg-[${C.placeholder}]` }),
       ]),
     ]),
@@ -240,8 +246,8 @@ function ringBlock(item, quota) {
         ? { type: "Spinner", props: { tw: `size-[22px] text-[${C.secondary}]` } }
         : null,
       h("Row", { height: 44, alignItems: "end", ...(item.status === "loading" ? { tw: "hidden" } : {}) }, [
-        TX({ t: primary.valueText, size: 44, mono: true, weight: "light", tracking: -2.64, tw: "leading-none" }),
-        TX({ t: "%", size: 22, mono: true, weight: "light", color: C.secondary, tw: "leading-none mb-[7px]" }),
+        TX({ t: primary.valueText, size: 44, mono: true, weight: figureWeight(), tracking: -2.64, tw: "leading-none" }),
+        TX({ t: "%", size: 22, mono: true, weight: figureWeight(), color: C.secondary, tw: "leading-none mb-[7px]" }),
       ]),
       h("Row", { height: 14, gap: 4, alignItems: "center" }, [
         TX({ t: caption, size: 11, mono: true, color: C.secondary, tracking: 1.1, tw: "leading-none" }),
@@ -258,24 +264,40 @@ function resetBlock(view) {
   ]);
 }
 
+// 单品态的额度窗口：两行一块——上面「标签 + 20pt 百分比 + 预测」，下面重置时间。
+// 原来一行横排（标签 11pt、百分比 13pt、预测、重置）信息散成四段，且只有 30 高，
+// 塞进 148 的 body 里显得上重下空；两行块把百分比抬到 20pt，垂直居中后与左列环平衡。
+// 块内容 = 24（标签行）+ 4 + 5（额度条）+ 4 + 16（重置）= 53；第 2 块起前面多一条分隔（1 + 下 3 = 4），
+// 所以块高固定 57 是**含分隔的节距**，内层容器只能占 53——两者都取 57 时第 2 块起会溢出 4pt。
+const WINDOW_SEPARATOR_HEIGHT = 4;
+
 function windowRow(view, index, labelWidth) {
+  const pct = Math.max(0, Math.min(100, Number.parseFloat(view.valueText) || 0));
+  const barWidth = 200;
   const children = [
-    h("Row", {
-      height: 30,
-      gap: 8,
-      alignItems: "center",
+    h("Column", {
+      height: WINDOW_BLOCK_HEIGHT - WINDOW_SEPARATOR_HEIGHT,
+      gap: 4,
       // 悬停看细节：窗口时长 + 重置时刻（数字本身太小，靠 tooltip 补足「查看」信息）
       ...(view.tooltip ? { tooltip: view.tooltip } : {}),
     }, [
-      TX({ t: view.label, size: 11, mono: true, color: C.secondary, tw: `w-[${labelWidth}px]` }),
-      TX({ t: `${view.valueText}%`, size: 13, mono: true, weight: "medium", tw: "w-[52px]" }),
-      TX({ t: view.forecast, size: 11, color: toneColor(view.comment.tone) }),
-      { type: "Spacer" },
-      resetBlock(view),
+      h("Row", { height: 24, gap: 8, alignItems: "end" }, [
+        TX({ t: view.label, size: 11, mono: true, color: C.secondary, tw: `w-[${labelWidth}px]` }),
+        TX({ t: `${view.valueText}%`, size: 20, mono: true, weight: "medium", tw: "leading-none" }),
+        TX({ t: view.forecast, size: 11, color: toneColor(view.comment.tone) }),
+      ]),
+      // 一条静默的额度条：只有百分比时右侧太单薄，给一个与概览态同源的进度参照。
+      // 底轨用 ink 9%（与环的空轨同一档），已用段用 tone 色。
+      h("Row", { height: 5, width: barWidth, tw: `rounded-full overflow-hidden bg-[${inkAlpha(0.09)}]` }, [
+        h("Box", { width: Math.round((barWidth * pct) / 100), height: 5, tw: `bg-[${ringColor(view.comment.tone)}]` }),
+      ]),
+      h("Row", { height: 16, gap: 4, alignItems: "center", tw: `pl-[${labelWidth + 8}px]` }, [resetBlock(view)]),
     ]),
   ];
-  if (index > 0) children.unshift({ type: "Box", props: { height: 1, tw: `bg-[${C.menuLine}]` } });
-  return h("Column", { key: view.key, height: L.quotaWinRowHeight, gap: 0, tw: "shrink-0" }, children);
+  if (index > 0) {
+    children.unshift({ type: "Box", props: { height: 1, tw: `bg-[${C.menuLine}] mb-[${WINDOW_SEPARATOR_HEIGHT - 1}px]` } });
+  }
+  return h("Column", { key: view.key, height: WINDOW_BLOCK_HEIGHT, gap: 0, tw: "shrink-0" }, children);
 }
 
 // 标签列宽 = max(28, 实测 + 7)：同一张卡取各行最大值，百分比列才能在 52 处对齐
@@ -290,7 +312,13 @@ function singleBody(item, quota) {
   const rows = views.map((view, index) => windowRow(view, index, labelWidth));
   return h("Row", { height: L.quotaBodyHeight }, [
     h("Box", { width: L.leadingColumnWidth, height: L.quotaBodyHeight }, [ringBlock(item, quota)]),
-    h("Scroll", { width: RIGHT_WIDTH, height: L.quotaBodyHeight }, h("Column", { gap: 0 }, rows)),
+    // 右侧内容靠左对齐，只垂直居中。不用 Scroll：窗口最多 2–3 个，148 足够，
+    // 而 Scroll 会把不足宽度的内容水平居中（环与文字之间空出一大段）。
+    h("Column", { width: RIGHT_WIDTH, height: L.quotaBodyHeight, gap: 0, alignItems: "start" }, [
+      { type: "Spacer" },
+      h("Column", { gap: 0 }, rows),
+      { type: "Spacer" },
+    ]),
   ]);
 }
 

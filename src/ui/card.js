@@ -35,6 +35,8 @@ function models(v) {
   return `<div class="models">${list.map(modelRow).join("")}</div>`;
 }
 
+// 分享卡固定用深色（与面板外观无关）：导出的 PNG 是发给别人的品牌卡，
+// 深底才和 vibefriends.com 的截图一致，不跟 macOS 深浅色切换。
 export function cardHTML(v) {
   const period = cardPeriod(v);
   return `<!doctype html>

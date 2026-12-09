@@ -2,6 +2,7 @@
 // 左「Vibe Usage」，右侧三入口间距 16（网页版 ↗ / 排行榜 ↗ / 分享）。
 
 import { t } from "../i18n.js";
+import { state } from "../state.js";
 import { C, ICO, L, TX, h } from "./theme.js";
 import { LINKS } from "./labels.js";
 import { copyPanel } from "../share.js";
@@ -13,7 +14,8 @@ function webLink(label, url) {
   ]);
 }
 
-// 分享：截图 → 剪贴板（顶部入口，与右键菜单里的「复制面板图」同一个动作）
+// 分享：截图 → 剪贴板（顶部入口，与右键菜单里的「复制面板图」同一个动作）。
+// 生成期间换成 spinner：点下去没反馅会让人以为没生效。
 function shareButton() {
   return h(
     "Row",
@@ -24,7 +26,11 @@ function shareButton() {
       tw: "items-center justify-center",
       onClick: () => copyPanel(),
     },
-    [ICO({ name: "share", size: 12, color: C.secondary })],
+    [
+      state.sharing
+        ? { type: "Spinner", props: { tw: `size-[12px] text-[${C.secondary}]` } }
+        : ICO({ name: "share", size: 12, color: C.secondary }),
+    ],
   );
 }
 

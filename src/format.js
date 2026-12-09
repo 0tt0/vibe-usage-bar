@@ -127,8 +127,116 @@ export function axisValue(kind, v) {
     return money(v);
   }
   if (kind === "tokens") return tokens(v);
+  // 缓存读和总 Token 同一种写法（个数 + K/M/B）
+  if (kind === "cached") return tokens(v);
   if (kind === "active") return duration(v);
   return "";
+}
+
+// ---- 四个大数字（近期消耗卡）----
+// 和曲线峰值 / hover / 详情不同：这四个数字一律一位小数、四舍五入，整数也补 .0。
+// 上游对照 RecentUsageDisplay.swift 的 RecentUsageNumber（bigCost / bigTokens / bigDuration / parts）。
+// 语言显式传参（"zh" / "en"），不读全局状态。
+
+// 整数 tenths（十分位）直接拼字，绕过浮点：73 → "7.3"
+function tenthsText(tenths) {
+  return `${Math.floor(tenths / 10)}.${tenths % 10}`;
+}
+
+// Σ 费用：二进制累加会攒噪声（0.5+0.42+0.41+0.12 → 1.4499999999999997），
+// 每加一次都归一成 15 位有效数字的十进制，figureCost 才能把 1.45 的中点进位成 $1.5。
+export function addCost(a, b) {
+  const sum = a + b;
+  return Number.isFinite(sum) ? Number(sum.toPrecision(15)) : sum;
+}
+
+// 44.5 → "$44.5"；1027 → "$1027.0"；没花钱 "$0.0"；花了但不到 0.05 "<$0.1"
+export function figureCost(usd) {
+  if (!isNum(usd) || usd <= 0) return "$0.0";
+  // 先读成 15 位有效数字的十进制再放大 10 倍：0.35×3 = 1.0499999999999998 的噪声要先消失，
+  // 否则 Math.round 会把 1.05 的中点舍下去。
+  const tenths = Math.round(Number(usd.toPrecision(15)) * 10);
+  return tenths === 0 ? "<$0.1" : `$${tenthsText(tenths)}`;
+}
+
+// zh 万 / 亿，其他 K / M / B；都写一位小数
+const FIGURE_TOKEN_STEPS = {
+  zh: [
+    [1e4, "万"],
+    [1e8, "亿"],
+  ],
+  en: [
+    [1e3, "K"],
+    [1e6, "M"],
+    [1e9, "B"],
+  ],
+};
+
+// 850 → "0.1万"（en "0.9K"）；65532100 → "6553.2万"；99999999 → "1.0亿"（进位换级）；0 → "0.0"
+export function figureTokens(n, lang) {
+  if (!isNum(n) || n <= 0) return "0.0";
+  const steps = lang === "zh" ? FIGURE_TOKEN_STEPS.zh : FIGURE_TOKEN_STEPS.en;
+  // 整数 half-up：n*10/factor 四舍五入到十分位，全程不出现浮点比较
+  const tenths = index => Math.floor((n * 10 + steps[index][0] / 2) / steps[index][0]);
+  // 从 n 够得到的最大一级起步；一级都不够（850 这种）就留在最小一级，写成 0.1万 / 0.9K
+  let step = 0;
+  for (let index = steps.length - 1; index >= 0; index -= 1) {
+    if (n >= steps[index][0]) {
+      step = index;
+      break;
+    }
+  }
+  // 先算 tenths 再进位换级：99999999 在万级算成 10000.0 万，才换成 1.0 亿
+  while (step + 1 < steps.length && tenths(step) >= (10 * steps[step + 1][0]) / steps[step][0]) step += 1;
+  const value = tenths(step);
+  return value === 0 ? `<0.1${steps[step][1]}` : tenthsText(value) + steps[step][1];
+}
+
+// 一律按小时写一位小数：3600 → "1.0h"；13320 → "3.7h"；不到 3 分钟 "<0.1h"；0 → "0.0h"
+export function figureDuration(sec) {
+  if (!isNum(sec) || sec <= 0) return "0.0h";
+  const tenths = Math.floor((sec * 10 + 1800) / 3600);
+  return tenths === 0 ? "<0.1h" : `${tenthsText(tenths)}h`;
+}
+
+// 前导符号、整数、小数、单位各自成段，供 UI 分别排版字号
+const FIGURE_NON_NUMBER = /^[^\d\s]+/;
+const FIGURE_INTEGER = /^[\d,]+/;
+const FIGURE_FRACTION = /^\.\d+/;
+
+// "$44.5" → [$, 44, 5] 三段；"6553.2万" → [6553, 2, 万]；全串无 ASCII 数字（"—"）→ 单段 integer
+export function figureParts(text) {
+  const value = String(text ?? "");
+  if (!/[0-9]/.test(value)) return [{ text: value, role: "integer" }];
+  const parts = [];
+  let rest = value;
+  const symbol = FIGURE_NON_NUMBER.exec(rest);
+  if (symbol) {
+    parts.push({ text: symbol[0], role: "symbol" });
+    rest = rest.slice(symbol[0].length);
+  }
+  while (rest) {
+    const integer = FIGURE_INTEGER.exec(rest);
+    if (integer) {
+      parts.push({ text: integer[0], role: "integer" });
+      rest = rest.slice(integer[0].length);
+      continue;
+    }
+    const fraction = FIGURE_FRACTION.exec(rest);
+    if (fraction) {
+      parts.push({ text: fraction[0].slice(1), role: "fraction" });
+      rest = rest.slice(fraction[0].length);
+      continue;
+    }
+    if (rest[0] === " ") {
+      rest = rest.slice(1);
+      continue;
+    }
+    const unit = FIGURE_NON_NUMBER.exec(rest);
+    parts.push({ text: unit[0], role: "unit" });
+    rest = rest.slice(unit[0].length);
+  }
+  return parts;
 }
 
 export function clockLabel(date, tz) {

@@ -6,8 +6,9 @@ import { C, L, inkAlpha } from "./theme.js";
 export const PLOT = {
   axisHeight: 18,
   axisGap: 2,
-  width: L.cardContentWidth - L.leadingColumnWidth, // 464 − 160 = 304
-  height: L.cardBodyHeight - 18 - 2, // 148 − axisHeight − axisGap = 128
+  // 曲线与四格数字条同宽：464（上游 RecentUsageStrip.width = 面板内文字宽）
+  width: L.cardContentWidth,
+  height: L.stripCurveHeight, // 128（RecentUsageStripLayout.stripCurveHeight）
   peakY: 18.5, // labelBottom 14 + markerRadius 4 + 0.5
   zeroY: 126.5, // height − 1.5
   endDotRadius: 3,

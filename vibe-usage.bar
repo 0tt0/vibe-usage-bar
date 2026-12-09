@@ -1,7 +1,7 @@
 <bar protocol-version="0"
      id="vibe-usage"
      title="Vibe Usage"
-     version="0.2.0"
+     version="0.3.0"
      license="MIT"
      category="ai"
      refresh="2m"
@@ -96,7 +96,7 @@
 
   <docs><![CDATA[Reads your usage from vibefriends.com with the API key of the vibe-usage CLI: leave the key empty to use ~/.vibe-usage/config.json, or paste one in settings. Costs, tokens, active time and the trend curve follow the selected period (today, 24H, 7D, 30D, 90D). The panel language follows Metrix.Bar's display language.]]><locale lang="zh-Hans"><![CDATA[数据来自 vibefriends.com，用 vibe-usage CLI 的 API Key 读取：留空即读本机 ~/.vibe-usage/config.json，也可在设置里粘贴。费用、Token、活跃时长与趋势曲线跟随所选周期（今天 / 24H / 7D / 30D / 90D）。界面语言跟随 Metrix.Bar 显示语言。]]></locale></docs>
 
-  <script apis="intl clipboard screenshot dialog shell notification html localStorage"><![CDATA[
+  <script apis="intl clipboard screenshot dialog shell notification html localStorage match-media"><![CDATA[
 // src/tz.js
 var formatters = /* @__PURE__ */ new Map();
 function formatter(key, tz, options) {
@@ -257,8 +257,88 @@ function axisValue(kind, v) {
     return money(v);
   }
   if (kind === "tokens") return tokens(v);
+  if (kind === "cached") return tokens(v);
   if (kind === "active") return duration(v);
   return "";
+}
+function tenthsText(tenths) {
+  return `${Math.floor(tenths / 10)}.${tenths % 10}`;
+}
+function addCost(a, b) {
+  const sum = a + b;
+  return Number.isFinite(sum) ? Number(sum.toPrecision(15)) : sum;
+}
+function figureCost(usd) {
+  if (!isNum(usd) || usd <= 0) return "$0.0";
+  const tenths = Math.round(Number(usd.toPrecision(15)) * 10);
+  return tenths === 0 ? "<$0.1" : `$${tenthsText(tenths)}`;
+}
+var FIGURE_TOKEN_STEPS = {
+  zh: [
+    [1e4, "\u4E07"],
+    [1e8, "\u4EBF"]
+  ],
+  en: [
+    [1e3, "K"],
+    [1e6, "M"],
+    [1e9, "B"]
+  ]
+};
+function figureTokens(n, lang2) {
+  if (!isNum(n) || n <= 0) return "0.0";
+  const steps = lang2 === "zh" ? FIGURE_TOKEN_STEPS.zh : FIGURE_TOKEN_STEPS.en;
+  const tenths = (index) => Math.floor((n * 10 + steps[index][0] / 2) / steps[index][0]);
+  let step = 0;
+  for (let index = steps.length - 1; index >= 0; index -= 1) {
+    if (n >= steps[index][0]) {
+      step = index;
+      break;
+    }
+  }
+  while (step + 1 < steps.length && tenths(step) >= 10 * steps[step + 1][0] / steps[step][0]) step += 1;
+  const value = tenths(step);
+  return value === 0 ? `<0.1${steps[step][1]}` : tenthsText(value) + steps[step][1];
+}
+function figureDuration(sec) {
+  if (!isNum(sec) || sec <= 0) return "0.0h";
+  const tenths = Math.floor((sec * 10 + 1800) / 3600);
+  return tenths === 0 ? "<0.1h" : `${tenthsText(tenths)}h`;
+}
+var FIGURE_NON_NUMBER = /^[^\d\s]+/;
+var FIGURE_INTEGER = /^[\d,]+/;
+var FIGURE_FRACTION = /^\.\d+/;
+function figureParts(text3) {
+  const value = String(text3 ?? "");
+  if (!/[0-9]/.test(value)) return [{ text: value, role: "integer" }];
+  const parts2 = [];
+  let rest = value;
+  const symbol = FIGURE_NON_NUMBER.exec(rest);
+  if (symbol) {
+    parts2.push({ text: symbol[0], role: "symbol" });
+    rest = rest.slice(symbol[0].length);
+  }
+  while (rest) {
+    const integer = FIGURE_INTEGER.exec(rest);
+    if (integer) {
+      parts2.push({ text: integer[0], role: "integer" });
+      rest = rest.slice(integer[0].length);
+      continue;
+    }
+    const fraction = FIGURE_FRACTION.exec(rest);
+    if (fraction) {
+      parts2.push({ text: fraction[0].slice(1), role: "fraction" });
+      rest = rest.slice(fraction[0].length);
+      continue;
+    }
+    if (rest[0] === " ") {
+      rest = rest.slice(1);
+      continue;
+    }
+    const unit = FIGURE_NON_NUMBER.exec(rest);
+    parts2.push({ text: unit[0], role: "unit" });
+    rest = rest.slice(unit[0].length);
+  }
+  return parts2;
 }
 function clockLabel(date, tz) {
   const p = parts(date, formatter("clock", tz, { hour: "numeric", minute: "2-digit", hourCycle: "h23" }));
@@ -293,6 +373,36 @@ async function appLocale() {
 function invalidate() {
   const metrix = host();
   if (metrix && typeof metrix.invalidate === "function") metrix.invalidate();
+}
+var DARK_QUERY = "(prefers-color-scheme: dark)";
+var scheme;
+var probed = false;
+var watching = false;
+function probeScheme() {
+  probed = true;
+  try {
+    if (typeof matchMedia !== "function") return null;
+    const query = matchMedia(DARK_QUERY);
+    return query && typeof query.matches === "boolean" ? query : null;
+  } catch {
+    return null;
+  }
+}
+function watchScheme(query) {
+  try {
+    if (typeof query.addEventListener === "function") query.addEventListener("change", invalidate);
+    else if (typeof query.addListener === "function") query.addListener(invalidate);
+  } catch {
+  }
+}
+function appearance() {
+  if (!probed) scheme = probeScheme();
+  if (!scheme) return "dark";
+  if (!watching) {
+    watching = true;
+    watchScheme(scheme);
+  }
+  return scheme.matches ? "dark" : "light";
 }
 async function canIUse(name) {
   const metrix = host();
@@ -386,6 +496,7 @@ try {
   if (typeof navigator !== "undefined" && String(navigator.language || "").toLowerCase().startsWith("zh")) lang = "zh";
 } catch {
 }
+var LANG = () => lang;
 function setLang(locale) {
   const tag = String(locale || "").toLowerCase();
   if (tag.startsWith("zh")) lang = "zh";
@@ -400,6 +511,12 @@ var I18N = {
     "footer.collapse": "\u6536\u8D77\u8BE6\u60C5",
     "footer.retry": "\u91CD\u8BD5",
     "footer.syncTooltip": "\u540C\u6B65\u7528\u91CF",
+    "footer.update": "\u66F4\u65B0\u6570\u636E",
+    "footer.retryUpdate": "\u91CD\u8BD5\u66F4\u65B0",
+    "footer.quit": "\u9000\u51FA",
+    "footer.syncing": "\u540C\u6B65\u4E2D",
+    "footer.never": "\u8FD8\u6CA1\u540C\u6B65\u8FC7",
+    "footer.syncError": "\u540C\u6B65\u51FA\u9519",
     "metric.cost": "\u9884\u4F30\u8D39\u7528",
     "metric.tokens": "\u603B Token",
     "metric.active": "\u6D3B\u8DC3\u65F6\u957F",
@@ -409,6 +526,12 @@ var I18N = {
     "\u73AF\u6BD4": "\u73AF\u6BD4",
     "metric.work": "AI \u5DE5\u65F6",
     "compare.flat": "\u6301\u5E73",
+    "figure.cost": "\u9884\u4F30\u8D39\u7528",
+    "figure.tokens": "\u603B Token",
+    "figure.cached": "\u7F13\u5B58 Token",
+    "figure.cachedHint": "\u7F13\u5B58\u8BFB\u53D6\uFF0C\u4E0D\u542B\u7F13\u5B58\u5199\u5165",
+    "figure.active": "\u6D3B\u8DC3\u65F6\u957F",
+    "details.toggle": "\u8BE6\u60C5",
     "range.today": "\u4ECA\u5929",
     "range.24h": "24H",
     "range.7d": "7D",
@@ -541,6 +664,12 @@ var I18N = {
     "footer.collapse": "Hide details",
     "footer.retry": "Retry",
     "footer.syncTooltip": "Sync usage",
+    "footer.update": "Update",
+    "footer.retryUpdate": "Retry update",
+    "footer.quit": "Quit",
+    "footer.syncing": "Syncing",
+    "footer.never": "Not synced yet",
+    "footer.syncError": "Sync failed",
     "metric.cost": "Est. cost",
     "metric.tokens": "Total tokens",
     "metric.active": "Active time",
@@ -550,6 +679,12 @@ var I18N = {
     "\u73AF\u6BD4": "vs prev",
     "metric.work": "AI time",
     "compare.flat": "Flat",
+    "figure.cost": "Est. cost",
+    "figure.tokens": "Total tokens",
+    "figure.cached": "Cached tokens",
+    "figure.cachedHint": "Cache reads only, no cache writes",
+    "figure.active": "Active time",
+    "details.toggle": "Details",
     "range.today": "Today",
     "range.24h": "24H",
     "range.7d": "7D",
@@ -814,7 +949,7 @@ function scan(usage, { grid = null, tz, filters = null, heat = false } = {}) {
   for (const bucket of buckets) {
     const part = bucketTokens(bucket);
     const total = part.input + part.output + part.cached;
-    today2.cost += part.cost;
+    today2.cost = addCost(today2.cost, part.cost);
     today2.tokens += total;
     if (byDay) {
       const key = localDayKey(new Date(bucket.bucketStart), tz);
@@ -829,7 +964,7 @@ function scan(usage, { grid = null, tz, filters = null, heat = false } = {}) {
     slot.input += part.input;
     slot.output += part.output;
     slot.cached += part.cached;
-    slot.cost += part.cost;
+    slot.cost = addCost(slot.cost, part.cost);
     composition.input += part.input;
     composition.output += part.output;
     composition.cached += part.cached;
@@ -848,10 +983,11 @@ function aggregate(grid, activity, tz) {
       grid.slots[index].work += num(period.workSeconds);
     }
   }
-  let cost = 0, tokenTotal = 0, active = 0, work = 0;
+  let cost = 0, tokenTotal = 0, cachedTotal = 0, active = 0, work = 0;
   for (const slot of grid.slots) {
-    cost += slot.cost;
+    cost = addCost(cost, slot.cost);
     tokenTotal += slot.input + slot.output + slot.cached;
+    cachedTotal += slot.cached;
     active += slot.active;
     work += slot.work;
   }
@@ -859,7 +995,10 @@ function aggregate(grid, activity, tz) {
   const root = { active: num(activity && activity.activeSeconds), work: num(activity && activity.workSeconds) };
   return {
     cost,
+    // 总 Token = 输入（含 5m/1h 缓存写入）+ 输出（含推理）+ 缓存读
     tokens: tokenTotal,
+    // 缓存只算读取（cachedInputTokens），不含上面输入里的缓存写入
+    cached: cachedTotal,
     // 活跃时长只有 activity 有去重口径；sessions 的 activeSeconds 是并发累加值
     // （实测 90 天合计 2237h，超过墙钟），用它回退会得到荒谬数字，所以缺失时置 null。
     active: hasSeries ? root.active > 0 ? root.active : active : null,
@@ -913,6 +1052,7 @@ function compareView(prevUsage, currentCost) {
 function seriesValues(grid, metric) {
   return grid.slots.map((slot) => {
     if (metric === "tokens") return slot.input + slot.output + slot.cached;
+    if (metric === "cached") return slot.cached;
     if (metric === "active") return slot.active;
     return slot.cost;
   });
@@ -1050,6 +1190,8 @@ function normalizeActivity(json) {
 var CACHE_PREFIX = "vibe-usage:v1:";
 var CACHE_TTL = 24 * 36e5;
 var EXPANDED_KEY = "vibe-usage:v1:expanded";
+var FIGURE_KEY = "vibe-usage:v1:figure";
+var FIGURES = ["cost", "tokens", "cached", "active"];
 function storage() {
   try {
     return typeof localStorage !== "undefined" && localStorage ? localStorage : null;
@@ -1092,6 +1234,24 @@ function writeExpanded(expanded2) {
   if (!store) return;
   try {
     store.setItem(EXPANDED_KEY, expanded2 ? "1" : "0");
+  } catch {
+  }
+}
+function readFigure() {
+  const store = storage();
+  if (!store) return "cost";
+  try {
+    const saved = store.getItem(FIGURE_KEY);
+    return FIGURES.includes(saved) ? saved : "cost";
+  } catch {
+    return "cost";
+  }
+}
+function writeFigure(figure) {
+  const store = storage();
+  if (!store) return;
+  try {
+    store.setItem(FIGURE_KEY, String(figure));
   } catch {
   }
 }
@@ -1406,8 +1566,13 @@ var state = {
   alertActivity: null,
   // 分享卡保存中的临时视图：{ src:"metrix-image://…" }。render() 据此把面板整块换成卡图
   card: null,
+  // 分享按钮生成面板图期间置 true：头部那个位置换成 spinner，否则点下去毫无反馈
+  // （截图 + 写剪贴板在 2x 下要几百毫秒）。
+  sharing: false,
   // 展开态：只在模块初始化读一次存储，之后 setter 只写
   expanded: readExpanded(),
+  // 曲线指标（四格数字条里选中哪一格）：同展开态，初始化读一次，之后 setter 只写
+  figure: readFigure(),
   // 每张分布卡自己的 Token / 费用 口径（源码在会话内保留，不随面板打开复位）
   distMetrics: { models: "tokens", sources: "tokens", projects: "tokens", hostnames: "tokens" },
   // 小组件固定显示「今天」，与面板当前周期无关
@@ -1465,6 +1630,18 @@ function toggleExpanded() {
   effects.commit();
   if (state.expanded) effects.loadHeat();
 }
+function setSharing(on) {
+  const next = Boolean(on);
+  if (state.sharing === next) return;
+  state.sharing = next;
+  effects.commit();
+}
+function selectFigure(id) {
+  if (id === state.figure || !FIGURES.includes(id)) return;
+  state.figure = id;
+  writeFigure(id);
+  effects.commit();
+}
 function toggleFilterMenu(open) {
   state.filterOpen = open === void 0 ? !state.filterOpen : Boolean(open);
   effects.commit();
@@ -1495,14 +1672,13 @@ function retryQuota() {
 }
 
 // src/derive.js
-var PEAK_Y = 18.5;
 var STATUS = { boot: "idle", loading: "loading", stale: "loading", ready: "ready", empty: "ready", error: "error" };
 function buildView() {
   const tz = timeZone();
   const grid = buildGrid(state.range, state.custom, tz, Date.now());
   const main = scan(state.usage, { grid, tz, filters: state.filters });
   const totals = aggregate(grid, state.activity, tz);
-  const hasData = totals.cost > 0 || totals.tokens > 0 || totals.active > 0 || (totals.work || 0) > 0;
+  const hasData = totals.cost > 0 || totals.tokens > 0 || totals.cached > 0 || totals.active > 0 || (totals.work || 0) > 0;
   const status = STATUS[state.phase] || "idle";
   const shown = (value, format) => hasData ? format(value) : "\u2014";
   const text3 = {
@@ -1511,13 +1687,35 @@ function buildView() {
     active: totals.active === null ? "\u2014" : shown(totals.active, duration)
   };
   const workText = totals.work === null ? "\u2014" : shown(totals.work, duration);
-  const values = seriesValues(grid, "cost");
-  const max = values.reduce((a, b) => Math.max(a, b), 0);
+  const usageEmpty = !hasData;
+  const activeEmpty = hasData && totals.active === 0;
+  const lang2 = LANG();
+  const figureText = (metric) => {
+    if (!hasData) return "\u2014";
+    if (metric === "cost") return figureCost(totals.cost);
+    if (metric === "tokens") return figureTokens(totals.tokens, lang2);
+    if (metric === "cached") return figureTokens(totals.cached, lang2);
+    return totals.active === null ? "\u2014" : figureDuration(totals.active);
+  };
+  const figureEntry = (metric) => ({ text: figureText(metric), muted: metric === "active" ? activeEmpty : usageEmpty });
+  const figures = {
+    cost: figureEntry("cost"),
+    tokens: figureEntry("tokens"),
+    cached: figureEntry("cached"),
+    active: figureEntry("active")
+  };
+  const values = seriesValues(grid, state.figure);
   const n = values.length;
-  const points = values.map((y, i) => ({ x: i === n - 1 ? 1 : (i + 0.5) / n, y }));
+  const slotX = (index) => index === n - 1 ? 1 : (index + 0.5) / n;
+  const points = values.map((y, i) => ({ x: slotX(i), y }));
   if (points.length) points.unshift({ x: 0, y: state.range === "24h" ? points[0].y : 0 });
   const series = hasData ? points : [];
-  const peak = hasData && max > 0 ? { value: max, label: axisValue("cost", max), y: PEAK_Y } : null;
+  let peakSlot = -1;
+  for (let i = 0; i < values.length; i += 1) {
+    if (peakSlot < 0 || values[i] > values[peakSlot]) peakSlot = i;
+  }
+  const max = peakSlot < 0 ? 0 : values[peakSlot];
+  const peak = hasData && max > 0 ? { value: max, label: axisValue(state.figure, max), x: slotX(peakSlot) } : null;
   const rows = [
     { key: "tokens", label: t("metric.short.tokens"), value: text3.tokens },
     { key: "active", label: t("metric.short.active"), value: text3.active },
@@ -1537,6 +1735,11 @@ function buildView() {
     tokens: { text: text3.tokens },
     active: { text: text3.active },
     work: { text: workText },
+    // 四格数字条：figure 是选中的指标，figures 是四格的文案 + 变淡，usageEmpty / activeEmpty 是变淡的两条依据
+    figure: state.figure,
+    figures,
+    usageEmpty,
+    activeEmpty,
     rows,
     series,
     axis: hasData ? buildAxis(grid, tz) : { start: "", ticks: [], end: "" },
@@ -2290,6 +2493,361 @@ function handleNotificationClick(tag) {
   return true;
 }
 
+// src/ui/theme.js
+import htm from "https://esm.sh/htm@3.1.1";
+var flatten = (list, out = []) => {
+  for (const c of list) {
+    if (Array.isArray(c)) flatten(c, out);
+    else if (c === null || c === void 0 || c === false || c === true || c === "") continue;
+    else out.push(c);
+  }
+  return out;
+};
+var h = (type, props, ...children) => {
+  const p = { ...props || {} };
+  const kids = flatten(children);
+  if (kids.length) p.children = kids;
+  if (typeof type === "function") return type(p);
+  const node3 = { type, props: p };
+  if (p.children) {
+    node3.children = p.children;
+    delete p.children;
+  }
+  return node3;
+};
+var html = htm.bind(h);
+var cls = (...parts2) => parts2.filter(Boolean).join(" ");
+var alpha = (hex, pct2) => `#${hex}${Math.round(pct2 / 100 * 255).toString(16).padStart(2, "0").toUpperCase()}`;
+function palette(name) {
+  const light = name === "light";
+  const text3 = light ? "171B1E" : "E7EBEE";
+  const ink = light ? "2C3136" : "EDE9E1";
+  return {
+    panel: light ? "#E4E6E9" : "#131619",
+    cardTop: light ? "#F4F5F7" : "#1E2227",
+    cardBottom: light ? "#EFF1F3" : "#181B1F",
+    // 卡片中间调：角落徽标靠它从图标块里「切」出来，值保持在 cardTop 与 cardBottom 之间。
+    badgeRing: light ? "#F2F3F5" : "#1C1F24",
+    // 浮层底板（筛选菜单 / 宿主 Modal）：深色是深底上的灰浮层；亮色是比 cardTop 再亮一档的近白，
+    // 描边从「黑 45%」换成 text 14%（深色描边在浅底上等于没有）。
+    blockTop: light ? "#FFFFFF" : "#2A2E34",
+    // 浮层底板渐变上端
+    blockBottom: light ? "#F7F8FA" : "#22262B",
+    // 浮层底板渐变下端
+    stroke: light ? alpha(text3, 12) : "#00000073",
+    // 浮层外描边（亮色 text 12%：14% 在近白底上偏脏）
+    text: `#${text3}`,
+    strong: alpha(text3, 86),
+    // 同步出错 / 菜单未选中项
+    secondary: alpha(text3, light ? 68 : 62),
+    // 次要文字 / 未选中 chip
+    tertiary: alpha(text3, light ? 56 : 50),
+    // 单位、$ 符号
+    empty: alpha(text3, light ? 46 : 30),
+    // 空态大数字
+    chip: alpha(text3, 10),
+    // chip 选中填充
+    chipDivider: alpha(text3, 16),
+    // chip 与筛选图标之间的竖线
+    placeholder: alpha(text3, 7),
+    // 加载灰块
+    dash: alpha(text3, 12),
+    // 峰值虚线
+    tick: alpha(text3, 20),
+    // 曲线上小刻度
+    baseline: alpha(text3, 8),
+    // 加载态基线
+    // 顶边高光只有深色有：亮色卡片改走「平底 + 顶部 260 渐变叠层」（见 Card），不描白边。
+    white: light ? "#FFFFFF00" : alpha("FFFFFF", 7),
+    // 卡片顶边高光（规格 0.4）
+    whiteFloating: light ? "#FFFFFF00" : alpha("FFFFFF", 8),
+    // 浮层顶边高光（规格 4.10）
+    ink: `#${ink}`,
+    // 曲线墨色
+    ink92: alpha(ink, 92),
+    // 描边
+    ink14: alpha(ink, 14),
+    // 零线
+    ink70: alpha(ink, 70),
+    // 配额卡的「预计」刻度（设计规格：text 70%）
+    ringOff: alpha(ink, 13),
+    // 环的未点亮段
+    amber: light ? "#AA691B" : "#D2BC8A",
+    // 琥珀 = 超前（brisk）
+    red: light ? "#B63B32" : "#E8796C",
+    // 红 = 快用完 / 同步出错
+    // 圆按钮选中面上的厂商 mark：深色主题用白（压在银灰面上），亮色主题用深（压在白面上）。
+    markOn: light ? "#171B1E" : "#FFFFFF",
+    // 订阅配额卡的圆按钮（上游没有这套压缩版 token，按井 / 面的关系推导）：
+    // 深色：井底比卡片更深、选中面比卡片更亮（银灰）、未选中面接近卡片。
+    // 亮色：井底 #D5D8DD 比卡片深；**选中 = 最白的实心面 + 深 mark + 满弧**，未选中面
+    // 压到灰色（#E6E9EC→#DADDE1），不再用「选中变深」那套——实机上看着像被禁用。
+    quotaWell: light ? "#D5D8DD" : "#121518",
+    // 圆按钮井底 r15
+    quotaFaceTopOn: light ? "#FFFFFF" : "#7C858E",
+    // 选中态面渐变上端
+    quotaFaceBottomOn: light ? "#F7F8FA" : "#4F565E",
+    quotaFaceTopOff: light ? "#E6E9EC" : "#272B30",
+    // 未选中面渐变（hover 用 #31363C→#25292D 未实现）
+    quotaFaceBottomOff: light ? "#DADDE1" : "#1C1F23",
+    quotaDot: light ? "#FFFFFF" : "#1D2025",
+    // 「注意点」白点的底（徽标环，跟着卡片中间调）
+    quotaDotOn: light ? "#171B1E" : "#D8D5CF",
+    // 「注意点」白点（新版是白点，不是琥珀；亮色反相成深点）
+    // 分布卡排名色：按位置给（第 4 名起用 text 透明度灰），只用于色块与环刻度，绝不用于文字。
+    // 亮色整体压暗一档，浅底上才分得开。
+    rank: light ? ["#3F6FA8", "#2F8B74", "#7C3F66", alpha(text3, 30)] : ["#608ECA", "#4EB397", "#9C5B88", alpha(text3, 26)],
+    menuLine: alpha(text3, 8),
+    // 菜单行 hover / 分隔线
+    well: light ? "#D5D8DD" : "#0D1013"
+    // 选中灯的井底
+  };
+}
+var themeName = "dark";
+var C = palette(themeName);
+function setTheme(name) {
+  const next = name === "light" ? "light" : "dark";
+  if (next === themeName) return false;
+  themeName = next;
+  Object.assign(C, palette(next));
+  return true;
+}
+function currentTheme() {
+  return themeName;
+}
+var textAlpha = (a) => alpha(C.text.slice(1, 7), Math.max(0, Math.min(1, a)) * 100);
+var inkAlpha = (a) => alpha(C.ink.slice(1, 7), Math.max(0, Math.min(1, a)) * 100);
+var figureWeight = () => themeName === "light" ? "normal" : "light";
+var L = {
+  panelWidth: 520,
+  cardInset: 12,
+  cardPadding: 16,
+  cardRadius: 10,
+  cardSpacing: 8,
+  // 标题行 → body；卡片之间
+  leadingColumnWidth: 160,
+  cardBodyHeight: 148,
+  headerGap: 4,
+  // 无「概览」行时标题下的 4pt 空白
+  titleRowHeight: 20,
+  // 近期消耗卡的四格数字条 + 全宽曲线（上游 RecentUsageStripLayout）：
+  // 条高 54 = 名称 14 + 数字 32 + 下边距 8；格步进 = 内容宽 / 4，格宽 = 步进 − 16（格间距）
+  stripTop: -2.5,
+  // 条比 body 顶端向上伸 2.5pt
+  stripNameHeight: 14,
+  stripValueHeight: 32,
+  stripBottom: 8,
+  stripGap: 10,
+  // 条 → 曲线
+  stripCurveHeight: 128,
+  stripColumnStep: 0,
+  // 派生：L.cardContentWidth / 4
+  stripColumnWidth: 0,
+  // 派生：step − 16
+  // body 244 = 条与曲线的 209.5（−2.5 + 54 + 10 + 128 + 20 轴行）+ 详情间距 14.5 + 详情行 20
+  usageBodyHeight: 244,
+  detailsGap: 14.5,
+  detailsRowHeight: 20,
+  // 分布卡（展开详情）：内容区 192 = 顶 4 + 环 88 + 12 + 4 行 × 22
+  distBodyHeight: 192,
+  distRowHeight: 22,
+  ringSize: 88,
+  ringTop: 4,
+  // 环距内容顶
+  ringToRows: 12,
+  // 环 → 列表
+  // 概览行（新版面板 ModernPanelChrome.swift:75-140）+ 订阅配额卡
+  overviewHeight: 34,
+  // 行高（灯 + 30pt 圆按钮 + 齿轮）
+  overviewGap: 4,
+  // 行下边距；1:1 复刻后总高正好是宿主上限 640，比上游省 8（12 → 4）
+  quotaButton: 30,
+  // 圆按钮边长
+  quotaButtonGap: 6,
+  // 按钮间距
+  quotaBodyHeight: 148,
+  // 卡 body 固定高（与近期消耗卡同高，内容超了走 Scroll）
+  quotaRingSize: 112,
+  // 规格 148 在 flyout 里偏大，按 §6 允许的 104–112 压缩
+  quotaRowPitch: 36.5,
+  // 概览行 pitch：4 行必须塞进 148 的 body（4×36.5=146），否则第 4 行的说明会被裁掉
+  quotaBarWidth: 0,
+  // 派生：右列 − 评论列 50 − 12
+  quotaCommentWidth: 50,
+  quotaWinRowHeight: 31
+  // 单品态额度行高
+};
+L.textInset = L.cardInset + L.cardPadding;
+L.headerHeight = 12 + L.titleRowHeight + 8;
+L.footerHeight = 10 + 18 + 10;
+L.cardWidth = L.panelWidth - L.cardInset * 2;
+L.cardContentWidth = L.cardWidth - L.cardPadding * 2;
+L.stripColumnStep = L.cardContentWidth / 4;
+L.stripColumnWidth = L.stripColumnStep - 16;
+L.quotaBarWidth = L.cardContentWidth - L.leadingColumnWidth - L.quotaCommentWidth - 12;
+L.cardHeight = L.cardPadding * 2 + L.titleRowHeight + L.cardSpacing + L.cardBodyHeight;
+L.usageCardHeight = L.cardPadding * 2 + L.titleRowHeight + L.cardSpacing + L.usageBodyHeight;
+L.overviewHeight_total = L.overviewHeight + L.overviewGap;
+L.quotaCardHeight = L.cardPadding * 2 + L.titleRowHeight + L.cardSpacing + L.quotaBodyHeight;
+L.panelHeight = L.headerHeight + L.headerGap + L.overviewHeight_total + L.quotaCardHeight + L.cardSpacing + L.usageCardHeight + L.footerHeight;
+L.distGridWidth = 460;
+L.distCardWidth = (L.distGridWidth - L.cardSpacing) / 2;
+L.distCardHeight = L.cardPadding * 2 + L.titleRowHeight + L.cardSpacing + L.distBodyHeight;
+L.distRowInner = L.distCardWidth - L.cardPadding * 2;
+L.distGridInset = 0;
+var glyph = (d, width = 1.4) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+var glyph24 = (d, width = 1.6) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+var GLYPH = {
+  arrowUpRight: glyph("M3.6 8.4 8.4 3.6M4.9 3.6h3.5v3.5", 1.5),
+  chevronDown: glyph("M2.6 4.4 6 7.8l3.4-3.4", 1.6),
+  chevronUp: glyph("M2.6 7.6 6 4.2l3.4 3.4", 1.6),
+  chevronRight: glyph("M4.4 2.6 7.8 6l-3.4 3.4", 1.6),
+  filter: glyph("M1.2 3.4h9.6M3.2 6h5.6M5 8.6h2", 1.2),
+  sync: glyph("M4 2.6v6.8M1.7 5 4 2.6 6.3 5M8 9.4V2.6M5.7 7 8 9.4l2.3-2.4", 1.4),
+  // 刷新（循环箭头）：配额卡标题右边那个按钮用它，不再是上下双箭头的 sync（看起来像「交换」）
+  refresh: glyph("M9.9 4.2A4.1 4.1 0 1 0 10.1 6M9.9 1.5v2.7H7.2", 1.2),
+  share: glyph("M6 1.5v5.4M4.1 3.2 6 1.3l1.9 1.9M2.4 5.6H1.7v4.9h8.6V5.6h-.7", 1.2),
+  alert: glyph("M6 1.4a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 0 0 0-9.2M6 3.6v2.9M6 8.3v.15", 1.2),
+  dot: glyph("M6 6v.01", 2),
+  // 齿轮：直接用 lucide 的 settings 路径（24 画框），手挤 12 画框会画成太阳
+  gear: glyph24("M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z", 1.7)
+};
+var SvgIcon = ({ svg, size = 12, color = C.text, tw = "" }) => {
+  const props = { svg, fontSize: size, textColor: color };
+  if (tw) props.tw = tw;
+  return { type: "Icon", props };
+};
+var TX = ({ t: t2, size = 13, color = C.text, mono = false, weight, tracking, hover, tw = "", ...rest }) => {
+  const props = {
+    text: t2 == null ? "" : String(t2),
+    fontSize: size,
+    tw: cls(
+      mono && "font-mono",
+      weight && `font-${weight}`,
+      "whitespace-nowrap",
+      `text-[${color}]`,
+      hover && `hover:text-[${hover}]`,
+      tw
+    )
+  };
+  if (tracking !== void 0) props.letterSpacing = tracking;
+  return { type: "Text", props: { ...props, ...rest } };
+};
+var ICO = ({ name, size = 12, color = C.secondary, opacity, tw = "" }) => {
+  const props = { svg: GLYPH[name] || GLYPH.dot, fontSize: size, textColor: color };
+  const classes = cls(opacity !== void 0 && `opacity-[${opacity}]`, tw);
+  if (classes) props.tw = classes;
+  return { type: "Icon", props };
+};
+var TopHighlight = ({ radius = L.cardRadius, color = C.white }) => ({
+  type: "Box",
+  props: { tw: `absolute left-0 right-0 top-0 h-px rounded-t-[${radius}px] bg-[${color}]` }
+});
+var Card = ({
+  children = [],
+  tw = "",
+  pad = L.cardPadding,
+  radius = L.cardRadius,
+  variant = "base",
+  border = false,
+  ...rest
+}) => {
+  const floating = variant === "floating";
+  const light = !floating && currentTheme() === "light";
+  const shadow = floating ? light ? (
+    // 亮色浮层：黑 50% 在浅底上发脏，换成 text 14% 的柔投影，浮起但不沉重
+    { x: 0, y: 6, blur: 14, spread: 0, color: textAlpha(0.14) }
+  ) : { x: 0, y: 8, blur: 11, spread: 0, color: "#00000080" } : light ? { x: 0, y: 1, blur: 1, spread: 0, color: textAlpha(0.1) } : { x: 0, y: 1, blur: 1, spread: 0, color: "#00000073" };
+  return {
+    type: "Box",
+    props: {
+      ...rest,
+      radius,
+      padding: pad,
+      tw: cls("relative overflow-hidden", border && `border border-[${C.stroke}]`, tw),
+      ...light ? { background: C.cardBottom } : { linearGradient: floating ? { from: C.blockTop, to: C.blockBottom, angle: 180 } : { from: C.cardTop, to: C.cardBottom, angle: 180 } },
+      shadow
+    },
+    children: [
+      light ? null : TopHighlight({ radius, color: floating ? C.whiteFloating : C.white }),
+      ...flatten([children])
+    ].filter(Boolean)
+  };
+};
+var CardTitle = ({ title, children }) => h(
+  "Row",
+  { height: L.titleRowHeight, gap: 8, alignItems: "center" },
+  TX({ t: title, size: 13, weight: "semibold", color: C.secondary }),
+  { type: "Spacer" },
+  children
+);
+var Chip = ({ label, selected = false, mono = false, onClick }) => h(
+  "Row",
+  {
+    height: 20,
+    // chip 高 20（与标题行同高）
+    tw: cls("rounded-full px-2 items-center justify-center", selected && `bg-[${C.chip}]`),
+    onClick
+  },
+  TX({
+    t: label,
+    size: 11,
+    mono,
+    weight: selected ? "medium" : void 0,
+    color: selected ? C.text : C.secondary,
+    tw: "leading-none",
+    hover: C.text
+  })
+);
+var Hairline = ({ vertical = false, length, color, dashed = false, tw = "" }) => {
+  const props = vertical ? { width: 1 } : { height: 1 };
+  if (length !== void 0) props[vertical ? "height" : "width"] = length;
+  props.tw = cls(dashed ? `border-t border-dashed border-[${color}]` : `bg-[${color}]`, tw);
+  return { type: "Box", props };
+};
+var Abs = (tw, children, props = {}) => {
+  const node3 = { type: "Box", props: { ...props, tw: `absolute ${tw}`.trim() } };
+  const kids = flatten([children]);
+  if (kids.length) node3.children = kids;
+  return node3;
+};
+var Center = (tw, children) => {
+  const node3 = { type: "Row", props: { tw: `absolute inset-0 justify-center items-center ${tw}`.trim() } };
+  const kids = flatten([children]);
+  if (kids.length) node3.children = kids;
+  return node3;
+};
+var MONO_ADVANCE = 7.5;
+var SWATCH = 7;
+var PERCENT_W = 32;
+var ROW_TRAILING = 0;
+var NAME_MIN = 40;
+var nameWidth = (valueText, inner) => Math.max(NAME_MIN, inner - (SWATCH + 7 + 8 + PERCENT_W + ROW_TRAILING) - Math.ceil(String(valueText).length * MONO_ADVANCE) - 1);
+var nameText = (label, width) => ({
+  type: "Text",
+  props: {
+    text: label == null ? "" : String(label),
+    fontSize: 13,
+    width,
+    truncateMiddle: true,
+    tw: `font-medium truncate text-[${C.text}]`
+  }
+});
+var MetricRow = ({ label, value, pct: pct2, color, onClick, height = L.distRowHeight, inner = L.distRowInner }) => {
+  const valueText = String(value);
+  const width = nameWidth(valueText, inner);
+  const props = { height, gap: 0, alignItems: "center", paddingRight: L.cardPadding, tw: "shrink-0" };
+  if (onClick) props.onClick = onClick;
+  return h("Row", props, [
+    h("Box", { width: SWATCH, height: SWATCH, radius: 2, tw: `mr-[7px] bg-[${color}]` }),
+    typeof label === "function" ? label(width) : nameText(label, width),
+    h("Box", { width: 8 }),
+    TX({ t: valueText, size: 13, mono: true, weight: "medium", tracking: -0.26 }),
+    { type: "Spacer" },
+    TX({ t: pct2, size: 11, mono: true, color: C.secondary, tw: `w-[${PERCENT_W}px] text-right` })
+  ]);
+};
+
 // src/brand-mark.js
 var U_PATH = "M231.612 186.854H221.856V177.098H231.612V186.854ZM231.612 196.61H221.856V186.854H231.612V196.61ZM231.612 206.366H221.856V196.61H231.612V206.366ZM231.612 216.122H221.856V206.366H231.612V216.122ZM231.612 225.878H221.856V216.122H231.612V225.878ZM231.612 235.634H221.856V225.878H231.612V235.634ZM231.612 245.39H221.856V235.634H231.612V245.39ZM231.612 255.146H221.856V245.39H231.612V255.146ZM231.612 264.902H221.856V255.146H231.612V264.902ZM231.612 274.659H221.856V264.902H231.612V274.659ZM231.612 284.415H221.856V274.659H231.612V284.415ZM231.612 294.171H221.856V284.415H231.612V294.171ZM231.612 303.927H221.856V294.171H231.612V303.927ZM231.612 313.683H221.856V303.927H231.612V313.683ZM231.612 323.439H221.856V313.683H231.612V323.439ZM241.368 323.439H231.612V313.683H241.368V323.439ZM241.368 313.683H231.612V303.927H241.368V313.683ZM241.368 303.927H231.612V294.171H241.368V303.927ZM241.368 294.171H231.612V284.415H241.368V294.171ZM241.368 284.415H231.612V274.659H241.368V284.415ZM241.368 274.659H231.612V264.902H241.368V274.659ZM241.368 264.902H231.612V255.146H241.368V264.902ZM251.124 255.146H241.368V245.39H251.124V255.146ZM251.124 245.39H241.368V235.634H251.124V245.39ZM251.124 235.634H241.368V225.878H251.124V235.634ZM251.124 225.878H241.368V216.122H251.124V225.878ZM251.124 216.122H241.368V206.366H251.124V216.122ZM251.124 206.366H241.368V196.61H251.124V206.366ZM251.124 196.61H241.368V186.854H251.124V196.61ZM251.124 186.854H241.368V177.098H251.124V186.854ZM260.88 186.854H251.124V177.098H260.88V186.854ZM270.636 186.854H260.88V177.098H270.636V186.854ZM270.636 196.61H260.88V186.854H270.636V196.61ZM270.636 206.366H260.88V196.61H270.636V206.366ZM270.636 216.122H260.88V206.366H270.636V216.122ZM270.636 225.878H260.88V216.122H270.636V225.878ZM270.636 235.634H260.88V225.878H270.636V235.634ZM270.636 245.39H260.88V235.634H270.636V245.39ZM270.636 255.146H260.88V245.39H270.636V255.146ZM260.88 255.146H251.124V245.39H260.88V255.146ZM260.88 264.902H251.124V255.146H260.88V264.902ZM260.88 245.39H251.124V235.634H260.88V245.39ZM260.88 235.634H251.124V225.878H260.88V235.634ZM260.88 225.878H251.124V216.122H260.88V225.878ZM260.88 216.122H251.124V206.366H260.88V216.122ZM260.88 206.366H251.124V196.61H260.88V206.366ZM260.88 196.61H251.124V186.854H260.88V196.61ZM241.368 186.854H231.612V177.098H241.368V186.854ZM241.368 196.61H231.612V186.854H241.368V196.61ZM241.368 206.366H231.612V196.61H241.368V206.366ZM241.368 216.122H231.612V206.366H241.368V216.122ZM241.368 225.878H231.612V216.122H241.368V225.878ZM241.368 235.634H231.612V225.878H241.368V235.634ZM241.368 245.39H231.612V235.634H241.368V245.39ZM241.368 255.146H231.612V245.39H241.368V255.146ZM231.612 352.707H221.856V342.951H231.612V352.707ZM231.612 342.951H221.856V333.195H231.612V342.951ZM231.612 333.195H221.856V323.439H231.612V333.195ZM260.88 372.22H251.124V362.463H260.88V372.22ZM260.88 352.707H251.124V342.951H260.88V352.707ZM260.88 342.951H251.124V333.195H260.88V342.951ZM260.88 333.195H251.124V323.439H260.88V333.195ZM260.88 323.439H251.124V313.683H260.88V323.439ZM260.88 313.683H251.124V303.927H260.88V313.683ZM260.88 303.927H251.124V294.171H260.88V303.927ZM260.88 294.171H251.124V284.415H260.88V294.171ZM270.636 284.415H260.88V274.659H270.636V284.415ZM270.636 274.659H260.88V264.902H270.636V274.659ZM270.636 264.902H260.88V255.146H270.636V264.902ZM270.636 294.171H260.88V284.415H270.636V294.171ZM270.636 303.927H260.88V294.171H270.636V303.927ZM270.636 313.683H260.88V303.927H270.636V313.683ZM270.636 323.439H260.88V313.683H270.636V323.439ZM270.636 333.195H260.88V323.439H270.636V333.195ZM270.636 342.951H260.88V333.195H270.636V342.951ZM270.636 352.707H260.88V342.951H270.636V352.707ZM270.636 362.463H260.88V352.707H270.636V362.463ZM270.636 372.22H260.88V362.463H270.636V372.22ZM270.636 381.976H260.88V372.22H270.636V381.976ZM260.88 362.463H251.124V352.707H260.88V362.463ZM270.636 391.732H260.88V381.976H270.636V391.732ZM270.636 401.488H260.88V391.732H270.636V401.488ZM251.124 372.22H241.368V362.463H251.124V372.22ZM251.124 362.463H241.368V352.707H251.124V362.463ZM251.124 352.707H241.368V342.951H251.124V352.707ZM241.368 342.951H231.612V333.195H241.368V342.951ZM241.368 333.195H231.612V323.439H241.368V333.195ZM241.368 352.707H231.612V342.951H241.368V352.707ZM241.368 362.463H231.612V352.707H241.368V362.463ZM251.124 342.951H241.368V333.195H251.124V342.951ZM251.124 333.195H241.368V323.439H251.124V333.195ZM251.124 323.439H241.368V313.683H251.124V323.439ZM251.124 313.683H241.368V303.927H251.124V313.683ZM251.124 303.927H241.368V294.171H251.124V303.927ZM251.124 294.171H241.368V284.415H251.124V294.171ZM251.124 284.415H241.368V274.659H251.124V284.415ZM251.124 274.659H241.368V264.902H251.124V274.659ZM251.124 264.902H241.368V255.146H251.124V264.902ZM260.88 274.659H251.124V264.902H260.88V274.659ZM260.88 284.415H251.124V274.659H260.88V284.415ZM338.929 186.854H329.173V177.098H338.929V186.854ZM338.929 196.61H329.173V186.854H338.929V196.61ZM338.929 206.366H329.173V196.61H338.929V206.366ZM338.929 216.122H329.173V206.366H338.929V216.122ZM338.929 225.878H329.173V216.122H338.929V225.878ZM338.929 235.634H329.173V225.878H338.929V235.634ZM338.929 245.39H329.173V235.634H338.929V245.39ZM338.929 255.146H329.173V245.39H338.929V255.146ZM338.929 264.902H329.173V255.146H338.929V264.902ZM338.929 274.659H329.173V264.902H338.929V274.659ZM338.929 284.415H329.173V274.659H338.929V284.415ZM338.929 294.171H329.173V284.415H338.929V294.171ZM338.929 303.927H329.173V294.171H338.929V303.927ZM338.929 313.683H329.173V303.927H338.929V313.683ZM338.929 323.439H329.173V313.683H338.929V323.439ZM348.685 323.439H338.929V313.683H348.685V323.439ZM348.685 313.683H338.929V303.927H348.685V313.683ZM348.685 303.927H338.929V294.171H348.685V303.927ZM348.685 294.171H338.929V284.415H348.685V294.171ZM348.685 284.415H338.929V274.659H348.685V284.415ZM348.685 274.659H338.929V264.902H348.685V274.659ZM348.685 264.902H338.929V255.146H348.685V264.902ZM358.441 255.146H348.685V245.39H358.441V255.146ZM358.441 245.39H348.685V235.634H358.441V245.39ZM358.441 235.634H348.685V225.878H358.441V235.634ZM358.441 225.878H348.685V216.122H358.441V225.878ZM358.441 216.122H348.685V206.366H358.441V216.122ZM358.441 206.366H348.685V196.61H358.441V206.366ZM358.441 196.61H348.685V186.854H358.441V196.61ZM358.441 186.854H348.685V177.098H358.441V186.854ZM368.197 186.854H358.441V177.098H368.197V186.854ZM377.954 186.854H368.197V177.098H377.954V186.854ZM377.954 196.61H368.197V186.854H377.954V196.61ZM377.954 206.366H368.197V196.61H377.954V206.366ZM377.954 216.122H368.197V206.366H377.954V216.122ZM377.954 225.878H368.197V216.122H377.954V225.878ZM377.954 235.634H368.197V225.878H377.954V235.634ZM377.954 245.39H368.197V235.634H377.954V245.39ZM377.954 255.146H368.197V245.39H377.954V255.146ZM368.197 255.146H358.441V245.39H368.197V255.146ZM368.197 264.902H358.441V255.146H368.197V264.902ZM368.197 245.39H358.441V235.634H368.197V245.39ZM368.197 235.634H358.441V225.878H368.197V235.634ZM368.197 225.878H358.441V216.122H368.197V225.878ZM368.197 216.122H358.441V206.366H368.197V216.122ZM368.197 206.366H358.441V196.61H368.197V206.366ZM368.197 196.61H358.441V186.854H368.197V196.61ZM348.685 186.854H338.929V177.098H348.685V186.854ZM348.685 196.61H338.929V186.854H348.685V196.61ZM348.685 206.366H338.929V196.61H348.685V206.366ZM348.685 216.122H338.929V206.366H348.685V216.122ZM348.685 225.878H338.929V216.122H348.685V225.878ZM348.685 235.634H338.929V225.878H348.685V235.634ZM348.685 245.39H338.929V235.634H348.685V245.39ZM348.685 255.146H338.929V245.39H348.685V255.146ZM338.929 401.488H329.173V391.732H338.929V401.488ZM338.929 391.732H329.173V381.976H338.929V391.732ZM338.929 381.976H329.173V372.22H338.929V381.976ZM338.929 372.22H329.173V362.463H338.929V372.22ZM338.929 362.463H329.173V352.707H338.929V362.463ZM338.929 352.707H329.173V342.951H338.929V352.707ZM338.929 342.951H329.173V333.195H338.929V342.951ZM338.929 333.195H329.173V323.439H338.929V333.195ZM368.197 372.22H358.441V362.463H368.197V372.22ZM368.197 352.707H358.441V342.951H368.197V352.707ZM368.197 342.951H358.441V333.195H368.197V342.951ZM368.197 333.195H358.441V323.439H368.197V333.195ZM368.197 323.439H358.441V313.683H368.197V323.439ZM368.197 313.683H358.441V303.927H368.197V313.683ZM368.197 303.927H358.441V294.171H368.197V303.927ZM368.197 294.171H358.441V284.415H368.197V294.171ZM377.954 284.415H368.197V274.659H377.954V284.415ZM377.954 274.659H368.197V264.902H377.954V274.659ZM377.954 264.902H368.197V255.146H377.954V264.902ZM377.954 294.171H368.197V284.415H377.954V294.171ZM377.954 303.927H368.197V294.171H377.954V303.927ZM377.954 313.683H368.197V303.927H377.954V313.683ZM377.954 323.439H368.197V313.683H377.954V323.439ZM377.954 333.195H368.197V323.439H377.954V333.195ZM377.954 342.951H368.197V333.195H377.954V342.951ZM377.954 352.707H368.197V342.951H377.954V352.707ZM377.954 362.463H368.197V352.707H377.954V362.463ZM368.197 362.463H358.441V352.707H368.197V362.463ZM358.441 381.976H348.685V372.22H358.441V381.976ZM358.441 372.22H348.685V362.463H358.441V372.22ZM358.441 362.463H348.685V352.707H358.441V362.463ZM358.441 352.707H348.685V342.951H358.441V352.707ZM348.685 342.951H338.929V333.195H348.685V342.951ZM348.685 333.195H338.929V323.439H348.685V333.195ZM348.685 352.707H338.929V342.951H348.685V352.707ZM348.685 362.463H338.929V352.707H348.685V362.463ZM348.685 372.22H338.929V362.463H348.685V372.22ZM348.685 381.976H338.929V372.22H348.685V381.976ZM348.685 391.732H338.929V381.976H348.685V391.732ZM358.441 342.951H348.685V333.195H358.441V342.951ZM358.441 333.195H348.685V323.439H358.441V333.195ZM358.441 323.439H348.685V313.683H358.441V323.439ZM358.441 313.683H348.685V303.927H358.441V313.683ZM358.441 303.927H348.685V294.171H358.441V303.927ZM358.441 294.171H348.685V284.415H358.441V294.171ZM358.441 284.415H348.685V274.659H358.441V284.415ZM358.441 274.659H348.685V264.902H358.441V274.659ZM358.441 264.902H348.685V255.146H358.441V264.902ZM368.197 274.659H358.441V264.902H368.197V274.659ZM368.197 284.415H358.441V274.659H368.197V284.415ZM290.149 421H280.393V411.244H290.149V421ZM299.905 421H290.149V411.244H299.905V421ZM309.661 421H299.905V411.244H309.661V421ZM319.417 421H309.661V411.244H319.417V421ZM329.173 411.244H319.417V401.488H329.173V411.244ZM319.417 411.244H309.661V401.488H319.417V411.244ZM309.661 411.244H299.905V401.488H309.661V411.244ZM299.905 411.244H290.149V401.488H299.905V411.244ZM290.149 411.244H280.393V401.488H290.149V411.244ZM280.393 411.244H270.636V401.488H280.393V411.244ZM280.393 401.488H270.636V391.732H280.393V401.488ZM280.393 391.732H270.636V381.976H280.393V391.732ZM290.149 401.488H280.393V391.732H290.149V401.488ZM299.905 401.488H290.149V391.732H299.905V401.488ZM309.661 401.488H299.905V391.732H309.661V401.488ZM319.417 401.488H309.661V391.732H319.417V401.488ZM329.173 401.488H319.417V391.732H329.173V401.488ZM329.173 391.732H319.417V381.976H329.173V391.732ZM319.417 391.732H309.661V381.976H319.417V391.732ZM309.661 391.732H299.905V381.976H309.661V391.732ZM299.905 391.732H290.149V381.976H299.905V391.732ZM290.149 391.732H280.393V381.976H290.149V391.732ZM280.393 381.976H270.636V372.22H280.393V381.976ZM290.149 381.976H280.393V372.22H290.149V381.976ZM329.173 381.976H319.417V372.22H329.173V381.976ZM319.417 381.976H309.661V372.22H319.417V381.976ZM329.173 372.22H319.417V362.463H329.173V372.22ZM280.393 372.22H270.636V362.463H280.393V372.22ZM260.88 391.732H251.124V381.976H260.88V391.732ZM260.88 381.976H251.124V372.22H260.88V381.976ZM251.124 381.976H241.368V372.22H251.124V381.976ZM241.368 372.22H231.612V362.463H241.368V372.22ZM231.612 362.463H221.856V352.707H231.612V362.463ZM280.393 362.463H270.636V352.707H280.393V362.463ZM290.149 372.22H280.393V362.463H290.149V372.22ZM299.905 381.976H290.149V372.22H299.905V381.976ZM309.661 381.976H299.905V372.22H309.661V381.976ZM319.417 372.22H309.661V362.463H319.417V372.22ZM329.173 362.463H319.417V352.707H329.173V362.463ZM299.905 372.22H290.149V362.463H299.905V372.22ZM309.661 372.22H299.905V362.463H309.661V372.22ZM290.149 362.463H280.393V352.707H290.149V362.463ZM280.393 352.707H270.636V342.951H280.393V352.707ZM319.417 362.463H309.661V352.707H319.417V362.463ZM329.173 352.707H319.417V342.951H329.173V352.707Z";
 
@@ -2413,297 +2971,6 @@ function notchOutput(v) {
   if (activitySupported && activity && activity.expiresAt > Date.now()) output.activity = activity;
   return output;
 }
-
-// src/ui/theme.js
-import htm from "https://esm.sh/htm@3.1.1";
-var flatten = (list, out = []) => {
-  for (const c of list) {
-    if (Array.isArray(c)) flatten(c, out);
-    else if (c === null || c === void 0 || c === false || c === true || c === "") continue;
-    else out.push(c);
-  }
-  return out;
-};
-var h = (type, props, ...children) => {
-  const p = { ...props || {} };
-  const kids = flatten(children);
-  if (kids.length) p.children = kids;
-  if (typeof type === "function") return type(p);
-  const node3 = { type, props: p };
-  if (p.children) {
-    node3.children = p.children;
-    delete p.children;
-  }
-  return node3;
-};
-var html = htm.bind(h);
-var cls = (...parts2) => parts2.filter(Boolean).join(" ");
-var TXT = "E7EBEE";
-var INK2 = "EDE9E1";
-var alpha = (hex, pct2) => `#${hex}${Math.round(pct2 / 100 * 255).toString(16).padStart(2, "0").toUpperCase()}`;
-var C = {
-  panel: "#131619",
-  cardTop: "#1E2227",
-  cardBottom: "#181B1F",
-  blockTop: "#2A2E34",
-  // 浮层底板渐变上端
-  blockBottom: "#22262B",
-  // 浮层底板渐变下端
-  stroke: "#00000073",
-  // 浮层外描边（黑 45%）
-  text: `#${TXT}`,
-  strong: alpha(TXT, 86),
-  // 同步出错 / 菜单未选中项
-  secondary: alpha(TXT, 62),
-  // 次要文字 / 未选中 chip
-  tertiary: alpha(TXT, 50),
-  // 单位、$ 符号
-  empty: alpha(TXT, 30),
-  // 空态大数字
-  chip: alpha(TXT, 10),
-  // chip 选中填充
-  chipDivider: alpha(TXT, 16),
-  // chip 与筛选图标之间的竖线
-  placeholder: alpha(TXT, 7),
-  // 加载灰块
-  dash: alpha(TXT, 12),
-  // 峰值虚线
-  tick: alpha(TXT, 20),
-  // 曲线上小刻度
-  baseline: alpha(TXT, 8),
-  // 加载态基线
-  white: alpha("FFFFFF", 7),
-  // 卡片顶边高光（规格 0.4）
-  whiteFloating: alpha("FFFFFF", 8),
-  // 浮层顶边高光（规格 4.10）
-  ink: `#${INK2}`,
-  // 曲线墨色
-  ink92: alpha(INK2, 92),
-  // 描边
-  ink14: alpha(INK2, 14),
-  // 零线
-  ink70: alpha(INK2, 70),
-  // 配额卡的「预计」刻度（设计规格：text 70%）
-  // 订阅配额卡专用（设计规格 §4 的 token，本仓 C.* 里原本没有）：
-  // 琥珀 = 超前（brisk），红 = 快用完/错误，与 C.red 同色；井/面是圆按钮的底色。
-  amber: "#E7B369",
-  quotaWell: "#121518",
-  // 圆按钮井底 r15
-  quotaFaceTopOn: "#7C858E",
-  // 选中态面渐变上端
-  quotaFaceBottomOn: "#4F565E",
-  quotaFaceTopOff: "#272B30",
-  // 未选中面渐变（hover 用 #31363C→#25292D 未实现）
-  quotaFaceBottomOff: "#1C1F23",
-  quotaDot: "#1D2025",
-  // 「注意点」白点的底
-  quotaDotOn: "#D8D5CF",
-  // 「注意点」白点（新版是白点，不是琥珀）
-  red: "#E8796C",
-  // 同步出错
-  // 分布卡排名色：按位置给（第 4 名起用 26% 灰），只用于色块与环刻度，绝不用于文字。
-  rank: ["#608ECA", "#4EB397", "#9C5B88", alpha(TXT, 26)],
-  ringOff: alpha(INK2, 13),
-  // 环的未点亮段
-  menuLine: alpha(TXT, 8),
-  // 菜单行 hover / 分隔线
-  well: "#0D1013"
-  // 选中灯的井底
-};
-var inkAlpha = (a) => alpha(INK2, Math.max(0, Math.min(1, a)) * 100);
-var L = {
-  panelWidth: 520,
-  cardInset: 12,
-  cardPadding: 16,
-  cardRadius: 10,
-  cardSpacing: 8,
-  // 标题行 → body；卡片之间
-  leadingColumnWidth: 160,
-  cardBodyHeight: 148,
-  headerGap: 4,
-  // 无「概览」行时标题下的 4pt 空白
-  titleRowHeight: 20,
-  // 分布卡（展开详情）：内容区 192 = 顶 4 + 环 88 + 12 + 4 行 × 22
-  distBodyHeight: 192,
-  distRowHeight: 22,
-  ringSize: 88,
-  ringTop: 4,
-  // 环距内容顶
-  ringToRows: 12,
-  // 环 → 列表
-  // 概览行（新版面板 ModernPanelChrome.swift:75-140）+ 订阅配额卡
-  overviewHeight: 34,
-  // 行高（灯 + 30pt 圆按钮 + 齿轮）
-  overviewGap: 12,
-  // 行下边距
-  quotaButton: 30,
-  // 圆按钮边长
-  quotaButtonGap: 6,
-  // 按钮间距
-  quotaBodyHeight: 148,
-  // 卡 body 固定高（与近期消耗卡同高，内容超了走 Scroll）
-  quotaRingSize: 112,
-  // 规格 148 在 flyout 里偏大，按 §6 允许的 104–112 压缩
-  quotaRowPitch: 36.5,
-  // 概览行 pitch：4 行必须塞进 148 的 body（4×36.5=146），否则第 4 行的说明会被裁掉
-  quotaBarWidth: 242,
-  // 概览条宽（右列 304 = 242 + 评论 50 + 12）
-  quotaCommentWidth: 50,
-  quotaWinRowHeight: 31
-  // 单品态额度行高
-};
-L.textInset = L.cardInset + L.cardPadding;
-L.headerHeight = 12 + L.titleRowHeight + 8;
-L.footerHeight = 10 + 18 + 10;
-L.cardWidth = L.panelWidth - L.cardInset * 2;
-L.cardContentWidth = L.cardWidth - L.cardPadding * 2;
-L.cardHeight = L.cardPadding * 2 + L.titleRowHeight + L.cardSpacing + L.cardBodyHeight;
-L.overviewHeight_total = L.overviewHeight + L.overviewGap;
-L.quotaCardHeight = L.cardPadding * 2 + L.titleRowHeight + L.cardSpacing + L.quotaBodyHeight;
-L.panelHeight = L.headerHeight + L.headerGap + L.overviewHeight_total + L.quotaCardHeight + L.cardSpacing + L.cardHeight + L.footerHeight;
-L.distCardWidth = (L.cardWidth - L.cardSpacing) / 2;
-L.distCardHeight = L.cardPadding * 2 + L.titleRowHeight + L.cardSpacing + L.distBodyHeight;
-L.distRowInner = L.distCardWidth - L.cardPadding * 2;
-var glyph = (d, width = 1.4) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-var glyph24 = (d, width = 1.6) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-var GLYPH = {
-  arrowUpRight: glyph("M3.6 8.4 8.4 3.6M4.9 3.6h3.5v3.5", 1.5),
-  chevronDown: glyph("M2.6 4.4 6 7.8l3.4-3.4", 1.6),
-  chevronUp: glyph("M2.6 7.6 6 4.2l3.4 3.4", 1.6),
-  chevronRight: glyph("M4.4 2.6 7.8 6l-3.4 3.4", 1.6),
-  filter: glyph("M1.2 3.4h9.6M3.2 6h5.6M5 8.6h2", 1.2),
-  sync: glyph("M4 2.6v6.8M1.7 5 4 2.6 6.3 5M8 9.4V2.6M5.7 7 8 9.4l2.3-2.4", 1.4),
-  share: glyph("M6 1.5v5.4M4.1 3.2 6 1.3l1.9 1.9M2.4 5.6H1.7v4.9h8.6V5.6h-.7", 1.2),
-  alert: glyph("M6 1.4a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 0 0 0-9.2M6 3.6v2.9M6 8.3v.15", 1.2),
-  dot: glyph("M6 6v.01", 2),
-  // 齿轮：直接用 lucide 的 settings 路径（24 画框），手挤 12 画框会画成太阳
-  gear: glyph24("M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z", 1.7)
-};
-var SvgIcon = ({ svg, size = 12, color = C.text, tw = "" }) => {
-  const props = { svg, fontSize: size, textColor: color };
-  if (tw) props.tw = tw;
-  return { type: "Icon", props };
-};
-var TX = ({ t: t2, size = 13, color = C.text, mono = false, weight, tracking, hover, tw = "", ...rest }) => {
-  const props = {
-    text: t2 == null ? "" : String(t2),
-    fontSize: size,
-    tw: cls(
-      mono && "font-mono",
-      weight && `font-${weight}`,
-      "whitespace-nowrap",
-      `text-[${color}]`,
-      hover && `hover:text-[${hover}]`,
-      tw
-    )
-  };
-  if (tracking !== void 0) props.letterSpacing = tracking;
-  return { type: "Text", props: { ...props, ...rest } };
-};
-var ICO = ({ name, size = 12, color = C.secondary, opacity, tw = "" }) => {
-  const props = { svg: GLYPH[name] || GLYPH.dot, fontSize: size, textColor: color };
-  const classes = cls(opacity !== void 0 && `opacity-[${opacity}]`, tw);
-  if (classes) props.tw = classes;
-  return { type: "Icon", props };
-};
-var TopHighlight = ({ radius = L.cardRadius, color = C.white }) => ({
-  type: "Box",
-  props: { tw: `absolute left-0 right-0 top-0 h-px rounded-t-[${radius}px] bg-[${color}]` }
-});
-var Card = ({
-  children = [],
-  tw = "",
-  pad = L.cardPadding,
-  radius = L.cardRadius,
-  variant = "base",
-  border = false,
-  ...rest
-}) => {
-  const floating = variant === "floating";
-  return {
-    type: "Box",
-    props: {
-      ...rest,
-      radius,
-      padding: pad,
-      tw: cls("relative overflow-hidden", border && `border border-[${C.stroke}]`, tw),
-      linearGradient: floating ? { from: C.blockTop, to: C.blockBottom, angle: 180 } : { from: C.cardTop, to: C.cardBottom, angle: 180 },
-      shadow: floating ? { x: 0, y: 8, blur: 11, spread: 0, color: "#00000080" } : { x: 0, y: 1, blur: 1, spread: 0, color: "#00000073" }
-    },
-    children: [TopHighlight({ radius, color: floating ? C.whiteFloating : C.white }), ...flatten([children])]
-  };
-};
-var CardTitle = ({ title, children }) => h(
-  "Row",
-  { height: L.titleRowHeight, gap: 8, alignItems: "center" },
-  TX({ t: title, size: 13, weight: "semibold", color: C.secondary }),
-  { type: "Spacer" },
-  children
-);
-var Chip = ({ label, selected = false, mono = false, onClick }) => h(
-  "Row",
-  {
-    height: 20,
-    // chip 高 20（与标题行同高）
-    tw: cls("rounded-full px-2 items-center justify-center", selected && `bg-[${C.chip}]`),
-    onClick
-  },
-  TX({
-    t: label,
-    size: 11,
-    mono,
-    weight: selected ? "medium" : void 0,
-    color: selected ? C.text : C.secondary,
-    tw: "leading-none",
-    hover: C.text
-  })
-);
-var Hairline = ({ vertical = false, length, color, dashed = false, tw = "" }) => {
-  const props = vertical ? { width: 1 } : { height: 1 };
-  if (length !== void 0) props[vertical ? "height" : "width"] = length;
-  props.tw = cls(dashed ? `border-t border-dashed border-[${color}]` : `bg-[${color}]`, tw);
-  return { type: "Box", props };
-};
-var Abs = (tw, children, props = {}) => {
-  const node3 = { type: "Box", props: { ...props, tw: `absolute ${tw}`.trim() } };
-  const kids = flatten([children]);
-  if (kids.length) node3.children = kids;
-  return node3;
-};
-var Center = (tw, children) => {
-  const node3 = { type: "Row", props: { tw: `absolute inset-0 justify-center items-center ${tw}`.trim() } };
-  const kids = flatten([children]);
-  if (kids.length) node3.children = kids;
-  return node3;
-};
-var MONO_ADVANCE = 7.5;
-var SWATCH = 7;
-var PERCENT_W = 32;
-var NAME_MIN = 40;
-var nameWidth = (valueText, inner) => Math.max(NAME_MIN, inner - (SWATCH + 7 + 8 + PERCENT_W) - Math.ceil(String(valueText).length * MONO_ADVANCE) - 1);
-var nameText = (label, width) => ({
-  type: "Text",
-  props: {
-    text: label == null ? "" : String(label),
-    fontSize: 13,
-    width,
-    truncateMiddle: true,
-    tw: `font-medium truncate text-[${C.text}]`
-  }
-});
-var MetricRow = ({ label, value, pct: pct2, color, onClick, height = L.distRowHeight, inner = L.distRowInner }) => {
-  const valueText = String(value);
-  const width = nameWidth(valueText, inner);
-  const props = { height, gap: 0, alignItems: "center", tw: "shrink-0" };
-  if (onClick) props.onClick = onClick;
-  return h("Row", props, [
-    h("Box", { width: SWATCH, height: SWATCH, radius: 2, tw: `mr-[7px] bg-[${color}]` }),
-    typeof label === "function" ? label(width) : nameText(label, width),
-    h("Box", { width: 8 }),
-    TX({ t: valueText, size: 13, mono: true, weight: "medium", tracking: -0.26 }),
-    TX({ t: pct2, size: 11, mono: true, color: C.secondary, tw: `w-[${PERCENT_W}px] text-right` })
-  ]);
-};
 
 // src/ui/card.js
 var CARD_WIDTH = 800;
@@ -2916,7 +3183,13 @@ var DIMS = [
   { id: "sources", title: "dist.sources", switchable: true, fixed: false }
 ];
 var ROW_TOP_IN_CARD = L.cardPadding + L.titleRowHeight + L.cardSpacing + L.ringTop + L.ringSize + L.ringToRows + 3 * L.distRowHeight;
-var DETAILS_HEIGHT = L.cardSpacing + L.distCardHeight * 2 + L.cardSpacing;
+var DETAILS_GAP = 6;
+var DETAILS_WELL_PAD = 10;
+var WORK_ROW_HEIGHT = 20;
+var SECTION_GAP = 10;
+var GRID_TOP = WORK_ROW_HEIGHT + SECTION_GAP * 2 + 1;
+var DETAILS_CONTENT_HEIGHT = GRID_TOP + L.distCardHeight * 2 + L.cardSpacing;
+var DETAILS_HEIGHT = DETAILS_GAP + DETAILS_WELL_PAD * 2 + DETAILS_CONTENT_HEIGHT;
 function metricChips(dim, metric) {
   const costLabel = t("dist.cost");
   return h("Row", { gap: 2, tw: "-mr-2" }, [
@@ -2951,7 +3224,14 @@ function DistributionCard(v, dim) {
     })
   ) : [];
   return Card({
-    tw: `w-[${L.distCardWidth}px] h-[${L.distCardHeight}px] shrink-0`,
+    // 亮色下卡片与父卡片同为 #EFF1F3，不给描边的话四张分布卡会糊成一块；
+    // 深色已有 #1E2227→#181B1F 渐变和白顶边，不需要再加框。
+    border: currentTheme() === "light",
+    // 宽高走宿主的原生 prop（不是 tw 类）：底层的 w-[244px] 会被卡片内容撑开，
+    // 两列里内容更宽的那张抢到 259pt、另一张被挤到 227pt，右列卡片就看起来被裁。
+    width: L.distCardWidth,
+    height: L.distCardHeight,
+    tw: "shrink-0",
     children: h("Column", { gap: L.cardSpacing }, [
       CardTitle({ title: t(dim.title), children: dim.switchable ? metricChips(dim, metric) : null }),
       h(
@@ -2983,8 +3263,8 @@ function remainderOverlay(v) {
   const col = index % 2;
   const line = Math.floor(index / 2);
   const height = 10 + tail.length * L.distRowHeight;
-  const top = line * (L.distCardHeight + L.cardSpacing) + Math.max(0, ROW_TOP_IN_CARD - 2 - height);
-  const left = col * (L.distCardWidth + L.cardSpacing) + 7;
+  const top = GRID_TOP + line * (L.distCardHeight + L.cardSpacing) + Math.max(0, ROW_TOP_IN_CARD - 2 - height);
+  const left = L.distGridInset + col * (L.distCardWidth + L.cardSpacing) + 7;
   return Card({
     variant: "floating",
     radius: 9,
@@ -3006,12 +3286,32 @@ function remainderOverlay(v) {
     )
   });
 }
+function WorkTimeRow(v) {
+  return h("Row", { height: WORK_ROW_HEIGHT, gap: 8, alignItems: "center" }, [
+    TX({ t: t("metric.work"), size: 12, weight: "medium", color: C.secondary }),
+    { type: "Spacer" },
+    TX({ t: v.work.text, size: 13, mono: true, weight: "medium", color: C.text })
+  ]);
+}
 function Details(v) {
   const cards = DIMS.map((dim) => DistributionCard(v, dim));
   return h("Box", { tw: "relative" }, [
-    h("Column", { gap: L.cardSpacing }, [
-      h("Row", { gap: L.cardSpacing }, [cards[0], cards[1]]),
-      h("Row", { gap: L.cardSpacing }, [cards[2], cards[3]])
+    h("Column", { gap: SECTION_GAP }, [
+      WorkTimeRow(v),
+      // 上游 hairline = text 10%；theme.js 本轮冻结，用 textAlpha 现算。
+      Hairline({ color: textAlpha(0.1) }),
+      h("Column", { gap: L.cardSpacing }, [
+        // 2×2 用绝对定位钉死像素：Row/Grid/fillEqually/fr 轨道都会被内容撑成不等宽
+        // （左卡抢宽、右卡被压到裁掉）。网格宽 L.distGridWidth = 460（比卡片内容区 464 窄 4），
+        // mx-auto 居中后左右各让出 2：两卡各（460 − 8）/ 2 = 226，间距 8。
+        // 代价：卡片的左缘落在内容区 + 2（30）而不是 28，与卡片标题 / AI 工时行差 2pt。
+        h("Box", { tw: "relative mx-auto", width: L.distGridWidth, height: L.distCardHeight * 2 + L.cardSpacing }, [
+          Abs("left-0 top-0", cards[0]),
+          Abs(`left-[${L.distCardWidth + L.cardSpacing}px] top-0`, cards[1]),
+          Abs(`left-0 top-[${L.distCardHeight + L.cardSpacing}px]`, cards[2]),
+          Abs(`left-[${L.distCardWidth + L.cardSpacing}px] top-[${L.distCardHeight + L.cardSpacing}px]`, cards[3])
+        ])
+      ])
     ]),
     remainderOverlay(v)
   ].filter(Boolean));
@@ -3137,8 +3437,8 @@ function subView(v, group) {
 function dateRow(label, value, onChange) {
   return h("Row", { height: ROW_H, gap: ROW_GAP, alignItems: "center", tw: `px-[${ROW_INSET}px]` }, [
     TX({ t: label, size: 11, color: C.secondary, tw: `w-[${LABEL_W}px]` }),
-    // DateInput 是原生控件，不跟随面板的深色；用 Themed 作用域单独压成深色
-    h("Themed", { theme: "dark", gap: 0, tw: "flex-1" }, [
+    // DateInput 是原生控件，不跟随面板外观；用 Themed 作用域把原生控件压成与面板同一套深/浅色
+    h("Themed", { theme: currentTheme(), gap: 0, tw: "flex-1" }, [
       { type: "DateInput", props: { value: value || "", onChange, tw: "flex-1" } }
     ])
   ]);
@@ -3259,7 +3559,7 @@ var GRID_W = COLS * CELL_W + (COLS - 1) * CELL_GAP;
 var GRID_X = Math.round((CONTENT_W - GRID_W) / 2);
 var TITLE_GAP = L.cardSpacing;
 var HEATMAP_HEIGHT = L.cardPadding * 2 + L.titleRowHeight + TITLE_GAP + GRID_H;
-var LEVELS = ["#E7EBEE12", inkAlpha(0.16), inkAlpha(0.28), inkAlpha(0.42), inkAlpha(0.58)];
+var levels = () => [textAlpha(0.12), textAlpha(0.16), textAlpha(0.28), textAlpha(0.42), textAlpha(0.58)];
 function weekday(date) {
   const d = /* @__PURE__ */ new Date(`${date}T00:00:00`);
   if (Number.isNaN(d.getTime())) return null;
@@ -3287,6 +3587,7 @@ function blankCells() {
   return cells;
 }
 function commands(cells) {
+  const shades = levels();
   return cells.map((cell) => ({
     op: "rect",
     rect: {
@@ -3296,7 +3597,7 @@ function commands(cells) {
       height: CELL_H
     },
     radius: CELL_RADIUS,
-    color: LEVELS[cell.level]
+    color: shades[cell.level]
   }));
 }
 function Heatmap(v) {
@@ -3328,85 +3629,14 @@ function Heatmap(v) {
   });
 }
 
-// src/ui/big-number.js
-function BigNumber(v, { loading, dim }) {
-  if (loading) {
-    return h("Row", { height: 44, alignItems: "end" }, [
-      h("Box", { width: 108, height: 32, radius: 6, marginBottom: 5, tw: `bg-[${C.placeholder}]` })
-    ]);
-  }
-  const big = v.cost && v.cost.big || null;
-  const cSymbol = dim ? C.empty : C.tertiary;
-  const cInt = dim ? C.empty : C.text;
-  const cFrac = dim ? C.empty : C.secondary;
-  if (!big) {
-    return h("Row", { height: 44, alignItems: "end" }, [
-      TX({ t: "\u2014", size: 44, color: cInt, tw: "leading-none" })
-    ]);
-  }
-  const parts2 = [];
-  if (big.symbol) {
-    parts2.push(TX({ t: String(big.symbol), size: 22, mono: true, color: cSymbol, tw: "leading-none -mr-[3px] mb-[7px]" }));
-  }
-  if (big.int !== void 0 && big.int !== "") {
-    parts2.push(TX({ t: String(big.int), size: 44, mono: true, color: cInt, tracking: -2.64, tw: "leading-none" }));
-  }
-  if (big.frac) {
-    const isCents = String(big.frac).startsWith(".");
-    parts2.push(
-      TX({
-        t: String(big.frac),
-        size: 22,
-        mono: true,
-        color: cFrac,
-        tracking: isCents ? -1.1 : void 0,
-        tw: `leading-none mb-[7px] ${isCents ? "-ml-[3px]" : "pl-[2px]"}`
-      })
-    );
-  }
-  return h("Row", { height: 44, alignItems: "end" }, parts2);
-}
-function StatRow({ label, value, loading, dim, blockWidth }) {
-  const labelCell = TX({ t: label, size: 11, color: C.secondary, tw: "min-w-[36px]" });
-  const valueCell = loading ? h("Box", { width: blockWidth, height: 10, radius: 3, tw: `bg-[${C.placeholder}]` }) : TX({ t: value, size: 13, mono: true, weight: "medium", color: dim ? C.secondary : C.text });
-  return h("Row", { height: 18, gap: 10, alignItems: "center" }, [labelCell, valueCell]);
-}
-function MetricLabel(v, { loading }) {
-  const compare = !loading ? v.compare : null;
-  const color = compare && compare.direction === "up" ? C.red : C.secondary;
-  return h("Row", { height: 18, gap: 8, alignItems: "center" }, [
-    TX({ t: t("metric.cost"), size: 11, color: C.secondary }),
-    compare && compare.text ? TX({ t: compare.text, size: 11, color }) : null
-  ]);
-}
-function Numbers(v) {
-  const loading = v.status === "loading" && !v.hasData;
-  const dim = !v.hasData && !loading;
-  const rows = Array.isArray(v.rows) ? v.rows : [];
-  const stats = rows.map(
-    (r, i) => StatRow({ label: r.label, value: r.value, loading, dim, blockWidth: i === 0 ? 50 : 42 })
-  );
-  return h(
-    "Column",
-    {
-      width: L.leadingColumnWidth,
-      height: L.cardBodyHeight,
-      gap: 0,
-      tw: v.faded ? "opacity-[0.38]" : ""
-      // 切周期时数字列淡化
-    },
-    [BigNumber(v, { loading, dim }), MetricLabel(v, { loading }), { type: "Spacer" }, ...stats]
-  );
-}
-
 // src/ui/chart-path.js
 var PLOT = {
   axisHeight: 18,
   axisGap: 2,
-  width: L.cardContentWidth - L.leadingColumnWidth,
-  // 464 − 160 = 304
-  height: L.cardBodyHeight - 18 - 2,
-  // 148 − axisHeight − axisGap = 128
+  // 曲线与四格数字条同宽：464（上游 RecentUsageStrip.width = 面板内文字宽）
+  width: L.cardContentWidth,
+  height: L.stripCurveHeight,
+  // 128（RecentUsageStripLayout.stripCurveHeight）
   peakY: 18.5,
   // labelBottom 14 + markerRadius 4 + 0.5
   zeroY: 126.5,
@@ -3518,6 +3748,18 @@ function curveCommands(points, topY) {
 }
 
 // src/ui/chart.js
+var LABEL_TOP = 2;
+var LABEL_HEIGHT = 12;
+var LABEL_EDGE = 16;
+var peakLabelWidth = (text3) => String(text3 == null ? "" : text3).length * 11 * 0.6;
+function peakLabelFrame(peak) {
+  if (!peak || !peak.label) return null;
+  const width = peakLabelWidth(peak.label);
+  const x = Math.max(0, Math.min(1, peak.x)) * PLOT.width;
+  const limit = Math.max(LABEL_EDGE, PLOT.width - LABEL_EDGE - width);
+  const centered = Math.round((x - width / 2) * 10) / 10;
+  return { x: Math.max(LABEL_EDGE, Math.min(limit, centered)), y: LABEL_TOP, width, height: LABEL_HEIGHT };
+}
 function errorLabel(err) {
   const text3 = String(err || "");
   if (/key/i.test(text3)) return t("chart.invalidKey");
@@ -3533,7 +3775,7 @@ function busyLabel(text3) {
 function messageLabel(text3, { size = 13, color = C.secondary, tw = "", tooltip } = {}) {
   return Center("", [TX({ t: text3, size, color, tw, tooltip })]);
 }
-function Plot(v, points, topY) {
+function Plot(v, points) {
   const faded = !!v.faded;
   const loading = v.status === "loading" && !v.hasData;
   const empty = v.status === "ready" && !v.hasData && !loading && !v.error;
@@ -3541,9 +3783,14 @@ function Plot(v, points, topY) {
   const layers = [];
   if (hasCurve) {
     const marks = [];
-    if (!faded && v.peak && v.peak.label) {
-      marks.push(Abs("left-0 top-[2px]", TX({ t: v.peak.label, size: 11, mono: true, color: C.secondary })));
-      marks.push(Hairline({ dashed: true, color: C.dash, tw: "absolute left-0 right-0 top-[18px]" }));
+    const peak = faded ? null : peakLabelFrame(v.peak);
+    if (peak) {
+      marks.push(
+        Abs(
+          `left-[${peak.x}px] top-[${LABEL_TOP}px]`,
+          TX({ t: v.peak.label, size: 11, mono: true, color: C.secondary })
+        )
+      );
     }
     const ticks = (v.axis && Array.isArray(v.axis.ticks) ? v.axis.ticks : []) || [];
     if (!faded) {
@@ -3568,7 +3815,7 @@ function Plot(v, points, topY) {
             width: PLOT.width + PLOT.bleed * 2,
             height: PLOT.height + PLOT.bleed * 2,
             tw: `absolute left-[-${PLOT.bleed}px] top-[-${PLOT.bleed}px]`,
-            commands: curveCommands(points, topY)
+            commands: curveCommands(points, PLOT.peakY)
           }
         },
         Hairline({ color: C.ink14, tw: "absolute left-0 right-0 bottom-0" }),
@@ -3625,55 +3872,276 @@ function Axis(v, hasCurve) {
   return h("Box", { width: PLOT.width, height: PLOT.axisHeight, tw: "relative" }, children);
 }
 function Trend(v) {
-  const { points, topY } = project(v.series, v.peak && v.peak.y);
+  const { points } = project(v.series);
   const hasCurve = points.length > 0 && !(v.status === "loading" && !v.hasData);
   return h(
     "Column",
-    { width: PLOT.width, height: L.cardBodyHeight, gap: PLOT.axisGap, tw: "shrink-0" },
-    Plot(v, points, topY),
+    { width: PLOT.width, height: PLOT.height + PLOT.axisGap + PLOT.axisHeight, gap: PLOT.axisGap, tw: "shrink-0" },
+    Plot(v, points),
     Axis(v, hasCurve)
   );
 }
 
+// src/ui/strip.js
+var METRICS = ["cost", "tokens", "cached", "active"];
+var GAP = 16;
+var STRIP_WIDTH = L.cardContentWidth;
+var STRIP_HEIGHT = L.stripNameHeight + L.stripValueHeight + L.stripBottom;
+var FULL_SIZE = 30;
+var MIN_SIZE = 20;
+var SYMBOL_GAP = 2.5;
+var TRACKING = 0.06;
+var POINT_TIGHTENING = 0.1;
+var HOVER_TOP = STRIP_HEIGHT + 4;
+var HOVER_HEIGHT = 16 + 6 + 7;
+var hairline = () => textAlpha(0.1);
+var round2 = (n) => Math.round(n * 100) / 100;
+var px = (n) => `${round2(n)}px`;
+var columnX = (metric) => METRICS.indexOf(metric) * L.stripColumnStep;
+var cellWidth = (metric) => metric === "active" ? L.stripColumnStep : L.stripColumnWidth;
+var unitSize = (size) => Math.max(11, Math.round(size * 0.6));
+var run = (count, size) => count * (0.6 - TRACKING) * size + TRACKING * size;
+function measure(parts2, size) {
+  const k = size / 44;
+  const unit = unitSize(size);
+  let width = 0;
+  parts2.forEach((part, index) => {
+    if (part.role === "symbol") width += part.text.length * 0.6 * unit + SYMBOL_GAP;
+    else if (part.role === "integer") width += run(part.text.length, size);
+    else if (part.role === "fraction") width += (0.6 - 2 * POINT_TIGHTENING) * size + run(part.text.length, size);
+    else if (part.role === "unit") {
+      width += [...part.text].reduce((sum, ch) => sum + (ch.codePointAt(0) < 128 ? 0.6 : 1) * unit, 0) + 2 * k;
+      const next = parts2[index + 1];
+      if (next && next.role === "integer") width += 7 * k;
+    }
+  });
+  return width;
+}
+function stripSize(figures) {
+  const list = METRICS.map((metric) => figureParts(figures[metric] ? figures[metric].text : "\u2014"));
+  const widest = (size2) => Math.max(...list.map((parts2) => measure(parts2, size2)));
+  if (widest(FULL_SIZE) <= L.stripColumnWidth) return FULL_SIZE;
+  let size = Math.max(MIN_SIZE, Math.floor(FULL_SIZE * L.stripColumnWidth / widest(FULL_SIZE)));
+  while (size > MIN_SIZE && widest(size) > L.stripColumnWidth) size -= 1;
+  return size;
+}
+var baselineLift = (size) => round2(0.2 * (size - unitSize(size)));
+var nameText2 = (name) => ({
+  type: "Text",
+  props: { text: name, fontSize: 11, tw: "whitespace-nowrap" }
+});
+var unitWeight = () => figureWeight() === "normal" ? "medium" : "normal";
+function partNode(part, index, parts2, size, tone) {
+  const unit = unitSize(size);
+  const k = size / 44;
+  const isDigit = part.role === "integer" || part.role === "fraction";
+  const weight = isDigit ? figureWeight() : unitWeight();
+  const color = tone.dash ? C.tertiary : tone.muted ? C.empty : part.role === "symbol" ? C.tertiary : part.role === "unit" ? C.secondary : C.text;
+  const key = `${part.role}-${index}`;
+  if (part.role === "symbol") {
+    return TX({
+      key,
+      t: part.text,
+      size: unit,
+      mono: true,
+      weight,
+      color,
+      tw: `mr-[${px(SYMBOL_GAP)}] mb-[${px(baselineLift(size))}]`
+    });
+  }
+  if (part.role === "fraction") {
+    const point = -POINT_TIGHTENING * size;
+    return [
+      TX({ key: `${key}-point`, t: ".", size, mono: true, weight, color, tw: `ml-[${px(point)}] mr-[${px(point)}]` }),
+      TX({ key, t: part.text, size, mono: true, weight, color, tracking: round2(-TRACKING * size) })
+    ];
+  }
+  if (part.role === "unit") {
+    const next = parts2[index + 1];
+    const right = next && next.role === "integer" ? 7 * k : 0;
+    return TX({
+      key,
+      t: part.text,
+      size: unit,
+      mono: true,
+      weight,
+      color,
+      tw: `ml-[${px(2 * k)}] mr-[${px(right)}] mb-[${px(baselineLift(size))}]`
+    });
+  }
+  return TX({ key, t: part.text, size, mono: true, weight, color, tracking: round2(-TRACKING * size) });
+}
+function hoverLines(v, metric) {
+  const compare = v.compare;
+  if (metric === "cost") {
+    return {
+      primary: v.cost.text,
+      secondary: compare && compare.text ? `${t("\u73AF\u6BD4")} ${compare.text}` : t("figure.cost")
+    };
+  }
+  if (metric === "tokens") return { primary: v.tokens.text, secondary: t("figure.tokens") };
+  if (metric === "cached") return { primary: v.figures.cached.text, secondary: t("figure.cachedHint") };
+  return { primary: v.active.text, secondary: t("figure.active") };
+}
+var advance = (text3, size = 11) => [...String(text3 == null ? "" : text3)].reduce((sum, ch) => sum + (ch.codePointAt(0) < 128 ? 0.6 : 1) * size, 0);
+var hoverWidth = (primary, secondary) => 10 + advance(primary, 12) + (secondary ? 8 + advance(secondary, 11) : 0) + 10;
+var intersects = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+function hoverFrame(metric, width, peak) {
+  const preferred = Math.max(0, columnX(metric) - (metric === "active" ? 44 : 2));
+  let x = preferred + width >= STRIP_WIDTH - 12 ? STRIP_WIDTH - width : preferred;
+  x = Math.max(0, x);
+  let y = HOVER_TOP;
+  if (!peak) return { x, y };
+  const padded = { x: peak.x - 4, y: peak.y - 4, width: peak.width + 8, height: peak.height + 8 };
+  if (!intersects({ x, y, width, height: HOVER_HEIGHT }, padded)) return { x, y };
+  const leftEdge = Math.max(0, padded.x);
+  const rightEdge = Math.min(STRIP_WIDTH, padded.x + padded.width);
+  if (width >= rightEdge - leftEdge && y <= padded.y && y + HOVER_HEIGHT >= padded.y + padded.height) {
+    x = Math.min(leftEdge, Math.max(x, rightEdge - width));
+  } else {
+    y = padded.y + padded.height;
+  }
+  return { x, y };
+}
+function HoverBlock({ left, top, width, primary, secondary }) {
+  return Card({
+    variant: "floating",
+    radius: 8,
+    pad: 0,
+    tw: `absolute left-[${px(left)}] top-[${px(top)}] w-[${px(width)}] px-[10px] pt-[6px] pb-[7px] pointer-events-none`,
+    children: h("Row", { height: 16, gap: 8, alignItems: "center" }, [
+      primary ? TX({ t: primary, size: 12, mono: true, weight: "medium", color: C.text }) : null,
+      secondary ? TX({ t: secondary, size: 11, color: C.secondary, singleLine: true, tw: `max-w-[${px(Math.max(80, width - 20))}] truncate` }) : null
+    ])
+  });
+}
+function Cell(v, metric, size) {
+  const entry = v.figures[metric] || { text: "\u2014", muted: false };
+  const faded = !!v.faded;
+  const selected = v.figure === metric;
+  const width = cellWidth(metric);
+  const parts2 = figureParts(entry.text);
+  const tone = { muted: !!entry.muted, dash: !/[0-9]/.test(entry.text) };
+  const cells = h("Column", { height: STRIP_HEIGHT, gap: 0 }, [
+    // 名称颜色靠父节点的 textColor 继承：宿主没有 group-hover，只有让整格的 hover 落在
+    // 父节点上、再让没有显式颜色的 Text 继承，才能做到「指针在数值区时名称也亮到 72%」。
+    nameText2(t(`figure.${metric}`)),
+    h("Row", { height: L.stripValueHeight, gap: 0, alignItems: "end" }, parts2.map((part, i) => partNode(part, i, parts2, size, tone)))
+  ]);
+  const root = {
+    key: `strip-${metric}`,
+    width,
+    height: STRIP_HEIGHT,
+    tw: "relative",
+    textColor: selected ? textAlpha(0.72) : textAlpha(0.45)
+  };
+  if (!faded) {
+    root.hover = { textColor: textAlpha(0.72) };
+    root.onClick = () => selectFigure(metric);
+  }
+  const hoverable = !faded && v.hasData && (selected || metric === "cost");
+  if (!hoverable) return h("Box", root, [cells]);
+  const lines = hoverLines(v, metric);
+  const blockWidth = hoverWidth(lines.primary, lines.secondary);
+  const label = peakLabelFrame(v.peak);
+  const peak = label ? { ...label, y: label.y + STRIP_HEIGHT + L.stripGap } : null;
+  const frame = hoverFrame(metric, blockWidth, peak);
+  return h(
+    "Box",
+    root,
+    [
+      cells,
+      // 命中层：整格透明、hover 时才显形；浮层是它的子节点，所以指针落到浮层上时
+      // 命中链仍在层内，不会闪。faded 时整层不渲染（不可点、也不弹浮层）。
+      h(
+        "Box",
+        {
+          key: `strip-hit-${metric}`,
+          tw: `absolute left-0 top-0 w-[${width}px] h-[${STRIP_HEIGHT}px] z-[1] opacity-0 hover:opacity-100`,
+          onClick: () => selectFigure(metric)
+        },
+        [
+          HoverBlock({
+            left: frame.x - columnX(metric),
+            top: frame.y,
+            width: blockWidth,
+            primary: lines.primary,
+            secondary: lines.secondary
+          })
+        ]
+      )
+    ]
+  );
+}
+function Strip(v) {
+  const size = stripSize(v.figures);
+  const cells = METRICS.map((metric) => Cell(v, metric, size));
+  return h(
+    "Box",
+    {
+      width: STRIP_WIDTH,
+      height: STRIP_HEIGHT,
+      tw: `relative z-[2] mt-[${px(L.stripTop)}] ${v.faded ? "opacity-[0.38]" : ""}`.trim()
+    },
+    [
+      h("Row", { height: STRIP_HEIGHT, gap: GAP, alignItems: "start" }, cells),
+      // 整条底部 1 pt hairline；选中格再加 1.5 pt ink 92%，盖在它上面
+      h("Box", { height: 1, tw: `absolute left-0 right-0 bottom-0 bg-[${hairline()}]` }),
+      v.figure && !v.faded ? h("Box", {
+        height: 1.5,
+        tw: `absolute bottom-0 bg-[${C.ink92}]`,
+        left: columnX(v.figure),
+        width: cellWidth(v.figure)
+      }) : null
+    ].filter(Boolean)
+  );
+}
+
 // src/ui/footer.js
+var glyph2 = (d, width = 1.2) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+var FOOTER_GLYPH = {
+  clock: glyph2("M6 1.4a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 0 0 0-9.2M6 3.6V6l1.8 1.1", 1.1),
+  refresh: glyph2("M9.9 4.2A4.1 4.1 0 1 0 10.1 6M9.9 1.5v2.7H7.2")
+};
+var footerIcon = (name, color = C.secondary) => SvgIcon({ svg: FOOTER_GLYPH[name], size: 12, color });
 function openSettings() {
   if (!openInputsSettings()) toast(t("error.noKey"));
 }
-function expandButton() {
-  const expanded2 = !!state.expanded;
-  const label = expanded2 ? t("footer.collapse") : t("footer.expand");
-  return h("Row", { gap: 8, alignItems: "center", onClick: toggleExpanded }, [
-    TX({ t: label, size: 13, color: C.text }),
-    ICO({ name: expanded2 ? "chevronUp" : "chevronDown", size: 9, color: C.text, opacity: 0.7 })
-  ]);
+function syncReason(detail) {
+  const line = String(detail || "").split("\n")[0].trim();
+  return line.replace(/^同步失败[:：]\s*/, "");
 }
-function SyncBlock(v, env) {
-  const sync = syncLabel(v.sync);
-  const refresh = () => reload(env);
+var SYNC_AGO = { minute: "sync.minutesAgo", hour: "sync.hoursAgo", day: "sync.daysAgo" };
+function lastSyncText(lastLoadedAt) {
+  if (!lastLoadedAt) return "";
+  const relative = relativeTime(Date.now() - lastLoadedAt);
+  const suffix = relative.num ? t(SYNC_AGO[relative.unit] || "sync.minutesAgo") : t("sync.justNow");
+  return `${t("sync.prefix")}${relative.num}${suffix}`;
+}
+function SyncStatus(v, sync) {
   const tooltip = sync.detail || t("footer.syncTooltip");
-  const retryLabel = t("footer.retry");
   if (sync.kind === "syncing") {
+    const last = lastSyncText(v.lastLoadedAt);
     return h("Row", { gap: 6, alignItems: "center" }, [
       { type: "Spinner", props: { tw: `size-[12px] text-[${C.secondary}]` } },
-      TX({ t: sync.suffix, size: 11, color: C.secondary })
+      TX({ t: last ? `${t("footer.syncing")} \xB7 ${last}` : t("footer.syncing"), size: 11, color: C.secondary })
     ]);
   }
   if (sync.kind === "error") {
-    if (v.keyMissing) {
-      return h("Row", { gap: 6, alignItems: "center", onClick: openSettings }, [
-        ICO({ name: "alert", size: 12, color: C.red }),
-        TX({ t: sync.suffix, size: 11, color: C.strong, tooltip: t("error.noKey") }),
-        TX({ t: t("footer.openSettings"), size: 11, weight: "medium", color: C.text })
-      ]);
-    }
-    return h("Row", { gap: 6, alignItems: "center", onClick: refresh }, [
-      ICO({ name: "alert", size: 12, color: C.red }),
-      TX({ t: sync.suffix, size: 11, color: C.strong, tooltip }),
-      TX({ t: retryLabel, size: 11, weight: "medium", color: C.text, tw: "pl-0.5" })
+    const reason2 = syncReason(sync.detail);
+    const link = !!v.keyMissing;
+    return h("Row", { gap: 6, alignItems: "center", onClick: link ? openSettings : void 0 }, [
+      ICO({ name: "alert", size: 12, color: C.amber }),
+      TX({ t: t("footer.syncError"), size: 11, color: C.strong, tooltip }),
+      reason2 ? TX({ t: reason2, size: 11, color: C.secondary, tw: "max-w-[212px] truncate", tooltip }) : null,
+      link ? TX({ t: t("footer.openSettings"), size: 11, weight: "medium", color: C.text }) : null
     ]);
   }
-  return h("Row", { gap: 6, alignItems: "center", onClick: refresh }, [
-    ICO({ name: "sync", size: 12, color: C.secondary }),
+  if (sync.kind === "never") {
+    return h("Row", { gap: 6, alignItems: "center" }, [footerIcon("clock"), TX({ t: t("footer.never"), size: 11, color: C.secondary })]);
+  }
+  return h("Row", { gap: 6, alignItems: "center" }, [
+    footerIcon("clock"),
     h("Row", { gap: 0, alignItems: "center" }, [
       sync.prefix ? TX({ t: sync.prefix, size: 11, color: C.secondary }) : null,
       sync.num ? TX({ t: sync.num, size: 11, mono: true, color: C.secondary }) : null,
@@ -3681,7 +4149,20 @@ function SyncBlock(v, env) {
     ])
   ]);
 }
+function ActionButton({ label, icon, onClick, dim = false }) {
+  return h("Row", { gap: 4, alignItems: "center", onClick, tw: dim ? "opacity-[0.48]" : "" }, [
+    footerIcon(icon),
+    TX({ t: label, size: 11, color: C.secondary, hover: onClick ? C.text : void 0 })
+  ]);
+}
 function Footer(v, env) {
+  const sync = syncLabel(v.sync);
+  const syncing = sync.kind === "syncing";
+  const linked = !v.keyMissing;
+  const update = () => {
+    void reload(env);
+    retryQuota();
+  };
   return h(
     "Row",
     {
@@ -3692,7 +4173,16 @@ function Footer(v, env) {
       paddingTop: 10,
       paddingBottom: 10
     },
-    [expandButton(), { type: "Spacer" }, SyncBlock(v, env)]
+    [
+      SyncStatus(v, sync),
+      { type: "Spacer" },
+      linked ? ActionButton({
+        label: sync.kind === "error" ? t("footer.retryUpdate") : t("footer.update"),
+        icon: "refresh",
+        onClick: syncing ? void 0 : update,
+        dim: syncing
+      }) : null
+    ].filter(Boolean)
   );
 }
 
@@ -3714,6 +4204,7 @@ async function saveSupported(metrix) {
 async function copyPanel() {
   const metrix = host2();
   if (!metrix) return toast(t("toast.noScreenshot"));
+  setSharing(true);
   try {
     if (!await canIUse("panel.screenshot")) return toast(t("toast.noScreenshot"));
     if (typeof navigator === "undefined" || !navigator.clipboard || typeof ClipboardItem !== "function") {
@@ -3725,6 +4216,8 @@ async function copyPanel() {
     toast(t("toast.copied"));
   } catch (err) {
     toast(t("toast.copyFailed", reason(err)));
+  } finally {
+    setSharing(false);
   }
 }
 async function saveBlob(metrix, blob, defaultPath) {
@@ -3840,7 +4333,9 @@ function shareButton() {
       tw: "items-center justify-center",
       onClick: () => copyPanel()
     },
-    [ICO({ name: "share", size: 12, color: C.secondary })]
+    [
+      state.sharing ? { type: "Spinner", props: { tw: `size-[12px] text-[${C.secondary}]` } } : ICO({ name: "share", size: 12, color: C.secondary })
+    ]
   );
 }
 function Header() {
@@ -3979,6 +4474,7 @@ function buttonCommands({ arc, selected }) {
 var RIGHT_WIDTH = L.cardContentWidth - L.leadingColumnWidth;
 var LOADING_ROWS = 4;
 var LABEL_ADVANCE = 6.6;
+var WINDOW_BLOCK_HEIGHT = 57;
 var toneColor = (tone) => tone === "danger" ? C.red : tone === "warning" ? C.amber : C.secondary;
 var ringColor = (tone) => tone === "danger" ? C.red : tone === "warning" ? C.amber : C.ink;
 function cardActions(quota) {
@@ -3987,7 +4483,9 @@ function cardActions(quota) {
       "Row",
       {
         key: "quota-retry",
-        height: 22,
+        // 高 20（原值 22）：标题行只有 20（L.titleRowHeight），22 会在行外上下各溢 1pt，
+        // 同一行右侧的刷新按钮与其它 chip（Chip / 筛选按钮）也都是 20。
+        height: 20,
         gap: 4,
         alignItems: "center",
         tw: `rounded-full px-2 bg-[${C.chip}]`,
@@ -4012,18 +4510,19 @@ function cardActions(quota) {
       width: 20,
       height: 20,
       tw: "items-center justify-center",
-      onClick: () => retryQuota()
+      onClick: () => retryQuota(),
+      tooltip: t("quota.refresh")
     },
-    [ICO({ name: "sync", size: 12, color: C.secondary })]
+    [ICO({ name: "refresh", size: 12, color: C.secondary, tw: `hover:text-[${C.text}]` })]
   );
 }
 function overviewLeft(quota, loading) {
   const counts = quota.counts || { total: 0, attention: 0, urgent: 0, brisk: 0 };
   const shown = counts.total > 0;
   const big = shown ? [
-    TX({ t: String(counts.attention), size: 44, mono: true, weight: "light", tracking: -2.64, tw: "leading-none" }),
-    TX({ t: `/${counts.total}`, size: 22, mono: true, weight: "light", color: C.secondary, tw: "leading-none mb-[7px] ml-[1px]" })
-  ] : [TX({ t: "\u2014", size: 44, weight: "light", color: C.empty, tw: "leading-none" })];
+    TX({ t: String(counts.attention), size: 44, mono: true, weight: figureWeight(), tracking: -2.64, tw: "leading-none" }),
+    TX({ t: `/${counts.total}`, size: 22, mono: true, weight: figureWeight(), color: C.secondary, tw: "leading-none mb-[7px] ml-[1px]" })
+  ] : [TX({ t: "\u2014", size: 44, weight: figureWeight(), color: C.empty, tw: "leading-none" })];
   const caption = shown ? t("quota.attention") : loading ? "" : t("quota.empty");
   return h("Column", { width: L.leadingColumnWidth, height: L.quotaBodyHeight, gap: 0 }, [
     h("Row", { height: 44, alignItems: "end" }, big),
@@ -4053,7 +4552,7 @@ function barRow(item, quota) {
   const primary = item.primary;
   const used = quota.mode === "remaining" ? primary.remaining : primary.used;
   const atReset = Number.isFinite(primary.atReset) ? quota.mode === "remaining" ? 100 - primary.atReset : primary.atReset : void 0;
-  return h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[2px]" }, [
+  return h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[1px]" }, [
     {
       type: "Canvas",
       key: `quota-bar-${item.id}`,
@@ -4072,16 +4571,14 @@ function barRow(item, quota) {
     })
   ]);
 }
-function messageRow(item) {
+function messageLine(item, indented) {
   const message = item.message || {};
-  return h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[2px]" }, [
-    { type: "Spacer" },
+  return h("Row", { height: 16, alignItems: "center", tw: indented ? "pl-[20px] mt-[1px]" : "mt-[1px]" }, [
     TX({
       t: message.title || "",
       size: 11,
       color: message.kind === "error" ? C.red : C.secondary,
       singleLine: true,
-      tw: `w-[${RIGHT_WIDTH}px] text-right`,
       tooltip: [message.title, message.reason, message.hint].filter(Boolean).join(" \xB7 ")
     })
   ]);
@@ -4107,7 +4604,7 @@ function productRow(item, quota) {
       tw: "shrink-0",
       onClick: () => selectQuota(item.id)
     },
-    [nameLine, hasBar ? barRow(item, quota) : messageRow(item)]
+    [nameLine, hasBar ? barRow(item, quota) : messageLine(item, Boolean(mark2))]
   );
 }
 function placeholderRows() {
@@ -4117,7 +4614,7 @@ function placeholderRows() {
       h("Row", { height: 18, alignItems: "center", tw: "mt-[1.5px]" }, [
         h("Box", { width: 50, height: 10, radius: 3, tw: `bg-[${C.placeholder}]` })
       ]),
-      h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[2px]" }, [
+      h("Row", { height: BAR.height, alignItems: "center", tw: "mt-[1px]" }, [
         h("Box", { width: BAR.width, height: 5, radius: 2.5, tw: `bg-[${C.placeholder}]` })
       ])
     ])
@@ -4160,8 +4657,8 @@ function ringBlock2(item, quota) {
     h("Column", { tw: "absolute inset-0 items-center justify-center", gap: 2 }, [
       item.status === "loading" ? { type: "Spinner", props: { tw: `size-[22px] text-[${C.secondary}]` } } : null,
       h("Row", { height: 44, alignItems: "end", ...item.status === "loading" ? { tw: "hidden" } : {} }, [
-        TX({ t: primary.valueText, size: 44, mono: true, weight: "light", tracking: -2.64, tw: "leading-none" }),
-        TX({ t: "%", size: 22, mono: true, weight: "light", color: C.secondary, tw: "leading-none mb-[7px]" })
+        TX({ t: primary.valueText, size: 44, mono: true, weight: figureWeight(), tracking: -2.64, tw: "leading-none" }),
+        TX({ t: "%", size: 22, mono: true, weight: figureWeight(), color: C.secondary, tw: "leading-none mb-[7px]" })
       ]),
       h("Row", { height: 14, gap: 4, alignItems: "center" }, [
         TX({ t: caption, size: 11, mono: true, color: C.secondary, tracking: 1.1, tw: "leading-none" })
@@ -4176,24 +4673,34 @@ function resetBlock(view2) {
     TX({ t: view2.reset.text, size: 11, mono: true, color: C.tertiary })
   ]);
 }
+var WINDOW_SEPARATOR_HEIGHT = 4;
 function windowRow(view2, index, labelWidth) {
+  const pct2 = Math.max(0, Math.min(100, Number.parseFloat(view2.valueText) || 0));
+  const barWidth = 200;
   const children = [
-    h("Row", {
-      height: 30,
-      gap: 8,
-      alignItems: "center",
+    h("Column", {
+      height: WINDOW_BLOCK_HEIGHT - WINDOW_SEPARATOR_HEIGHT,
+      gap: 4,
       // 悬停看细节：窗口时长 + 重置时刻（数字本身太小，靠 tooltip 补足「查看」信息）
       ...view2.tooltip ? { tooltip: view2.tooltip } : {}
     }, [
-      TX({ t: view2.label, size: 11, mono: true, color: C.secondary, tw: `w-[${labelWidth}px]` }),
-      TX({ t: `${view2.valueText}%`, size: 13, mono: true, weight: "medium", tw: "w-[52px]" }),
-      TX({ t: view2.forecast, size: 11, color: toneColor(view2.comment.tone) }),
-      { type: "Spacer" },
-      resetBlock(view2)
+      h("Row", { height: 24, gap: 8, alignItems: "end" }, [
+        TX({ t: view2.label, size: 11, mono: true, color: C.secondary, tw: `w-[${labelWidth}px]` }),
+        TX({ t: `${view2.valueText}%`, size: 20, mono: true, weight: "medium", tw: "leading-none" }),
+        TX({ t: view2.forecast, size: 11, color: toneColor(view2.comment.tone) })
+      ]),
+      // 一条静默的额度条：只有百分比时右侧太单薄，给一个与概览态同源的进度参照。
+      // 底轨用 ink 9%（与环的空轨同一档），已用段用 tone 色。
+      h("Row", { height: 5, width: barWidth, tw: `rounded-full overflow-hidden bg-[${inkAlpha(0.09)}]` }, [
+        h("Box", { width: Math.round(barWidth * pct2 / 100), height: 5, tw: `bg-[${ringColor(view2.comment.tone)}]` })
+      ]),
+      h("Row", { height: 16, gap: 4, alignItems: "center", tw: `pl-[${labelWidth + 8}px]` }, [resetBlock(view2)])
     ])
   ];
-  if (index > 0) children.unshift({ type: "Box", props: { height: 1, tw: `bg-[${C.menuLine}]` } });
-  return h("Column", { key: view2.key, height: L.quotaWinRowHeight, gap: 0, tw: "shrink-0" }, children);
+  if (index > 0) {
+    children.unshift({ type: "Box", props: { height: 1, tw: `bg-[${C.menuLine}] mb-[${WINDOW_SEPARATOR_HEIGHT - 1}px]` } });
+  }
+  return h("Column", { key: view2.key, height: WINDOW_BLOCK_HEIGHT, gap: 0, tw: "shrink-0" }, children);
 }
 function labelColumn(views) {
   const widest = Math.max(0, ...views.map((view2) => Math.round(String(view2.label).length * LABEL_ADVANCE)));
@@ -4205,7 +4712,13 @@ function singleBody(item, quota) {
   const rows = views.map((view2, index) => windowRow(view2, index, labelWidth));
   return h("Row", { height: L.quotaBodyHeight }, [
     h("Box", { width: L.leadingColumnWidth, height: L.quotaBodyHeight }, [ringBlock2(item, quota)]),
-    h("Scroll", { width: RIGHT_WIDTH, height: L.quotaBodyHeight }, h("Column", { gap: 0 }, rows))
+    // 右侧内容靠左对齐，只垂直居中。不用 Scroll：窗口最多 2–3 个，148 足够，
+    // 而 Scroll 会把不足宽度的内容水平居中（环与文字之间空出一大段）。
+    h("Column", { width: RIGHT_WIDTH, height: L.quotaBodyHeight, gap: 0, alignItems: "start" }, [
+      { type: "Spacer" },
+      h("Column", { gap: 0 }, rows),
+      { type: "Spacer" }
+    ])
   ]);
 }
 function body(quota) {
@@ -4259,7 +4772,7 @@ function productButton(item) {
     { type: "Canvas", key: `quota-arc-${item.id}`, props: { width: L.quotaButton, height: L.quotaButton, commands: buttonCommands({ arc: item.arc, selected }) } },
     face(selected),
     // 没有授权图形的产品不画 mark（不要拿别的产品图标兜底）
-    mark2 ? Center("", SvgIcon({ svg: mark2, size: 13, color: selected ? "#FFFFFF" : C.text })) : null
+    mark2 ? Center("", SvgIcon({ svg: mark2, size: 13, color: selected ? C.markOn : C.text })) : null
   ];
   if (item.full) {
     layers.push(Abs("left-[14px] top-[1px] w-[2px] h-[2px] rounded-full", null, { background: C.red }));
@@ -4318,7 +4831,7 @@ function QuotaRow(quota) {
 }
 
 // src/ui/panel.js
-var EXPANDED_HEIGHT = DETAILS_HEIGHT + L.cardSpacing + HEATMAP_HEIGHT;
+var COLUMN_HEIGHT = L.panelHeight - L.headerHeight - L.headerGap - L.overviewHeight_total - L.footerHeight;
 function FilterButton(v) {
   const count = filterCount(v);
   const open = !!v.filterOpen;
@@ -4347,16 +4860,34 @@ function ChipRow(v) {
   return h("Row", { gap: 2, alignItems: "center" }, [
     ...chips,
     custom ? Chip({ label: custom, selected: true, mono: true, onClick: clearCustomRange }) : null,
-    Hairline({ vertical: true, length: 12, color: C.chipDivider }),
-    // 1 × 12，与 chip 行同高居中
+    // 1 × 12，与 chip 行同高居中；左右各 4（原值 0，靠行 gap 2 当间距）：规格 2.2 的竖线是
+    // `padding(.horizontal, 4)`，叠在 `HStack(spacing: 2)` 上，chip → 竖线 → 筛选图标都应为 6。
+    Hairline({ vertical: true, length: 12, color: C.chipDivider, tw: "mx-[4px]" }),
     FilterButton(v)
+  ]);
+}
+function DetailsRow() {
+  const expanded2 = !!state.expanded;
+  return h("Row", { height: L.detailsRowHeight, gap: 6, alignItems: "center", onClick: toggleExpanded }, [
+    ICO({ name: expanded2 ? "chevronDown" : "chevronRight", size: 10, color: C.secondary }),
+    TX({ t: t("details.toggle"), size: 13, weight: "medium", color: C.secondary, hover: C.text })
+  ]);
+}
+function UsageBody(v) {
+  return h("Column", { gap: 0 }, [
+    Strip(v),
+    h("Box", { height: L.stripGap }),
+    Trend(v),
+    h("Box", { height: L.detailsGap }),
+    DetailsRow(),
+    state.expanded ? h("Box", { key: "details", tw: `mt-[${DETAILS_GAP}px]` }, [Details(v)]) : null
   ]);
 }
 function RecentUsageCard(v) {
   return Card({
-    children: h("Column", { gap: 8 }, [
+    children: h("Column", { gap: L.cardSpacing }, [
       CardTitle({ title: t("panel.title"), children: ChipRow(v) }),
-      h("Row", { height: L.cardBodyHeight }, [Numbers(v), Trend(v)])
+      UsageBody(v)
     ])
   });
 }
@@ -4380,8 +4911,8 @@ function panel(env) {
     type: "Column",
     props: {
       preferredWidth: L.panelWidth,
-      // 筛选浮层由宿主 Modal 绘制，不占面板高度
-      preferredHeight: L.panelHeight + (expanded2 ? EXPANDED_HEIGHT : 0),
+      // 固定 640（宿主 flyout 上限）：展开详情靠中间那层 Scroll，不再撑高窗口
+      preferredHeight: L.panelHeight,
       background: C.panel,
       gap: 0,
       fill: true,
@@ -4394,13 +4925,27 @@ function panel(env) {
       Header(),
       // 概览行自带左右 28 与下边距 12，所以不放进卡片列的 paddingX
       QuotaRow(v.quota),
-      // 卡片与展开区同属 paddingX 12 的列：标题下 4pt 空白 + 卡片间距 8
-      h("Column", { paddingX: L.cardInset, paddingTop: L.headerGap, gap: L.cardSpacing }, [
-        QuotaCard(v.quota),
-        RecentUsageCard(v),
-        expanded2 ? Details(v) : null,
-        expanded2 ? Heatmap(v) : null
-      ]),
+      // 卡片与热力图同属 paddingX 12 的列，放进固定高的 Scroll：展开详情时列内滚动，
+      // 概览行与页脚留在外面固定可见。
+      // 展开时列内滚动，滚动条会占掉右侧约 28pt：2×2 网格固定 460 并 mx-auto 居中，
+      // 比可用宽窄，所以不会被裁（实机验证过四角圆角完整）。
+      h(
+        "Scroll",
+        {
+          width: L.panelWidth,
+          height: COLUMN_HEIGHT,
+          marginTop: L.headerGap,
+          scrollbars: false,
+          scrollbarStyle: { trackWidth: 2, thumbWidth: 2, flush: true }
+        },
+        [
+          h("Column", { width: L.panelWidth, paddingX: L.cardInset, gap: L.cardSpacing }, [
+            QuotaCard(v.quota),
+            RecentUsageCard(v),
+            expanded2 ? Heatmap(v) : null
+          ])
+        ]
+      ),
       Footer(v, env),
       // 筛选浮层：宿主 Modal 绘制，不参与面板布局
       FilterMenu(v)
@@ -4529,7 +5074,7 @@ function large(v) {
 // src/ui/tray.js
 var ICON3 = "data:image/svg+xml," + encodeURIComponent(MARK);
 var ICON_W = 14;
-var GAP = 7;
+var GAP2 = 7;
 var PAD = 4;
 var charW = (text3, size) => Math.ceil(String(text3).length * size * 0.62);
 var clampW = (w) => Math.max(16, Math.min(240, Math.ceil(w)));
@@ -4563,9 +5108,9 @@ function trayOutput(v, format = "both") {
     children.push({ type: "Text", props: { text: part.text, fontSize: part.size, fontWeight: part.weight } });
   }
   const gaps = Math.max(0, children.length - 1);
-  const gap = gaps > 0 ? GAP : 0;
+  const gap = gaps > 0 ? GAP2 : 0;
   const width = clampW(
-    (iconSupported ? ICON_W : 0) + gaps * GAP + parts2.reduce((sum, part) => sum + charW(part.text, part.size), 0) + PAD
+    (iconSupported ? ICON_W : 0) + gaps * GAP2 + parts2.reduce((sum, part) => sum + charW(part.text, part.size), 0) + PAD
   );
   output.content = {
     type: "Row",
@@ -4574,7 +5119,7 @@ function trayOutput(v, format = "both") {
   };
   return output;
 }
-var run = (action) => () => {
+var run2 = (action) => () => {
   if (typeof action === "function") action();
 };
 function trayMenu(v, actions2 = {}) {
@@ -4586,11 +5131,11 @@ function trayMenu(v, actions2 = {}) {
     onClick: () => setRange(range.id)
   }));
   items.push({ separator: true });
-  items.push({ id: "copy-image", label: t("tray.copyImage"), onClick: run(actions2.copyImage) });
-  items.push({ id: "save-image", label: t("tray.saveImage"), onClick: run(actions2.saveImage) });
-  items.push({ id: "save-card", label: t("tray.saveCard"), onClick: run(actions2.saveCard) });
-  items.push({ id: "open-web", label: t("tray.openWeb"), onClick: run(actions2.openWeb) });
-  items.push({ id: "open-rank", label: t("tray.openRank"), onClick: run(actions2.openRank) });
+  items.push({ id: "copy-image", label: t("tray.copyImage"), onClick: run2(actions2.copyImage) });
+  items.push({ id: "save-image", label: t("tray.saveImage"), onClick: run2(actions2.saveImage) });
+  items.push({ id: "save-card", label: t("tray.saveCard"), onClick: run2(actions2.saveCard) });
+  items.push({ id: "open-web", label: t("tray.openWeb"), onClick: run2(actions2.openWeb) });
+  items.push({ id: "open-rank", label: t("tray.openRank"), onClick: run2(actions2.openRank) });
   return items;
 }
 
@@ -4621,6 +5166,7 @@ var main_default = {
     syncAlerts();
   },
   render(env) {
+    setTheme(appearance());
     readInputs(env);
     const v = view();
     const format = env && env.inputs && env.inputs.trayFormat || "both";

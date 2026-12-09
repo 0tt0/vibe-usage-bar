@@ -1,7 +1,7 @@
 // 唯一可变状态 + 所有 setter。副作用（重算 view、重渲染、重新拉取、补热力图）由 store.js
 // 通过 bindEffects 注入，这样 state.js 不 import derive / store，依赖保持单向。
 
-import { readExpanded, writeExpanded } from "./persist.js";
+import { FIGURES, readExpanded, readFigure, writeExpanded, writeFigure } from "./persist.js";
 
 // 周期定义：文案在 i18n 的 range.*，这里只放 id（切语言后文案才是最新的）
 export const RANGES = [
@@ -33,8 +33,13 @@ export const state = {
   alertActivity: null,
   // 分享卡保存中的临时视图：{ src:"metrix-image://…" }。render() 据此把面板整块换成卡图
   card: null,
+  // 分享按钮生成面板图期间置 true：头部那个位置换成 spinner，否则点下去毫无反馈
+  // （截图 + 写剪贴板在 2x 下要几百毫秒）。
+  sharing: false,
   // 展开态：只在模块初始化读一次存储，之后 setter 只写
   expanded: readExpanded(),
+  // 曲线指标（四格数字条里选中哪一格）：同展开态，初始化读一次，之后 setter 只写
+  figure: readFigure(),
   // 每张分布卡自己的 Token / 费用 口径（源码在会话内保留，不随面板打开复位）
   distMetrics: { models: "tokens", sources: "tokens", projects: "tokens", hostnames: "tokens" },
   // 小组件固定显示「今天」，与面板当前周期无关
@@ -96,6 +101,23 @@ export function toggleExpanded() {
   writeExpanded(state.expanded);
   effects.commit();
   if (state.expanded) effects.loadHeat();
+}
+
+// 分享按钮的忙碌态：置 true 时头部把分享图标换成 spinner
+// （截图 + 写剪贴板在 2x 下要几百毫秒，不给反馈会以为点击没生效）。
+export function setSharing(on) {
+  const next = Boolean(on);
+  if (state.sharing === next) return;
+  state.sharing = next;
+  effects.commit();
+}
+
+// 点四格数字条的任一格：切曲线指标。非法 id 忽略，重复点已选中的格不重算
+export function selectFigure(id) {
+  if (id === state.figure || !FIGURES.includes(id)) return;
+  state.figure = id;
+  writeFigure(id);
+  effects.commit();
 }
 
 export function toggleFilterMenu(open) {

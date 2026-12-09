@@ -3,9 +3,10 @@
 // 阈值告警在 alerts.js。
 
 import { detectNotification, handleNotificationClick, syncAlerts } from "./alerts.js";
-import { appLocale, detectSettingsOpen, invalidate } from "./host.js";
+import { appLocale, appearance, detectSettingsOpen, invalidate } from "./host.js";
 import { setLang } from "./i18n.js";
 import { rebuildView, reload, reloadQuota, state, view } from "./store.js";
+import { setTheme } from "./ui/theme.js";
 import { notchOutput, notchSupported } from "./ui/notch.js";
 import { panel } from "./ui/panel.js";
 import { widget } from "./ui/widget.js";
@@ -47,6 +48,8 @@ export default {
   },
 
   render(env) {
+    // 外观先定下来：render 里所有 C.* 都在建树时求值，色板晚一步就还是上一轮的
+    setTheme(appearance());
     // 改设置后立即生效，不必等下一轮 scheduled
     readInputs(env);
     const v = view();

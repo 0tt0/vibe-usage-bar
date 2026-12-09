@@ -3,7 +3,7 @@
 
 import { canIUse, invalidate, toast } from "./host.js";
 import { t } from "./i18n.js";
-import { state, view } from "./store.js";
+import { state, setSharing, view } from "./store.js";
 import { CARD_HEIGHT, CARD_WIDTH, cardFileName, cardHTML } from "./ui/card.js";
 
 // toast 文案在 i18n 的 toast.*：成功句带「已」，失败句带「失败」，句式统一；细节（错误原文）跟在冒号后。
@@ -31,6 +31,8 @@ async function saveSupported(metrix) {
 export async function copyPanel() {
   const metrix = host();
   if (!metrix) return toast(t("toast.noScreenshot"));
+  // 头部那个位置在生成期间换成 spinner：截图 + 写剪贴板在 2x 下要几百毫秒
+  setSharing(true);
   try {
     if (!(await canIUse("panel.screenshot"))) return toast(t("toast.noScreenshot"));
     if (typeof navigator === "undefined" || !navigator.clipboard || typeof ClipboardItem !== "function") {
@@ -42,6 +44,8 @@ export async function copyPanel() {
     toast(t("toast.copied"));
   } catch (err) {
     toast(t("toast.copyFailed", reason(err)));
+  } finally {
+    setSharing(false);
   }
 }
 
