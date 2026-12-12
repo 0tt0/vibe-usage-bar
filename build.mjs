@@ -9,11 +9,11 @@ import { join } from "node:path";
 import { ICON } from "./src/brand.js";
 
 const OUT = "vibe-usage.bar";
-const VERSION = "0.3.0";
+const VERSION = "0.4.0";
 
 // 声明的宿主能力（<script apis>）。build 时注入模板，check 时拿它和 src/ 的调用点比对。
 // match-media 给 host.appearance() 用（面板跟随系统深浅色）。
-const APIS = ["intl", "clipboard", "screenshot", "dialog", "shell", "notification", "html", "localStorage", "match-media"];
+const APIS = ["deadline", "intl", "clipboard", "screenshot", "dialog", "shell", "notification", "html", "localStorage", "match-media"];
 
 async function bundle() {
   const result = await build({
@@ -146,6 +146,7 @@ ${js}
 const call = (path) => new RegExp(`\\$metrix\\.${path}\\b|\\.${path}\\s*\\(`);
 
 const API_RULES = [
+  { api: "deadline", patterns: [/\bdeadline\.(set|cancel)\b/] },
   { api: "shell", patterns: [call("openURL"), call("openPath"), call("showItemInFolder"), call("beep")] },
   { api: "dialog", patterns: [call("showSaveDialog"), call("showOpenDialog"), call("writeFile"), call("showMessageBox")] },
   { api: "app", patterns: [call("quit")] },

@@ -1,7 +1,7 @@
 <bar protocol-version="0"
      id="vibe-usage"
      title="Vibe Usage"
-     version="0.3.0"
+     version="0.4.0"
      license="MIT"
      category="ai"
      refresh="2m"
@@ -96,12 +96,50 @@
 
   <docs><![CDATA[Reads your usage from vibefriends.com with the API key of the vibe-usage CLI: leave the key empty to use ~/.vibe-usage/config.json, or paste one in settings. Costs, tokens, active time and the trend curve follow the selected period (today, 24H, 7D, 30D, 90D). The panel language follows Metrix.Bar's display language.]]><locale lang="zh-Hans"><![CDATA[数据来自 vibefriends.com，用 vibe-usage CLI 的 API Key 读取：留空即读本机 ~/.vibe-usage/config.json，也可在设置里粘贴。费用、Token、活跃时长与趋势曲线跟随所选周期（今天 / 24H / 7D / 30D / 90D）。界面语言跟随 Metrix.Bar 显示语言。]]></locale></docs>
 
-  <script apis="intl clipboard screenshot dialog shell notification html localStorage match-media"><![CDATA[
+  <script apis="deadline intl clipboard screenshot dialog shell notification html localStorage match-media"><![CDATA[
+// src/reset-deadline.js
+var key = "quota.resetDeadline.v1";
+function pending() {
+  try {
+    return JSON.parse(localStorage.getItem(key));
+  } catch {
+    return null;
+  }
+}
+async function scheduleReset(items) {
+  const now = Date.now();
+  let at = Infinity;
+  for (const item of items) {
+    for (const window of item.windows || []) {
+      const time = window.resetsAt;
+      if (Number.isFinite(time) && time > now && time < at) at = time;
+    }
+  }
+  const current = pending();
+  if (current?.at === at) return;
+  try {
+    if (current) {
+      if (current.at > now) await $metrix.system("deadline.cancel", { id: current.id });
+      localStorage.removeItem(key);
+    }
+    if (at < Infinity && at - now <= 365 * 864e5) {
+      const id = await $metrix.system("deadline.set", { at });
+      localStorage.setItem(key, JSON.stringify({ id, at }));
+    }
+  } catch {
+  }
+}
+function consumeReset(id) {
+  if (!id || pending()?.id !== id) return false;
+  localStorage.removeItem(key);
+  return true;
+}
+
 // src/tz.js
 var formatters = /* @__PURE__ */ new Map();
-function formatter(key, tz, options) {
+function formatter(key2, tz, options) {
   const zone = tz || "UTC";
-  const id = `${key}|${zone}`;
+  const id = `${key2}|${zone}`;
   let f = formatters.get(id);
   if (!f) {
     f = new Intl.DateTimeFormat("en-US", { timeZone: zone, ...options });
@@ -810,8 +848,8 @@ var I18N = {
     "tray.openRank": "Open leaderboard"
   }
 };
-var t = (key, ...args) => {
-  const text3 = I18N[lang][key] ?? I18N.en[key] ?? key;
+var t = (key2, ...args) => {
+  const text3 = I18N[lang][key2] ?? I18N.en[key2] ?? key2;
   if (!args.length) return text3;
   return text3.replace(/\{(\d+)\}/g, (whole, index) => {
     const value = args[Number(index)];
@@ -884,7 +922,7 @@ function customGrid(custom, tz) {
 function makeGrid(cells, hourly) {
   const index = /* @__PURE__ */ new Map();
   const slots = cells.map((cell, i) => {
-    for (const key of cell.keys) index.set(key, i);
+    for (const key2 of cell.keys) index.set(key2, i);
     const next = cells[i + 1];
     const prev = cells[i - 1];
     const duration2 = next ? (next.start - cell.start) / 1e3 : prev ? (cell.start - prev.start) / 1e3 : hourly ? 3600 : 86400;
@@ -895,8 +933,8 @@ function makeGrid(cells, hourly) {
 function slotIndex(grid, iso, tz) {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return -1;
-  const key = grid.hourly ? localHourKey(date, tz) : localDayKey(date, tz);
-  const index = grid.index.get(key);
+  const key2 = grid.hourly ? localHourKey(date, tz) : localDayKey(date, tz);
+  const index = grid.index.get(key2);
   return index === void 0 ? -1 : index;
 }
 function previousWindow(range, custom, tz, now = Date.now()) {
@@ -952,8 +990,8 @@ function scan(usage, { grid = null, tz, filters = null, heat = false } = {}) {
     today2.cost = addCost(today2.cost, part.cost);
     today2.tokens += total;
     if (byDay) {
-      const key = localDayKey(new Date(bucket.bucketStart), tz);
-      byDay.set(key, (byDay.get(key) || 0) + total);
+      const key2 = localDayKey(new Date(bucket.bucketStart), tz);
+      byDay.set(key2, (byDay.get(key2) || 0) + total);
     }
     if (!grid) continue;
     for (const dimension of DIMENSIONS) addOption(options[dimension], displayName(dimension, bucket, names));
@@ -1029,8 +1067,8 @@ function heatView(scanned, tz) {
   const days = [];
   let at = startOfLocalDay(tz, Date.now());
   for (let i = 0; i < HEAT_DAYS; i += 1) {
-    const key = localDayKey(new Date(at), tz);
-    days.unshift({ date: key, tokens: scanned.byDay.get(key) || 0 });
+    const key2 = localDayKey(new Date(at), tz);
+    days.unshift({ date: key2, tokens: scanned.byDay.get(key2) || 0 });
     at = startOfLocalDay(tz, at - 1);
   }
   const positives = days.map((day) => day.tokens).filter((value) => value > 0).sort((a, b) => a - b);
@@ -1061,16 +1099,16 @@ function rank(map) {
   const total = [...map.values()].reduce((sum, item) => sum + item.tokens, 0);
   return [...map.entries()].map(([label, item]) => ({ label, tokens: item.tokens, cost: item.cost, share: total > 0 ? item.tokens / total : 0 })).sort((a, b) => b.tokens - a.tokens);
 }
-function addDist(map, key, tokens2, cost) {
-  const label = key && String(key).trim();
+function addDist(map, key2, tokens2, cost) {
+  const label = key2 && String(key2).trim();
   if (!label || label === "unknown") return;
   const cur = map.get(label) || { tokens: 0, cost: 0 };
   cur.tokens += tokens2;
   cur.cost += cost;
   map.set(label, cur);
 }
-function addOption(map, key) {
-  const label = key && String(key).trim();
+function addOption(map, key2) {
+  const label = key2 && String(key2).trim();
   if (!label || label === "unknown" || map.has(label)) return;
   map.set(label, label);
 }
@@ -1090,9 +1128,9 @@ async function resolveKey(env) {
   if (keyCache.at && now - keyCache.at < KEY_TTL) return keyCache.value;
   if (keyInflight) return keyInflight;
   keyInflight = (async () => {
-    const key = secretValue("apiKey") || await readConfigKey();
-    keyCache = { value: key, at: Date.now() };
-    return key;
+    const key2 = secretValue("apiKey") || await readConfigKey();
+    keyCache = { value: key2, at: Date.now() };
+    return key2;
   })().finally(() => {
     keyInflight = null;
   });
@@ -1116,27 +1154,27 @@ function granularityFor(range, custom) {
   return range === "today" || range === "24h" ? "hour" : "day";
 }
 async function fetchUsage(env, range, tz, custom) {
-  const key = await requireKey(env);
-  return normalizeUsage(await request(`/api/usage?${rangeQuery(range, tz, custom)}`, key));
+  const key2 = await requireKey(env);
+  return normalizeUsage(await request(`/api/usage?${rangeQuery(range, tz, custom)}`, key2));
 }
 async function fetchUsageWindow(env, from, to, tz) {
-  const key = await requireKey(env);
+  const key2 = await requireKey(env);
   const params = new URLSearchParams();
   params.set("from", new Date(from).toISOString());
   params.set("to", new Date(to).toISOString());
   params.set("tz", tz);
-  return normalizeUsage(await request(`/api/usage?${params}`, key));
+  return normalizeUsage(await request(`/api/usage?${params}`, key2));
 }
 async function fetchActivity(env, range, tz, granularity, custom) {
-  const key = await requireKey(env);
+  const key2 = await requireKey(env);
   const params = rangeQuery(range, tz, custom);
   params.set("granularity", granularity || granularityFor(range));
-  return normalizeActivity(await request(`/api/usage/activity?${params}`, key));
+  return normalizeActivity(await request(`/api/usage/activity?${params}`, key2));
 }
 async function requireKey(env) {
-  const key = await resolveKey(env);
-  if (!key) throw new MissingKeyError(t("error.noKey"));
-  return key;
+  const key2 = await resolveKey(env);
+  if (!key2) throw new MissingKeyError(t("error.noKey"));
+  return key2;
 }
 function rangeQuery(range, tz, custom) {
   const params = new URLSearchParams();
@@ -1149,12 +1187,12 @@ function rangeQuery(range, tz, custom) {
   params.set("tz", tz);
   return params;
 }
-async function request(path, key) {
+async function request(path, key2) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT);
   try {
     const res = await fetch(`${BASE_URL}${path}`, {
-      headers: { Authorization: `Bearer ${key}` },
+      headers: { Authorization: `Bearer ${key2}` },
       signal: controller.signal
     });
     if (res.status === 401) throw new Error(t("error.keyInvalid"));
@@ -1321,13 +1359,13 @@ function recordSamples(items, now = Date.now()) {
   for (const item of items || []) {
     if (!item || item.status !== "ok") continue;
     for (const window of item.windows || []) {
-      const key = windowKey(item.id, window);
-      const list = Array.isArray(all[key]) ? all[key] : [];
+      const key2 = windowKey(item.id, window);
+      const list = Array.isArray(all[key2]) ? all[key2] : [];
       const last = list[list.length - 1];
       if (!last || now - last.t >= MIN_GAP) list.push({ t: now, used: window.used });
       const start = isTrendable(window, now) ? window.resetsAt - window.span : 0;
       const floor = Math.max(now - KEEP_MS, start);
-      all[key] = list.filter((point) => point && Number.isFinite(point.t) && point.t >= floor).slice(-200);
+      all[key2] = list.filter((point) => point && Number.isFinite(point.t) && point.t >= floor).slice(-200);
     }
   }
   writeAll(all);
@@ -1803,10 +1841,10 @@ var QuotaError = class extends Error {
    * @param {any[]} [args] t() 的参数
    * @param {{missing?: boolean, status?: number}} [extra] missing=true → 未配置凭据（卡片显示「未登录」）
    */
-  constructor(key, args = [], extra = {}) {
-    super(key);
+  constructor(key2, args = [], extra = {}) {
+    super(key2);
     this.name = "QuotaError";
-    this.key = key;
+    this.key = key2;
     this.args = args;
     this.missing = !!extra.missing;
     this.status = extra.status;
@@ -1957,11 +1995,11 @@ async function fetchClaude(options = {}) {
     throw error;
   }
   const windows = [];
-  const add = (key, span, name) => {
-    const box = data[key];
+  const add = (key2, span, name) => {
+    const box = data[key2];
     const used = asNumber(box && box.utilization);
     if (!box || used === void 0) return;
-    windows.push({ key, span, name, used: clampPct(used), resetsAt: asTime(box.resets_at) });
+    windows.push({ key: key2, span, name, used: clampPct(used), resetsAt: asTime(box.resets_at) });
   };
   add("five_hour", 5 * HOUR2);
   add("seven_day", 7 * DAY3);
@@ -2010,10 +2048,10 @@ var PLANS2 = {
   edu: "Edu"
 };
 function planName(raw) {
-  const key = (readText(raw) || "").toLowerCase().replace(/^chatgpt_/, "");
-  if (!key) return void 0;
-  if (PLANS2[key]) return PLANS2[key];
-  return key.split("_").filter(Boolean).map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
+  const key2 = (readText(raw) || "").toLowerCase().replace(/^chatgpt_/, "");
+  if (!key2) return void 0;
+  if (PLANS2[key2]) return PLANS2[key2];
+  return key2.split("_").filter(Boolean).map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
 }
 function parseRateLimit(rate, prefix, name) {
   if (!rate || typeof rate !== "object") return [];
@@ -2306,6 +2344,7 @@ function reloadQuota(force = false) {
       state.quotaStatus = "ready";
       state.quotaAt = Date.now();
       recordSamples(state.quotaItems);
+      await scheduleReset(state.quotaItems);
     } finally {
       quotaInflight = null;
       rebuild();
@@ -2440,11 +2479,11 @@ function threshold(name) {
   const value = Number(raw);
   return Number.isFinite(value) && value > 0 ? value : 0;
 }
-function crossing(key, limit, value) {
+function crossing(key2, limit, value) {
   const on = limit > 0 && value >= limit;
-  const changed = on && !over[key];
-  if (over[key] !== on) {
-    over[key] = on;
+  const changed = on && !over[key2];
+  if (over[key2] !== on) {
+    over[key2] = on;
     saveOver();
   }
   return changed;
@@ -2487,7 +2526,7 @@ function syncAlerts() {
   }
 }
 function handleNotificationClick(tag) {
-  const alert = Object.keys(TAGS).find((key) => TAGS[key] === tag);
+  const alert = Object.keys(TAGS).find((key2) => TAGS[key2] === tag);
   if (!alert) return false;
   openAlert({ range: alert === "sync" ? null : "today" });
   return true;
@@ -2879,7 +2918,7 @@ function customLabel(custom) {
 function filterCount(v) {
   const filters = v.filters || {};
   return ["sources", "models", "projects", "hostnames"].reduce(
-    (sum, key) => sum + (Array.isArray(filters[key]) ? filters[key].length : 0),
+    (sum, key2) => sum + (Array.isArray(filters[key2]) ? filters[key2].length : 0),
     0
   );
 }
@@ -3350,8 +3389,8 @@ function isoDate(offsetDays = 0) {
 function invalidate3() {
   if (typeof $metrix !== "undefined" && $metrix && typeof $metrix.invalidate === "function") $metrix.invalidate();
 }
-function openGroupAt(key) {
-  openGroup = key;
+function openGroupAt(key2) {
+  openGroup = key2;
   invalidate3();
 }
 function closeGroup() {
@@ -3496,7 +3535,7 @@ function divider() {
 }
 function mainView(v) {
   const filters = v.filters || {};
-  const countOf = (key) => Array.isArray(filters[key]) ? filters[key].length : 0;
+  const countOf = (key2) => Array.isArray(filters[key2]) ? filters[key2].length : 0;
   const total = GROUPS.reduce((sum, group) => sum + countOf(group.key), 0);
   const rows = GROUPS.filter((group) => {
     const list = (v.filterOptions || {})[group.key];
@@ -3937,10 +3976,10 @@ function partNode(part, index, parts2, size, tone) {
   const isDigit = part.role === "integer" || part.role === "fraction";
   const weight = isDigit ? figureWeight() : unitWeight();
   const color = tone.dash ? C.tertiary : tone.muted ? C.empty : part.role === "symbol" ? C.tertiary : part.role === "unit" ? C.secondary : C.text;
-  const key = `${part.role}-${index}`;
+  const key2 = `${part.role}-${index}`;
   if (part.role === "symbol") {
     return TX({
-      key,
+      key: key2,
       t: part.text,
       size: unit,
       mono: true,
@@ -3952,15 +3991,15 @@ function partNode(part, index, parts2, size, tone) {
   if (part.role === "fraction") {
     const point = -POINT_TIGHTENING * size;
     return [
-      TX({ key: `${key}-point`, t: ".", size, mono: true, weight, color, tw: `ml-[${px(point)}] mr-[${px(point)}]` }),
-      TX({ key, t: part.text, size, mono: true, weight, color, tracking: round2(-TRACKING * size) })
+      TX({ key: `${key2}-point`, t: ".", size, mono: true, weight, color, tw: `ml-[${px(point)}] mr-[${px(point)}]` }),
+      TX({ key: key2, t: part.text, size, mono: true, weight, color, tracking: round2(-TRACKING * size) })
     ];
   }
   if (part.role === "unit") {
     const next = parts2[index + 1];
     const right = next && next.role === "integer" ? 7 * k : 0;
     return TX({
-      key,
+      key: key2,
       t: part.text,
       size: unit,
       mono: true,
@@ -3969,7 +4008,7 @@ function partNode(part, index, parts2, size, tone) {
       tw: `ml-[${px(2 * k)}] mr-[${px(right)}] mb-[${px(baselineLift(size))}]`
     });
   }
-  return TX({ key, t: part.text, size, mono: true, weight, color, tracking: round2(-TRACKING * size) });
+  return TX({ key: key2, t: part.text, size, mono: true, weight, color, tracking: round2(-TRACKING * size) });
 }
 function hoverLines(v, metric) {
   const compare = v.compare;
@@ -4538,10 +4577,10 @@ function overviewLeft(quota, loading) {
     ])
   ]);
 }
-function percentChip(chip, key) {
+function percentChip(chip, key2) {
   return h(
     "Row",
-    { key, height: 16, gap: 3, alignItems: "center", tw: `rounded-full px-[6px] bg-[${C.chip}]` },
+    { key: key2, height: 16, gap: 3, alignItems: "center", tw: `rounded-full px-[6px] bg-[${C.chip}]` },
     [
       TX({ t: chip.label, size: 11, mono: true, color: C.secondary }),
       TX({ t: `${chip.pct}%`, size: 11, mono: true, color: C.text })
@@ -5090,7 +5129,7 @@ async function probeTrayContent() {
   iconSupported = contentSupported && await canIUse("render.tray.content.icon");
   return contentSupported;
 }
-var todayValue = (v, key) => v && v.today && v.today[key] || "\u2014";
+var todayValue = (v, key2) => v && v.today && v.today[key2] || "\u2014";
 function trayOutput(v, format = "both") {
   const cost = todayValue(v, "cost");
   const tokens2 = todayValue(v, "tokens");
@@ -5179,6 +5218,7 @@ var main_default = {
     };
   },
   event(name, payload) {
+    if (name === "deadline" && consumeReset(payload?.id)) return reloadQuota(true);
     if (name === "system" && payload && payload.type === "notification.click") {
       handleNotificationClick(payload.tag);
       return;
