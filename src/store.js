@@ -1,6 +1,7 @@
 // 数据层编排：拉取（去重 + 缓存）、热力图补拉、view() 门面。
 // 状态与 setter 在 state.js，派生在 derive.js；这里只做网络与生命周期。
 
+import { scheduleReset } from "./reset-deadline.js";
 import { HEAT_DAYS } from "./aggregate.js";
 import { MissingKeyError, fetchActivity, fetchUsage, fetchUsageWindow, granularityFor } from "./api.js";
 import { buildView } from "./derive.js";
@@ -92,6 +93,7 @@ export function reloadQuota(force = false) {
       state.quotaStatus = "ready";
       state.quotaAt = Date.now();
       recordSamples(state.quotaItems);
+      await scheduleReset(state.quotaItems);
     } finally {
       quotaInflight = null;
       rebuild();

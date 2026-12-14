@@ -2,6 +2,7 @@
 // 面板在 ui/panel.js，小组件在 ui/widget.js，菜单栏与右键菜单在 ui/tray.js，刘海在 ui/notch.js，
 // 阈值告警在 alerts.js。
 
+import { consumeReset } from "./reset-deadline.js";
 import { detectNotification, handleNotificationClick, syncAlerts } from "./alerts.js";
 import { appLocale, appearance, detectSettingsOpen, invalidate } from "./host.js";
 import { setLang } from "./i18n.js";
@@ -64,6 +65,7 @@ export default {
   },
 
   event(name, payload) {
+    if (name === "deadline" && consumeReset(payload?.id)) return reloadQuota(true);
     // 通知点击：旧实例已被关闭时只有系统事件送达，按 tag 还原同一个动作
     if (name === "system" && payload && payload.type === "notification.click") {
       handleNotificationClick(payload.tag);
